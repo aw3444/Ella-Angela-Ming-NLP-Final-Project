@@ -99,7 +99,7 @@ def main():
     with open(output_dir / "training_summary.json", "w") as f:
         json.dump(summary, f, indent=2)
 
-    metrics = trainer.evalugiate()
+    metrics = trainer.evaluate()
     print("Final validation metrics:", metrics)
 
     final_dir = output_dir / "final"
