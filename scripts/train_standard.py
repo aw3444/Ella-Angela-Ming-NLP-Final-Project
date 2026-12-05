@@ -9,7 +9,7 @@ from data.data_utils import encode_example
 from src.train import MODEL_NAME, train_standard_detector
 
 
-def load_dataset(data_path, split, tokenizer, limit=None):
+def load_dataset(data_path, split, tokenizer, limit=None, answer_only=False):
     with open(data_path, encoding="utf-8") as f:
         data = json.load(f)
 
@@ -26,6 +26,7 @@ def load_dataset(data_path, split, tokenizer, limit=None):
             example["prompt"],
             example["answer"],
             example["labels"],
+            answer_only=answer_only
         )
 
         encoded.append({
@@ -46,29 +47,31 @@ def main():
     )
     parser.add_argument(
         "--experiment",
-        choices=["standard"],
+        choices=["standard", "answer_only"],
         default="standard",
     )
     parser.add_argument("--train_limit", type=int, default=None)
     parser.add_argument("--val_limit", type=int, default=None)
     parser.add_argument("--max_steps", type=int, default=-1)
     parser.add_argument("--batch_size", type=int, default=2)
+    parser.add_argument("--seed", type=int, default=123)
 
     args = parser.parse_args()
+    answer_only = (args.experiment == "answer_only")
 
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
 
     train_dataset = load_dataset(
-        args.data, "train", tokenizer, args.train_limit
+        args.data, "train", tokenizer, args.train_limit, answer_only=answer_only
     )
     val_dataset = load_dataset(
-        args.data, "dev", tokenizer, args.val_limit
+        args.data, "dev", tokenizer, args.val_limit, answer_only=answer_only
     )
 
     print(f"Train examples: {len(train_dataset)}")
     print(f"Dev examples: {len(val_dataset)}")
 
-    output_dir = Path("checkpoints") / args.experiment
+    output_dir = Path("checkpoints") / args.experiment / f"seed_{args.seed}"
 
     trainer = train_standard_detector(
         train_dataset,
@@ -76,6 +79,7 @@ def main():
         max_steps=args.max_steps,
         output_dir=str(output_dir),
         batch_size=args.batch_size,
+        seed=args.seed
     )
     
     history_path = output_dir / "training_history.json"
@@ -84,6 +88,9 @@ def main():
         json.dump(trainer.state.log_history, f, indent=2)
         
     summary = {
+        "experiment": args.experiment,
+        "seed": args.seed,
+        "answer_only": answer_only,
         "best_checkpoint": trainer.state.best_model_checkpoint,
         "best_metric": trainer.state.best_metric,
         "global_step": trainer.state.global_step,
@@ -92,7 +99,7 @@ def main():
     with open(output_dir / "training_summary.json", "w") as f:
         json.dump(summary, f, indent=2)
 
-    metrics = trainer.evaluate()
+    metrics = trainer.evalugiate()
     print("Final validation metrics:", metrics)
 
     final_dir = output_dir / "final"

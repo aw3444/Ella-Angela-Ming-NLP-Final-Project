@@ -3,6 +3,7 @@ from transformers import (
     DataCollatorForTokenClassification,
     Trainer,
     TrainingArguments,
+    set_seed
 )
 
 from src.metrics import compute_metrics
@@ -16,8 +17,10 @@ def train_standard_detector(
     val_dataset,
     max_steps=-1,
     output_dir="checkpoints/standard",
-    batch_size=2
+    batch_size=2,
+    seed=123
 ):
+    set_seed(seed)
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
     model = build_standard_detector(MODEL_NAME)
 
@@ -38,8 +41,8 @@ def train_standard_detector(
         metric_for_best_model="f1",
         greater_is_better=True,
         save_total_limit=2,
-        seed=123,
-        data_seed=123,
+        seed=seed,
+        data_seed=seed,
         report_to="none",
         max_steps=max_steps
     )
