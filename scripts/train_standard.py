@@ -8,6 +8,12 @@ from transformers import AutoTokenizer
 from data.data_utils import encode_example
 from src.train import MODEL_NAME, train_standard_detector
 
+DATA_PATHS = {
+    "standard": "data/processed/ragtruth_data.json",
+    "answer_only": "data/processed/ragtruth_data.json",
+    "rebalanced": "data/processed/ragtruth_rebalanced.json",
+    "size_matched": "data/processed/ragtruth_size_matched.json",
+}
 
 def load_dataset(data_path, split, tokenizer, limit=None, answer_only=False):
     with open(data_path, encoding="utf-8") as f:
@@ -43,11 +49,11 @@ def main():
 
     parser.add_argument(
         "--data",
-        default="data/processed/ragtruth_data.json",
+        default=None,
     )
     parser.add_argument(
         "--experiment",
-        choices=["standard", "answer_only"],
+        choices=DATA_PATHS.keys(),
         default="standard",
     )
     parser.add_argument("--train_limit", type=int, default=None)
@@ -57,8 +63,16 @@ def main():
     parser.add_argument("--seed", type=int, default=123)
 
     args = parser.parse_args()
+    
+    if args.data is None:
+        args.data = DATA_PATHS[args.experiment]
+
     answer_only = (args.experiment == "answer_only")
 
+    print(f"Experiment: {args.experiment}")
+    print(f"Dataset: {args.data}")
+    print(f"Seed: {args.seed}")
+    
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
 
     train_dataset = load_dataset(
@@ -89,6 +103,7 @@ def main():
         
     summary = {
         "experiment": args.experiment,
+        "data": args.data,
         "seed": args.seed,
         "answer_only": answer_only,
         "best_checkpoint": trainer.state.best_model_checkpoint,

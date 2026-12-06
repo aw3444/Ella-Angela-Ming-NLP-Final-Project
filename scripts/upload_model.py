@@ -22,10 +22,12 @@ MODEL_NAMES = {
     "standard": "ragtruth-modernbert-standard",
     "answer-only": "ragtruth-modernbert-answer-only",
     "poe": "ragtruth-modernbert-poe",
+    "rebalanced": "ragtruth-modernbert-rebalanced",
+    "size-matched": "ragtruth-modernbert-size-matched",
 }
 
 
-def upload_model(checkpoint, model_name, username, private=True):
+def upload_model(checkpoint, model_name, username, private=True, seed=None):
     checkpoint = Path(checkpoint)
 
     if not checkpoint.is_dir():
@@ -33,7 +35,12 @@ def upload_model(checkpoint, model_name, username, private=True):
             f"Checkpoint directory not found: {checkpoint}"
         )
 
-    repo_id = f"{username}/{MODEL_NAMES[model_name]}"
+    repo_name = MODEL_NAMES[model_name]
+
+    if seed is not None:
+        repo_name += f"-seed-{seed}"
+
+    repo_id = f"{username}/{repo_name}"
 
     print(f"Loading checkpoint: {checkpoint}")
 
@@ -93,6 +100,13 @@ def main():
         action="store_true",
         help="Make the repository public (default: private)",
     )
+    
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="Training seed for the uploaded model",
+    )
 
     args = parser.parse_args()
 
@@ -101,6 +115,7 @@ def main():
         model_name=args.model,
         username=args.username,
         private=not args.public,
+        seed=args.seed
     )
 
 
