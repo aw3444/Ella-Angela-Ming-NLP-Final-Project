@@ -1,0 +1,8 @@
+{
+  "model_path": "checkpoints/rebalanced/seed_123/final",
+  "data_dir": "data/processed",
+  "answer_only": false,
+  "original_preds": "results/rebalanced/seed_123/test_preds.json",
+  "batch_size": 2,
+  "limit": null
+}
