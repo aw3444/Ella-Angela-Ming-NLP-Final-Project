@@ -14,6 +14,7 @@ DATA_PATHS = {
     "answer_only": "data/processed/ragtruth_data.json",
     "rebalanced": "data/processed/ragtruth_rebalanced.json",
     "size_matched": "data/processed/ragtruth_size_matched.json",
+    "poe": "data/processed/ragtruth_data.json",
 }
 
 def estimate_token_priors(data_path, tokenizer):
@@ -89,6 +90,11 @@ def main():
     parser.add_argument("--max_steps", type=int, default=-1)
     parser.add_argument("--batch_size", type=int, default=2)
     parser.add_argument("--seed", type=int, default=123)
+    parser.add_argument(
+        "--output_dir",
+        default=None,
+        help="defaults to checkpoints/<experiment>/seed_<seed>; use a separate directory for smoke runs",
+    )
 
     args = parser.parse_args()
     
@@ -96,6 +102,7 @@ def main():
         args.data = DATA_PATHS[args.experiment]
 
     answer_only = (args.experiment == "answer_only")
+    poe = (args.experiment == "poe")
 
     print(f"Experiment: {args.experiment}")
     print(f"Dataset: {args.data}")
@@ -103,8 +110,14 @@ def main():
     
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
 
+    # PoE: token-level task priors from the full training split, attached to training examples only
+    token_priors = None
+    if poe:
+        token_priors = estimate_token_priors(args.data, tokenizer)
+        print(f"PoE token priors: {token_priors}")
+
     train_dataset = load_dataset(
-        args.data, "train", tokenizer, args.train_limit, answer_only=answer_only
+        args.data, "train", tokenizer, args.train_limit, answer_only=answer_only, token_priors=token_priors
     )
     val_dataset = load_dataset(
         args.data, "dev", tokenizer, args.val_limit, answer_only=answer_only
@@ -113,7 +126,10 @@ def main():
     print(f"Train examples: {len(train_dataset)}")
     print(f"Dev examples: {len(val_dataset)}")
 
-    output_dir = Path("checkpoints") / args.experiment / f"seed_{args.seed}"
+    if args.output_dir is not None:
+        output_dir = Path(args.output_dir)
+    else:
+        output_dir = Path("checkpoints") / args.experiment / f"seed_{args.seed}"
 
     trainer = train_standard_detector(
         train_dataset,
@@ -121,7 +137,8 @@ def main():
         max_steps=args.max_steps,
         output_dir=str(output_dir),
         batch_size=args.batch_size,
-        seed=args.seed
+        seed=args.seed,
+        poe=poe
     )
     
     history_path = output_dir / "training_history.json"
@@ -138,6 +155,9 @@ def main():
         "best_metric": trainer.state.best_metric,
         "global_step": trainer.state.global_step,
     }
+
+    if poe:
+        summary["token_priors"] = token_priors
 
     with open(output_dir / "training_summary.json", "w") as f:
         json.dump(summary, f, indent=2)
