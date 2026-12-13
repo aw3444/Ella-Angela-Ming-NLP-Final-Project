@@ -1,0 +1,164 @@
+{
+  "split": "test",
+  "orientation": "matrix[row][column]: AUROC of hallucinated answers from the row task (positives) against faithful answers from the column task (negatives)",
+  "hallucinated_answers": {
+    "QA": 160,
+    "Summary": 204,
+    "Data2txt": 579
+  },
+  "faithful_answers": {
+    "QA": 740,
+    "Summary": 696,
+    "Data2txt": 321
+  },
+  "detectors": {
+    "task_only": {
+      "predictions": "results/task_only/test_preds.json",
+      "matrix": {
+        "QA": {
+          "QA": 0.5,
+          "Summary": 1.0,
+          "Data2txt": 0.0
+        },
+        "Summary": {
+          "QA": 0.0,
+          "Summary": 0.5,
+          "Data2txt": 0.0
+        },
+        "Data2txt": {
+          "QA": 1.0,
+          "Summary": 1.0,
+          "Data2txt": 0.5
+        }
+      },
+      "pooled_auroc_from_cells": 0.7036996688296051
+    },
+    "standard": {
+      "predictions": "results/standard/seed_123/test_preds.json",
+      "matrix": {
+        "QA": {
+          "QA": 0.9028716216216216,
+          "Summary": 0.8877604166666666,
+          "Data2txt": 0.7988512461059191
+        },
+        "Summary": {
+          "QA": 0.8195945945945945,
+          "Summary": 0.777270678386297,
+          "Data2txt": 0.6275120640156375
+        },
+        "Data2txt": {
+          "QA": 0.9554684217896654,
+          "Summary": 0.9582985924999503,
+          "Data2txt": 0.8935429546053729
+        }
+      },
+      "pooled_auroc_from_cells": 0.8954335664462284
+    },
+    "answer_only": {
+      "predictions": "results/answer_only/seed_123/test_answer_only_preds.json",
+      "matrix": {
+        "QA": {
+          "QA": 0.7244932432432433,
+          "Summary": 0.6723868534482759,
+          "Data2txt": 0.586117601246106
+        },
+        "Summary": {
+          "QA": 0.6372085320614732,
+          "Summary": 0.542899199909849,
+          "Data2txt": 0.4171247938427708
+        },
+        "Data2txt": {
+          "QA": 0.885436213415488,
+          "Summary": 0.8962018343160028,
+          "Data2txt": 0.8272884283246977
+        }
+      },
+      "pooled_auroc_from_cells": 0.7759532993612582
+    },
+    "rebalanced": {
+      "predictions": "results/rebalanced/seed_123/test_preds.json",
+      "matrix": {
+        "QA": {
+          "QA": 0.8891554054054054,
+          "Summary": 0.8647629310344827,
+          "Data2txt": 0.8578465732087227
+        },
+        "Summary": {
+          "QA": 0.7873012718600955,
+          "Summary": 0.7329276538201487,
+          "Data2txt": 0.7239783763972879
+        },
+        "Data2txt": {
+          "QA": 0.9028625776035103,
+          "Summary": 0.9012243662279397,
+          "Data2txt": 0.8971639791454812
+        }
+      },
+      "pooled_auroc_from_cells": 0.864727425700923
+    },
+    "size_matched": {
+      "predictions": "results/size_matched/seed_123/test_preds.json",
+      "matrix": {
+        "QA": {
+          "QA": 0.8947888513513513,
+          "Summary": 0.8680136494252874,
+          "Data2txt": 0.7918029595015578
+        },
+        "Summary": {
+          "QA": 0.8013579756226815,
+          "Summary": 0.7379845616407483,
+          "Data2txt": 0.5862806181662696
+        },
+        "Data2txt": {
+          "QA": 0.9362857676329178,
+          "Summary": 0.942560994977468,
+          "Data2txt": 0.8728928919234473
+        }
+      },
+      "pooled_auroc_from_cells": 0.8755476503318644
+    },
+    "lettucedetect": {
+      "predictions": "results/lettucedetect/test_preds.json",
+      "matrix": {
+        "QA": {
+          "QA": 0.9008108108108107,
+          "Summary": 0.8719827586206896,
+          "Data2txt": 0.8066783489096574
+        },
+        "Summary": {
+          "QA": 0.8218534711181771,
+          "Summary": 0.7559584178498986,
+          "Data2txt": 0.6403396249465518
+        },
+        "Data2txt": {
+          "QA": 0.9468771880688978,
+          "Summary": 0.9430920334306078,
+          "Data2txt": 0.9037711383360506
+        }
+      },
+      "pooled_auroc_from_cells": 0.888582014918662
+    },
+    "poe": {
+      "predictions": "results/poe/seed_123/test_preds.json",
+      "matrix": {
+        "QA": {
+          "QA": 0.888293918918919,
+          "Summary": 0.8229256465517241,
+          "Data2txt": 0.7914914330218068
+        },
+        "Summary": {
+          "QA": 0.8628842077371488,
+          "Summary": 0.7637198557583953,
+          "Data2txt": 0.7134567222527641
+        },
+        "Data2txt": {
+          "QA": 0.9463590533538719,
+          "Summary": 0.9249548369166021,
+          "Data2txt": 0.8980409880608418
+        }
+      },
+      "pooled_auroc_from_cells": 0.8860247541873107
+    }
+  },
+  "skipped": {}
+}
