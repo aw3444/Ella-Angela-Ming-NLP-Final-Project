@@ -18,8 +18,7 @@ DATA_PATHS = {
 }
 
 def estimate_token_priors(data_path, tokenizer):
-    # PoE bias expert: P(answer token hallucinated | task) on the full training split, counted on
-    # encode_example's labels; not the response-level rates the task-only baseline predicts
+    # P(answer token hallucinated | task) on the detector's own token labels, not the response-level rates
     with open(data_path, encoding="utf-8") as f:
         data = json.load(f)
 
@@ -38,7 +37,6 @@ def load_dataset(data_path, split, tokenizer, limit=None, answer_only=False, tok
     if limit is not None:
         examples = examples[:limit]
 
-    # PoE priors go only on training examples, and every task needs its own prior
     if token_priors is not None:
         if split != "train":
             raise ValueError("PoE priors are only attached to training examples")
@@ -64,7 +62,6 @@ def load_dataset(data_path, split, tokenizer, limit=None, answer_only=False, tok
             "labels": encoding["labels"],
         }
 
-        # one scalar per answer, kept in the same row through shuffling and batching
         if token_priors is not None:
             row["bias_probability"] = token_priors[example["task_type"]]
 
@@ -93,7 +90,7 @@ def main():
     parser.add_argument(
         "--output_dir",
         default=None,
-        help="defaults to checkpoints/<experiment>/seed_<seed>; use a separate directory for smoke runs",
+        help="defaults to checkpoints/<experiment>/seed_<seed>",
     )
 
     args = parser.parse_args()
@@ -110,7 +107,7 @@ def main():
     
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
 
-    # PoE: token-level task priors from the full training split, attached to training examples only
+    # priors come from the full training split, even when --train_limit shortens training
     token_priors = None
     if poe:
         token_priors = estimate_token_priors(args.data, tokenizer)
