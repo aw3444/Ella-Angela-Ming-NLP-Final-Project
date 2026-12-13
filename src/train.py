@@ -7,10 +7,37 @@ from transformers import (
 )
 
 from src.metrics import compute_metrics
+from src.models.poe_loss import poe_loss
 from src.models.standard import build_standard_detector
 
 
 MODEL_NAME = "answerdotai/ModernBERT-base"
+
+class PoETrainer(Trainer):
+    # the fixed task prior only enters the training loss; dev loss, token F1 (checkpoint selection)
+    # and predictions use the detector alone, exactly as in standard training
+    def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
+        # the prior is never a model input
+        bias_probabilities = inputs.get("bias_probability")
+        model_inputs = {key: value for key, value in inputs.items() if key != "bias_probability"}
+
+        if not model.training:
+            return super().compute_loss(
+                model, model_inputs, return_outputs=return_outputs, num_items_in_batch=num_items_in_batch
+            )
+
+        if bias_probabilities is None:
+            raise ValueError("PoE training batch has no bias_probability; build the training set with token_priors")
+
+        # one forward pass without labels, so the model skips its own cross-entropy;
+        # poe_loss averages over the micro-batch's labeled tokens like that cross-entropy,
+        # so the Trainer scales both losses the same way under gradient accumulation
+        labels = model_inputs.pop("labels")
+        outputs = model(**model_inputs)
+        loss = poe_loss(outputs.logits, labels, bias_probabilities)
+
+        return (loss, outputs) if return_outputs else loss
+
 
 def train_standard_detector(
     train_dataset,
@@ -18,7 +45,8 @@ def train_standard_detector(
     max_steps=-1,
     output_dir="checkpoints/standard",
     batch_size=2,
-    seed=123
+    seed=123,
+    poe=False
 ):
     set_seed(seed)
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
@@ -44,10 +72,15 @@ def train_standard_detector(
         seed=seed,
         data_seed=seed,
         report_to="none",
-        max_steps=max_steps
+        max_steps=max_steps,
+        # PoE keeps bias_probability, which the model's forward does not take
+        remove_unused_columns=not poe
     )
 
-    trainer = Trainer(
+    # PoE changes only the training loss; every other setting is shared with standard training
+    trainer_class = PoETrainer if poe else Trainer
+
+    trainer = trainer_class(
         model=model,
         args=args,
         train_dataset=train_dataset,
