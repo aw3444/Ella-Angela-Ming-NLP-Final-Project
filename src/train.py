@@ -14,10 +14,8 @@ from src.models.standard import build_standard_detector
 MODEL_NAME = "answerdotai/ModernBERT-base"
 
 class PoETrainer(Trainer):
-    # the fixed task prior only enters the training loss; dev loss, token F1 (checkpoint selection)
-    # and predictions use the detector alone, exactly as in standard training
+    # the task prior only enters the training loss; evaluation and predictions use the detector alone
     def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
-        # the prior is never a model input
         bias_probabilities = inputs.get("bias_probability")
         model_inputs = {key: value for key, value in inputs.items() if key != "bias_probability"}
 
@@ -29,9 +27,8 @@ class PoETrainer(Trainer):
         if bias_probabilities is None:
             raise ValueError("PoE training batch has no bias_probability; build the training set with token_priors")
 
-        # one forward pass without labels, so the model skips its own cross-entropy;
-        # poe_loss averages over the micro-batch's labeled tokens like that cross-entropy,
-        # so the Trainer scales both losses the same way under gradient accumulation
+        # without labels the model skips its own cross-entropy; poe_loss uses the same reduction (mean over
+        # the micro-batch's labeled tokens), so gradient accumulation scales both losses alike
         labels = model_inputs.pop("labels")
         outputs = model(**model_inputs)
         loss = poe_loss(outputs.logits, labels, bias_probabilities)
@@ -77,7 +74,6 @@ def train_standard_detector(
         remove_unused_columns=not poe
     )
 
-    # PoE changes only the training loss; every other setting is shared with standard training
     trainer_class = PoETrainer if poe else Trainer
 
     trainer = trainer_class(
