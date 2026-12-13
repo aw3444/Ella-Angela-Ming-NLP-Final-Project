@@ -6,6 +6,7 @@ from datasets import Dataset
 from transformers import AutoTokenizer
 
 from data.data_utils import encode_example
+from src.models.task_only import TaskOnlyBaseline
 from src.train import MODEL_NAME, train_standard_detector
 
 DATA_PATHS = {
@@ -15,7 +16,19 @@ DATA_PATHS = {
     "size_matched": "data/processed/ragtruth_size_matched.json",
 }
 
-def load_dataset(data_path, split, tokenizer, limit=None, answer_only=False):
+def estimate_token_priors(data_path, tokenizer):
+    # PoE bias expert: P(answer token hallucinated | task) on the full training split, counted on
+    # encode_example's labels; not the response-level rates the task-only baseline predicts
+    with open(data_path, encoding="utf-8") as f:
+        data = json.load(f)
+
+    train_examples = [x for x in data if x["split"] == "train"]
+    task_only = TaskOnlyBaseline().fit(train_examples, tokenizer)
+
+    return task_only.token_rates
+
+
+def load_dataset(data_path, split, tokenizer, limit=None, answer_only=False, token_priors=None):
     with open(data_path, encoding="utf-8") as f:
         data = json.load(f)
 
@@ -23,6 +36,15 @@ def load_dataset(data_path, split, tokenizer, limit=None, answer_only=False):
 
     if limit is not None:
         examples = examples[:limit]
+
+    # PoE priors go only on training examples, and every task needs its own prior
+    if token_priors is not None:
+        if split != "train":
+            raise ValueError("PoE priors are only attached to training examples")
+
+        unknown_tasks = {x["task_type"] for x in examples} - set(token_priors)
+        if unknown_tasks:
+            raise ValueError(f"No PoE prior for task types {sorted(unknown_tasks)}")
 
     encoded = []
 
@@ -35,11 +57,17 @@ def load_dataset(data_path, split, tokenizer, limit=None, answer_only=False):
             answer_only=answer_only
         )
 
-        encoded.append({
+        row = {
             "input_ids": encoding["input_ids"],
             "attention_mask": encoding["attention_mask"],
             "labels": encoding["labels"],
-        })
+        }
+
+        # one scalar per answer, kept in the same row through shuffling and batching
+        if token_priors is not None:
+            row["bias_probability"] = token_priors[example["task_type"]]
+
+        encoded.append(row)
 
     return Dataset.from_list(encoded)
 
