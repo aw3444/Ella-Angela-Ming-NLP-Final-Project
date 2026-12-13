@@ -1,0 +1,9 @@
+{
+  "experiment": "standard",
+  "data": "data/processed/ragtruth_data.json",
+  "seed": 456,
+  "answer_only": false,
+  "best_checkpoint": "checkpoints/standard/seed_456/checkpoint-6792",
+  "best_metric": 0.5540744909084514,
+  "global_step": 10188
+}
