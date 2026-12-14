@@ -1,0 +1,9 @@
+{
+  "experiment": "size_matched",
+  "data": "data/processed/ragtruth_size_matched.json",
+  "seed": 456,
+  "answer_only": false,
+  "best_checkpoint": "checkpoints/size_matched/seed_456/checkpoint-1888",
+  "best_metric": 0.5482191780821918,
+  "global_step": 5664
+}

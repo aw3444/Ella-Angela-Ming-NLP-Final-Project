@@ -1,0 +1,9 @@
+{
+  "experiment": "rebalanced",
+  "data": "data/processed/ragtruth_rebalanced.json",
+  "seed": 789,
+  "answer_only": false,
+  "best_checkpoint": "checkpoints/rebalanced/seed_789/checkpoint-5664",
+  "best_metric": 0.5250074649149,
+  "global_step": 5664
+}
