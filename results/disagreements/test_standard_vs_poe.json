@@ -1,0 +1,877 @@
+{
+  "split": "test",
+  "standard": {
+    "predictions": "results/standard/seed_123",
+    "threshold": 0.3
+  },
+  "poe": {
+    "predictions": "results/poe/seed_123",
+    "threshold": 0.85
+  },
+  "counts": {
+    "ALL": {
+      "answers": 2700,
+      "hallucinated": 943,
+      "faithful": 1757,
+      "standard_confusion": {
+        "tp": 757,
+        "fp": 284,
+        "fn": 186,
+        "tn": 1473
+      },
+      "poe_confusion": {
+        "tp": 726,
+        "fp": 246,
+        "fn": 217,
+        "tn": 1511
+      },
+      "agree": 2393,
+      "disagree": 307,
+      "both_wrong": 313,
+      "both_correct": 2080,
+      "poe_fixes_false_positive": 126,
+      "poe_fixes_false_negative": 31,
+      "poe_new_false_positive": 88,
+      "poe_new_false_negative": 62
+    },
+    "QA": {
+      "answers": 900,
+      "hallucinated": 160,
+      "faithful": 740,
+      "standard_confusion": {
+        "tp": 125,
+        "fp": 85,
+        "fn": 35,
+        "tn": 655
+      },
+      "poe_confusion": {
+        "tp": 113,
+        "fp": 70,
+        "fn": 47,
+        "tn": 670
+      },
+      "agree": 823,
+      "disagree": 77,
+      "both_wrong": 80,
+      "both_correct": 743,
+      "poe_fixes_false_positive": 39,
+      "poe_fixes_false_negative": 1,
+      "poe_new_false_positive": 24,
+      "poe_new_false_negative": 13
+    },
+    "Summary": {
+      "answers": 900,
+      "hallucinated": 204,
+      "faithful": 696,
+      "standard_confusion": {
+        "tp": 100,
+        "fp": 99,
+        "fn": 104,
+        "tn": 597
+      },
+      "poe_confusion": {
+        "tp": 112,
+        "fp": 103,
+        "fn": 92,
+        "tn": 593
+      },
+      "agree": 772,
+      "disagree": 128,
+      "both_wrong": 135,
+      "both_correct": 637,
+      "poe_fixes_false_positive": 43,
+      "poe_fixes_false_negative": 25,
+      "poe_new_false_positive": 47,
+      "poe_new_false_negative": 13
+    },
+    "Data2txt": {
+      "answers": 900,
+      "hallucinated": 579,
+      "faithful": 321,
+      "standard_confusion": {
+        "tp": 532,
+        "fp": 100,
+        "fn": 47,
+        "tn": 221
+      },
+      "poe_confusion": {
+        "tp": 501,
+        "fp": 73,
+        "fn": 78,
+        "tn": 248
+      },
+      "agree": 798,
+      "disagree": 102,
+      "both_wrong": 98,
+      "both_correct": 700,
+      "poe_fixes_false_positive": 44,
+      "poe_fixes_false_negative": 5,
+      "poe_new_false_positive": 17,
+      "poe_new_false_negative": 36
+    }
+  },
+  "example_selection": "up to 2 per task and change, random.Random(0) over answers sorted by id",
+  "examples": [
+    {
+      "id": "15649",
+      "source_id": "15529",
+      "task": "QA",
+      "model": "gpt-3.5-turbo-0613",
+      "change": "poe_fixes_false_positive",
+      "prompt": "Briefly answer the following question:\nsalary exchange pension contributions\nBear in mind that your response should be strictly based on the following three passages:\npassage 1:Launch Calculator. Salary exchange is a way of making pension contributions that could allow both employers and employees to save money. 1  An employee agrees to give up part of their salary or bonus in exchange for a pension payment paid by their employer.2  Employers pay lower NICs as a result of paying their employees a reduced salary.alary exchange offers a way to set up pension payments that can allow both employers and their employees to make a saving. Throughout these pages you’ll find a series of tools designed to help you introduce the concept to your clients, along with all the information you need to help them make an informed decision.\n\npassage 2:Back to Top. Salary exchange (also referred to as salary sacrifice), is where someone gives up part of their salary in return for a non-cash benefit, often a pension contribution.alary Exchange Calculator. Salary exchange (also referred to as salary sacrifice), is where someone gives up part of their salary in return for a non-cash benefit, often a pension contribution.\n\npassage 3:The salary you waive under the Salary Exchange is equal to the value of your regular pension contribution to USS, USPAS or SGSS (as appropriate) - excluding additional contributions (“AVCs”). In exchange, the University would then pay a corresponding amount into the relevant pension scheme.For example, for members of USS, your regular contribution with effect from 1 October 2011 will be 7.5% of your pay; for members of USPAS, your regular contribution with effect from 1 August 2011 is 9%.n exchange, the University would then pay a corresponding amount into the relevant pension scheme. For example, for members of USS, your regular contribution with effect from 1 October 2011 will be 7.5% of your pay; for members of USPAS, your regular contribution with effect from 1 August 2011 is 9%.\n\nIn case the passages do not contain the necessary information to answer the question, please reply with: \"Unable to answer based on given passages.\"\noutput:",
+      "answer": "Salary exchange pension contributions allow employees to give up part of their salary or bonus in exchange for a pension payment made by their employer. This arrangement benefits both employers and employees as employers pay lower National Insurance Contributions (NICs) due to the reduced salary, and employees can save money by making pension contributions through this method. The amount of salary waived under the salary exchange is equivalent to the regular pension contribution, and the employer pays a corresponding amount into the pension scheme. The specific details of the contributions may vary depending on the pension scheme being used.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.7795615196228027,
+        "threshold": 0.3,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " The specific details of the contributions may vary depending on the pension scheme being used",
+            "start": 554,
+            "end": 648
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.7673611044883728,
+        "threshold": 0.85,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "15790",
+      "source_id": "15552",
+      "task": "QA",
+      "model": "llama-2-13b-chat",
+      "change": "poe_fixes_false_positive",
+      "prompt": "Briefly answer the following question:\nwhat traits do people have that are born in october?\nBear in mind that your response should be strictly based on the following three passages:\npassage 1:If You Were Born Today, October 14: You have a great interest in, and eye for, form and structure. You would make a good architect, interior decorator, designer, or any profession that combines art and structure.\n\npassage 2:Born Today: Personality Profiles. What follows are general characteristics for people born on a date in any birth year, based on Astrology, Numerology, and Cartomancy. If You Were Born Today, October 1: You are a success-oriented, charming, and personally powerful individual. You are at your best when you are in control, your own boss, or working on your own. However, you get along with others and have the necessary “people skills” to do so, although occasionally your impatience comes through!\n\npassage 3:Famous people born today: Charlton Heston, Jackie Collins, Anne Rice, Susan Sarandon, Alicia Silverstone, Rachael Leigh Cook, Buster Keaton. If You Were Born Today, October 5: Although restless at heart, you are a person who craves stability and security. This is why you work so hard at whatever you do.\n\nIn case the passages do not contain the necessary information to answer the question, please reply with: \"Unable to answer based on given passages.\"\noutput:",
+      "answer": "Based on the given passages, here are some traits associated with people born in October:\n\n* Interest in form and structure (Passage 1)\n* Success-oriented and charming (Passage 2)\n* Personal power and impatience (Passage 2)\n* Crave stability and security (Passage 3)\n\nHowever, it's important to note that these are generalizations based on astrological signs and not all individuals will exhibit these traits. Additionally, there is no information about specific personality traits or characteristics of people born in October. Therefore, I cannot provide a more detailed answer based solely on the given passages.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.6246266961097717,
+        "threshold": 0.3,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " it's important to note that these are generalizations based on astrological signs and not all individuals will exhibit these traits",
+            "start": 276,
+            "end": 408
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.21519747376441956,
+        "threshold": 0.85,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "12602",
+      "source_id": "14418",
+      "task": "QA",
+      "model": "mistral-7B-instruct",
+      "change": "poe_fixes_false_negative",
+      "prompt": "Briefly answer the following question:\nteresa name meaning\nBear in mind that your response should be strictly based on the following three passages:\npassage 1:Greek Meaning: The name Teresa is a Greek baby name. In Greek the meaning of the name Teresa is: Reap; from Therasia. American Meaning: The name Teresa is an American baby name.In American the meaning of the name Teresa is: Reap; from Therasia. Italian Meaning: The name Teresa is an Italian baby name. In Italian the meaning of the name Teresa is: Harvester.Spanish Meaning: The name Teresa is a Spanish baby name. In Spanish the meaning of the name Teresa is: Name of two popular saints 'Teresa of Avila' and 'Therese of Lisieux'.he name Teresa is an Italian baby name. In Italian the meaning of the name Teresa is: Harvester. Spanish Meaning: The name Teresa is a Spanish baby name. In Spanish the meaning of the name Teresa is: Name of two popular saints 'Teresa of Avila' and 'Therese of Lisieux'.\n\npassage 2:The name Theresa is a Greek baby name. In Greek the meaning of the name Theresa is: Reaper; from Therasia.American Meaning: The name Theresa is an American baby name. In American the meaning of the name Theresa is: Reaper; from Therasia.he name Theresa is a Greek baby name. In Greek the meaning of the name Theresa is: Reaper; from Therasia.\n\npassage 3:Etymology & Historical Origin-Teresa. Teresa is the Spanish, Portuguese and Italian form of Theresa, a name of uncertain etymology. It is thought to come from the Greek “therizein” meaning “to harvest, harvester” or from the Greek “theros” meaning “summer”.Therasia is also the name of a Greek island.Usage of Teresa as a female given name can find its roots in Spain and Portugal pre-Middle Ages.t is thought to come from the Greek “therizein” meaning “to harvest, harvester” or from the Greek “theros” meaning “summer”. Therasia is also the name of a Greek island. Usage of Teresa as a female given name can find its roots in Spain and Portugal pre-Middle Ages.\n\nIn case the passages do not contain the necessary information to answer the question, please reply with: \"Unable to answer based on given passages.\"\noutput:",
+      "answer": "Based on the given passages, we know that Teresa is a female given name of Spanish, Portuguese and Italian origin. The Greek meaning of Teresa is \"reap\" or \"harvester,\" and it comes from either the Greek word \"therizein\" meaning \"to harvest, harvester,\" or from \"theros\" meaning \"summer.\" The name has roots in Spain and Portugal pre-Middle Ages. However, the Italian meaning of Teresa is not explicitly stated in the passages.",
+      "gold_spans": [
+        {
+          "label": "Evident Conflict",
+          "text": "However, the Italian meaning of Teresa is not explicitly stated in the passages.",
+          "start": 347,
+          "end": 427
+        }
+      ],
+      "standard": {
+        "score": 0.17628349363803864,
+        "threshold": 0.3,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.9258816242218018,
+        "threshold": 0.85,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " Italian meaning",
+            "start": 359,
+            "end": 375
+          },
+          {
+            "text": " Teresa",
+            "start": 378,
+            "end": 385
+          }
+        ]
+      }
+    },
+    {
+      "id": "13493",
+      "source_id": "15168",
+      "task": "QA",
+      "model": "llama-2-70b-chat",
+      "change": "poe_new_false_positive",
+      "prompt": "Briefly answer the following question:\nhow do crab traps work\nBear in mind that your response should be strictly based on the following three passages:\npassage 1:Pot Design. A crab pot works like any other crustacean pot, including lobster traps, prawn traps and some minnow traps. The crab pot uses a system of nets inside a large metal cage made of wire or flat metal mesh that is reinforced with steel bars.The traps or pots are designed to allow crabs in but not let them out.etting the Catch. A crab pot is a large square about 2 feet high and 8 feet wide. Two ends have lead-ins that angle into the trap from the sides and bottom to a narrow slit about 2 feet into the pot. This slit is the only entrance into the trap. The crabs realize they must crawl up the leads to get to their free meal.\n\npassage 2:Tweet. Your crab traps are one of the most important items in your tackle itinerary. You need them to work well and you need them to catch crabs. I recommend using the topless crab trap since these definitely seem to work best.weet. Your crab traps are one of the most important items in your tackle itinerary. You need them to work well and you need them to catch crabs. I recommend using the topless crab trap since these definitely seem to work best.\n\npassage 3:The Trap Is Set. Pots make the big catches in the crab-fishing world, and they come in a variety of forms. According to the Alaska Department of Fish and Game, king crab pots generally range from about 6 by 6 feet to about 8 by 8 feet, with heights between about 2 and 3 feet.ossibly a section of biodegradable mesh, a dis-solvable cord or other similar device, over time these mechanisms disable crab pots, making them unable to trap any more crabs that wander inside and preventing them from ghost fishing — continuing to catch crabs after they're derelict.\n\nIn case the passages do not contain the necessary information to answer the question, please reply with: \"Unable to answer based on given passages.\"\noutput:",
+      "answer": "Based on the given passages, here's how crab traps work:\n\nCrab traps are large square structures made of wire or flat metal mesh, with two ends that angle into the trap from the sides and bottom, leading to a narrow slit about 2 feet into the pot. This slit is the only entrance into the trap. Crabs are attracted to bait inside the pot and must crawl up the leads to reach it, but once they enter, they cannot escape due to the narrow opening. The pot is designed to allow crabs in but not let them out, making it an effective tool for catching crabs.\n\nTherefore, the answer to the question \"How do crab traps work?\" is: Crab traps work by using a system of nets inside a large metal cage with a narrow entrance that allows crabs to enter but not exit, making it an effective tool for catching crabs.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.08789224922657013,
+        "threshold": 0.3,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.986507773399353,
+        "threshold": 0.85,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " they cannot escape due to the narrow opening",
+            "start": 398,
+            "end": 443
+          }
+        ]
+      }
+    },
+    {
+      "id": "15711",
+      "source_id": "15539",
+      "task": "QA",
+      "model": "llama-2-7b-chat",
+      "change": "poe_new_false_positive",
+      "prompt": "Briefly answer the following question:\nwhat is the difference between sirloin steak and porterhouse steak\nBear in mind that your response should be strictly based on the following three passages:\npassage 1:The difference between the two is that Porterhouse steaks are cut from further back on the sirloin and therefore contains a bit more of the tenderloin or fillet than T-Bone steaks and there’s a corresponding price difference.-Bone and Porterhouse cuts of steaks are prepared in a similar way, involving a vertical cut that encompasses elements of both the fillet and front of the sirloin (what the Americans call the short loin) on either side of a distinctive T shaped bone.\n\npassage 2:T-Bone Versus Porterhouse Steaks. T-Bone steaks and Porterhouse steaks are the same. The Porterhouse is just a larger version of the T-Bone because it is carved from the larger portion of the tenderloin.A Porterhouse is the King of the T-Bones. Diagram Showing Beef Cuts Both are cut from the short loin area of the beef.-Bone Versus Porterhouse Steaks. T-Bone steaks and Porterhouse steaks are the same. The Porterhouse is just a larger version of the T-Bone because it is carved from the larger portion of the tenderloin.\n\npassage 3:The sirloin steak is a steak cut from the back of the animal. In a common U.S. butchery, the steak is cut from the rear back portion of the animal, continuing off the short loin from which T-bone, porterhouse, and club steaks are cut.The sirloin is actually divided into several types of steak.n a common U.S. butchery, the steak is cut from the rear back portion of the animal, continuing off the short loin from which T-bone, porterhouse, and club steaks are cut. The sirloin is actually divided into several types of steak.\n\nIn case the passages do not contain the necessary information to answer the question, please reply with: \"Unable to answer based on given passages.\"\noutput:",
+      "answer": "Based on the provided passages, the main difference between sirloin steak and Porterhouse steak is the location from where they are cut on the cow. Sirloin steak is cut from the back of the animal, specifically the rear back portion, while Porterhouse steak is cut from further back on the sirloin, containing a bit more of the tenderloin or fillet. There is also a corresponding price difference between the two cuts.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.058271050453186035,
+        "threshold": 0.3,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.9245216846466064,
+        "threshold": 0.85,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " is the location from where they are cut on the cow",
+            "start": 95,
+            "end": 146
+          }
+        ]
+      }
+    },
+    {
+      "id": "13919",
+      "source_id": "15239",
+      "task": "QA",
+      "model": "llama-2-70b-chat",
+      "change": "poe_new_false_negative",
+      "prompt": "Briefly answer the following question:\nearliest signs and symptoms of pregnancy\nBear in mind that your response should be strictly based on the following three passages:\npassage 1:1 Mood swings. 2  The flood of hormones in your body in early pregnancy can make you unusually emotional and weepy. 3  Mood swings also are common. 4  Dizziness. 5  Pregnancy causes your blood vessels to dilate and your blood pressure to drop. 6  As a result, you might find yourself feeling lightheaded or dizzy.\n\npassage 2:The earliest signs of pregnancy are often easily overlooked. Many women know that a missed period may indicate pregnancy, but so can bloating, spotting, and cramping. Learn when and why symptoms occur in the first weeks of pregnancy.\n\npassage 3:Around half of all pregnant women experience nausea and vomiting, and around 3 in 10 women experience nausea without vomiting. For most women who have morning sickness, the symptoms start around six weeks after their last period. Read more about coping with nausea and morning sickness in pregnancy.\n\nIn case the passages do not contain the necessary information to answer the question, please reply with: \"Unable to answer based on given passages.\"\noutput:",
+      "answer": "Based on the given passages, the earliest signs and symptoms of pregnancy include:\n\n* Mood swings (Passage 1)\n* Dizziness (Passage 1)\n* Bloating (Passage 2)\n* Spotting (Passage 2)\n* Cramping (Passage 2)\n* Nausea and vomiting (Passage 3)\n\nThese symptoms can start as early as six weeks into pregnancy, with mood swings and dizziness being some of the first noticeable signs. However, it's important to note that not all women experience these symptoms, and their severity can vary from one person to another.",
+      "gold_spans": [
+        {
+          "label": "Subtle Baseless Info",
+          "text": "However, it's important to note that not all women experience these symptoms, and their severity can vary from one person to another.",
+          "start": 374,
+          "end": 507
+        }
+      ],
+      "standard": {
+        "score": 0.8083599209785461,
+        "threshold": 0.3,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " However, it's important to note that not all women experience these symptoms, and their severity can vary from one person to another.",
+            "start": 373,
+            "end": 507
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.7271401882171631,
+        "threshold": 0.85,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "13564",
+      "source_id": "15180",
+      "task": "QA",
+      "model": "llama-2-13b-chat",
+      "change": "poe_new_false_negative",
+      "prompt": "Briefly answer the following question:\nhow to grill pork chops, allrecipes.com\nBear in mind that your response should be strictly based on the following three passages:\npassage 1:1 Preheat an outdoor grill for medium heat, and lightly oil the grate.  In a bowl, mix together the seasoned salt, black pepper, garlic powder, onion powder, paprika, Worcestershire sauce, and smoke flavoring until thoroughly combined. Rinse pork chops, and sprinkle the wet chops on both sides with the spice mixture.\n\npassage 2:3) Oven-Fried Pork Chops. The secret ingredient in this top-rated recipe is stuffing mix for the breading! The pork chops come out tender and juicy. Perfect for a busy weeknight, these tasty chops are ready in just 30 minutes. It takes just 10 minutes to prep.\n\npassage 3:1 Rinse pork chops, and sprinkle the wet chops on both sides with the spice mixture. With your hands, massage the spice rub into the meat; allow to stand for 10 minutes.  Grill the chops over indirect heat until no longer pink inside, about 12 minutes per side.\n\nIn case the passages do not contain the necessary information to answer the question, please reply with: \"Unable to answer based on given passages.\"\noutput:",
+      "answer": "Based on the given passages, here's how you can grill pork chops:\n\n1. Preheat the grill to medium heat.\n2. Season the pork chops with a spice mixture of seasoned salt, black pepper, garlic powder, onion powder, paprika, Worcestershire sauce, and smoke flavoring.\n3. Allow the pork chops to stand for 10 minutes after sprinkling the spice mixture on both sides.\n4. Grill the pork chops over indirect heat until they are no longer pink inside, which should take around 12 minutes per side.\n\nNote that the passages do not mention the specific temperature or cooking time for the pork chops. However, it is recommended to use a meat thermometer to ensure the pork chops reach an internal temperature of at least 145°F (63°C) for medium-rare, 160°F (71°C) for medium, and 170°F (77°C) for well-done.",
+      "gold_spans": [
+        {
+          "label": "Subtle Baseless Info",
+          "text": "Note that the passages do not mention the specific temperature or cooking time for the pork chops. However, it is recommended to use a meat thermometer to ensure the pork chops reach an internal temperature of at least 145°F (63°C) for medium-rare, 160°F (71°C) for medium, and 170°F (77°C) for well-done.",
+          "start": 489,
+          "end": 794
+        }
+      ],
+      "standard": {
+        "score": 0.8314602971076965,
+        "threshold": 0.3,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " recommended",
+            "start": 602,
+            "end": 614
+          },
+          {
+            "text": "ometer",
+            "start": 634,
+            "end": 640
+          },
+          {
+            "text": " pork chops",
+            "start": 654,
+            "end": 665
+          },
+          {
+            "text": " at least 145°F (63°C) for medium-rare, 160°F (71°C) for medium, and 170°F (77°C) for well-done.",
+            "start": 698,
+            "end": 794
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.7334600687026978,
+        "threshold": 0.85,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "3813",
+      "source_id": "13806",
+      "task": "Summary",
+      "model": "llama-2-7b-chat",
+      "change": "poe_fixes_false_positive",
+      "prompt": "Summarize the following news within 99 words:\nBig Brother 25 spoilers: Someone goes home, new HOH crowned\nCameron Hardin enjoyed another week of being in charge.\nBut his third week as the Head of Household came to an end.\nCameron targeted Felicia Cannon for eviction, putting her on the block next to Mecole Hayes.\nCameron also won the Power of Veto, allowing him to keep nominations the same.\nDuring the October 5 episode of Big Brother 25, the houseguests sent the final person home.\nPeople evicted from this point become members of the BB25 jury.\nWho got evicted from the Big Brother house?\nMecole Hayes and Felicia Cannon gave speeches about wanting to remain in the game.\nAnd then it was time for another Big Brother Eviction Ceremony.\nCory Wurtenbeger voted to evict Mecole, Cirie Fields voted to evict Mecole, and Blue Kim voted to evict Mecole.\nHost Julie Chen Moonves took the show to commercial with a 3-0 vote in place.\nMatt Klotz voted to evict Mecole, Jag Bains voted to evict Mecole, America Lopez voted to evict Mecole, and Bowie Jane voted to evict Mecole (in order).\nBy a vote of 7-0, Mecole Hayes was evicted from the Big Brother house.\nMecole went after Cory and America on her way out, telling the rest of the house to target them.\nA new Big Brother 25 HOH\nThe HOH Competition was based on Instagram-like photos shared on the house screens. The houseguests got to see them ahead of time and were then quizzed on what they saw.\nEight people answered questions about what they had seen. It was done in rounds, with players answering true or false.\nThe competition finished in a tie between Bowie Jane and Felicia (perfect scores).\nThe tie-breaker question was to name the number of minutes for how long Jared Fields was a zombie.\nBowie Jane won the challenge by getting the closest number.\nThis is the first time Bowie Jane has won a competition. She is now the Head of Household for Week 10.\nBowie Jane will host a Nomination Ceremony on Friday (October 6). Who will she target? Stay tuned!\nMore from the world of Big Brother\nCirie Fields just set a Big Brother record. It may also foreshadow more records being broken.\nA report revealed that producers are working on an all-winners season of Big Brother. It could air during the winter months on CBS.\nThe official Traitors 2 cast list was also released. The group includes Big Brother alums, Survivor legends, and people from Bachelor Nation.\nBig Brother 25 airs on CBS.\noutput:",
+      "answer": "On the latest episode of Big Brother 25, Mecole Hayes was evicted from the house with a unanimous vote of 7-0. Bowie Jane won the HOH competition and will nominate houseguests for eviction. This is Bowie's first win in a competition. Cirie Fields has set a new Big Brother record, and producers are reportedly working on an all-winners season of the show. Additionally, the cast list for the upcoming spinoff series, Traitors 2, has been released.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.3489590883255005,
+        "threshold": 0.3,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " spinoff",
+            "start": 400,
+            "end": 408
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.65960693359375,
+        "threshold": 0.85,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "5198",
+      "source_id": "13522",
+      "task": "Summary",
+      "model": "mistral-7B-instruct",
+      "change": "poe_fixes_false_positive",
+      "prompt": "Summarize the following news within 105 words:\nSavannah Chrisley and new boyfriend Robert Shiver double date with Grayson Chrisley and girlfriend\nSavannah Chrisley is enjoying life with a new man by her side.\nThe Chrisley Knows Best star revealed she was seeing former Auburn player Robert Shiver last month, and now she is double dating with her brother, Grayson Chrisley, and his girlfriend.\nOver the weekend, the Chrisley siblings took in a Zach Bryan performance, where the couples wore matching shirts.\nIt was a moment that allowed Savannah to be herself in the midst of the chaos that has been her life over the last over the last year.\nSeeing the Unlocked with Savannah Chrisley podcast host spending time with someone and being in a serious dating situation hasn’t happened since she was on and off with her ex-fiance, Nic Kerdiles.\nRobert may be a newer man, but she is already gushing over him.\nSavannah Chrisley enjoyed weekend double date\nHitting the town with her younger brother, Grayson Chrisley, was something Chrisley Knows Best viewers didn’t see coming.\nSavannah Chrisley took guardianship over him and their younger sister/niece, Chloe, last November ahead of their parents, Todd and Julie Chrisley, reporting to federal prison.\nGrayson grew up on the hit reality TV show, and knowing he is almost an adult is a wild concept. But Savannah was ready to spend time with him and his girlfriend as she and Robert Shiver attended Zac Bryan’s concert with Grayson and his girlfriend.\nSavannah Chrisley gushes over Robert Shiver\nAfter announcing she was seeing someone on Nick Viall’s podcast, Savannah Chrisley’s new beau was identified as Robert Shiver.\nWhile doing press for FOX’s Special Forces: World’s Toughest Test, the Growing Up Chrisley star talked about her relationship with her new guy, gushing about him the entire time.\nSavannah said, “I obviously went on a podcast and spilled my guts and now I laugh and I’m like, ‘Alright, no more drinking lime before a podcast.’ I’ve learned my lesson there. But this is a relationship that I’m like, ‘I want to protect and love and even who knows where it’s going to end up,’ but even if it [didn’t end] up as The One, I am so grateful to have met [him].”\nShe also went on to say that “God knew” what they both needed. Robert has children, which helps because Savannah is very serious about being there for her siblings. She is their guardian and the constant in their lives, so it’s important she is dating someone who understands.\nWhether this relationship lasts remains to be seen, but Robert must be divorced before they can move toward anything super serious.\noutput:",
+      "answer": "Savannah Chrisley of \"Chrisley Knows Best\" and her younger brother, Grayson Chrisley, are double dating. Savannah began dating former Auburn football player Robert Shiver earlier this year. The siblings spent the weekend attending a concert together with their significant others. While speaking about her new relationship on Nick Viall's podcast, Savannah gushed about Shiver and stated that God brought them together for a reason.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.5084741115570068,
+        "threshold": 0.3,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " stated that God brought them together for a reason",
+            "start": 380,
+            "end": 431
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.768068790435791,
+        "threshold": 0.85,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "2656",
+      "source_id": "11908",
+      "task": "Summary",
+      "model": "llama-2-13b-chat",
+      "change": "poe_fixes_false_negative",
+      "prompt": "Summarize the following news within 77 words:\nBeer and ice cream. It doesn't exactly spring to mind when you think of classic food pairings -- old friends such as bacon and eggs or steak and cabernet. But Colorado's New Belgium Brewery and the folks at Ben & Jerry's are teaming up on a beer inspired by ice cream -- salted caramel brownie ice cream, to be precise. \"At this time I can confirm that Ben & Jerry's and New Belgium are collaborating to raise awareness around issues we are passionate about, and that the results will be delicious,\" New Belgium's Director of Sustainability, Jenn Vervier, said in a statement. Both companies have a history of social activism, and the new project will be no different, they say. Their release doesn't say what the campaign will be all about, but Ben & Jerry's Senior Global Marketing Manager Jay Curley promises it will be \"impactful.\" \"We're big fans of New Belgium Brewery, their values, and their fun culture, and of course their beer,\" he said. \"We're excited for the campaign we've developed together.\" The companies will announce the details later this year, and the beer is set to hit shelves in the fall. New Belgium and Ben & Jerry's are both what are called \"B Corporations,\" a certification issued by the private non-profit B Labs to companies that meet its social, environmental, accountability and transparency standards. New Belgium supports sustainable agriculture, climate change and other initiatives, while Ben & Jerry's -- now a subsidiary of global conglomerate Unilever -- stays true to its hippie roots with support for environmental initiatives, fair trade efforts, marriage equality and more. Last month, Ben & Jerry's cofounder Ben Cohen said he'd be open to the idea of a marijuana-infused ice cream someday, news that set pot fans ablaze. But sadly for beer fans, there's no talk of a beer-flavored ice cream. Not yet anyway.\n\noutput:",
+      "answer": "Sure! Here's the summary in 77 words:\n\nNew Belgium Brewery and Ben & Jerry's are partnering on a limited-release beer inspired by salted caramel brownie ice cream. The brew will hit shelves in the fall, with proceeds supporting social and environmental causes. Both companies have a history of activism and are certified \"B Corporations.\" There are currently no plans for a beer-flavored ice cream.",
+      "gold_spans": [
+        {
+          "label": "Evident Conflict",
+          "text": "with proceeds supporting social and environmental causes.",
+          "start": 203,
+          "end": 260
+        }
+      ],
+      "standard": {
+        "score": 0.137587308883667,
+        "threshold": 0.3,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.937057614326477,
+        "threshold": 0.85,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " proceeds",
+            "start": 207,
+            "end": 216
+          },
+          {
+            "text": " social and environmental",
+            "start": 227,
+            "end": 252
+          }
+        ]
+      }
+    },
+    {
+      "id": "3814",
+      "source_id": "13806",
+      "task": "Summary",
+      "model": "llama-2-13b-chat",
+      "change": "poe_fixes_false_negative",
+      "prompt": "Summarize the following news within 99 words:\nBig Brother 25 spoilers: Someone goes home, new HOH crowned\nCameron Hardin enjoyed another week of being in charge.\nBut his third week as the Head of Household came to an end.\nCameron targeted Felicia Cannon for eviction, putting her on the block next to Mecole Hayes.\nCameron also won the Power of Veto, allowing him to keep nominations the same.\nDuring the October 5 episode of Big Brother 25, the houseguests sent the final person home.\nPeople evicted from this point become members of the BB25 jury.\nWho got evicted from the Big Brother house?\nMecole Hayes and Felicia Cannon gave speeches about wanting to remain in the game.\nAnd then it was time for another Big Brother Eviction Ceremony.\nCory Wurtenbeger voted to evict Mecole, Cirie Fields voted to evict Mecole, and Blue Kim voted to evict Mecole.\nHost Julie Chen Moonves took the show to commercial with a 3-0 vote in place.\nMatt Klotz voted to evict Mecole, Jag Bains voted to evict Mecole, America Lopez voted to evict Mecole, and Bowie Jane voted to evict Mecole (in order).\nBy a vote of 7-0, Mecole Hayes was evicted from the Big Brother house.\nMecole went after Cory and America on her way out, telling the rest of the house to target them.\nA new Big Brother 25 HOH\nThe HOH Competition was based on Instagram-like photos shared on the house screens. The houseguests got to see them ahead of time and were then quizzed on what they saw.\nEight people answered questions about what they had seen. It was done in rounds, with players answering true or false.\nThe competition finished in a tie between Bowie Jane and Felicia (perfect scores).\nThe tie-breaker question was to name the number of minutes for how long Jared Fields was a zombie.\nBowie Jane won the challenge by getting the closest number.\nThis is the first time Bowie Jane has won a competition. She is now the Head of Household for Week 10.\nBowie Jane will host a Nomination Ceremony on Friday (October 6). Who will she target? Stay tuned!\nMore from the world of Big Brother\nCirie Fields just set a Big Brother record. It may also foreshadow more records being broken.\nA report revealed that producers are working on an all-winners season of Big Brother. It could air during the winter months on CBS.\nThe official Traitors 2 cast list was also released. The group includes Big Brother alums, Survivor legends, and people from Bachelor Nation.\nBig Brother 25 airs on CBS.\noutput:",
+      "answer": "Here's the summary within 106 words:\n\nOn the latest episode of Big Brother 25, Mecole Hayes was evicted from the house after a unanimous vote. Bowie Jane won the HOH competition and became the new head of household. Cirie Fields set a record for most times nominated for eviction. Additionally, there are plans for an all-winners season of Big Brother and the official cast list for Traitors 2 was released.",
+      "gold_spans": [
+        {
+          "label": "Evident Baseless Info",
+          "text": "Cirie Fields set a record for most times nominated for eviction.",
+          "start": 216,
+          "end": 280
+        }
+      ],
+      "standard": {
+        "score": 0.19627156853675842,
+        "threshold": 0.3,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.9999110698699951,
+        "threshold": 0.85,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " after a unanimous vote.",
+            "start": 118,
+            "end": 142
+          },
+          {
+            "text": " Cirie Fields set a record for most times nominated for eviction.",
+            "start": 215,
+            "end": 280
+          }
+        ]
+      }
+    },
+    {
+      "id": "2874",
+      "source_id": "11945",
+      "task": "Summary",
+      "model": "gpt-4-0613",
+      "change": "poe_new_false_positive",
+      "prompt": "Summarize the following news within 200 words:\nThere is a special kind of hell reserved for the women who fall into the clutches of today's Jihadi fighters. We are all familiar with the brutality of ISIS, the self-anointed Islamic State, or Boko Haram, the Nigerian terrorists who have pledged allegiance to ISIS. This new wave of violent Islamist groups proudly brandishes medieval methods of cruelty through modern technology as a tool of recruitment and intimidation. But there is something very different about the way they treat women. The jihadi chiefs have a strategy beyond the battlefield. Their treatment of their female victims plays an important part in their ambitious radical strategy. Killing the enemy, the men, is a tactic for winning battles and conquering territory. What they do to women has an altogether different purpose: It is part of the larger plan of building a \"caliphate,\" a Sharia-ruled state complete with controls and norms harking back to the seventh century or, rather, to the group's interpretation of life in the early days of Islam. Yazidi girls who slipped ISIS after its siege of Mount Sinjar describe how they were sent to slave warehouses along with hundreds of other women. There, they were lined up in groups of 50 and displayed for ISIS fighters to choose among them, some for marriage, others for sexual slavery. The stories told to journalists or to human rights workers are confirmed by doctors who have examined the girls and say they have found evidence of repeated sexual assault. An investigation by Human Rights Watch found  \"a system of organized rape and sexual assault, sexual slavery, and forced marriage by ISIS forces,\" actions that the group says \"are war crimes and may be crimes against humanity.\" In Nigeria, Boko Haram also has a very specific approach to women. The 276 students kidnapped one year ago make up a small portion of the 2,000 women and girls kidnapped by the group since 2014, according to  Amnesty International. There, too, women captives move from house to house and village to village, forced to convert when they are not Muslim, and prepare for marriage to jihadis. It's a stark change from the previous generation of jihadis, when Osama bin Laden headed al Qaeda. Women were not a big part of al Qaeda's immediate plans because al Qaeda, unlike ISIS, viewed the establishment of a caliphate as a distant goal, one for future generations. In contrast, ISIS is actively engaged in building those social structures. And if you want to build a new society, you need more than soldiers. You also need women. Women are indispensable for establishing a functioning community, even one whose laws are brutally repressive. Even if women are viewed as the property of men, they are still needed, not just for cooking, cleaning and sex, but to keep the home and raise children; hence the methodical capture, assault and subjugation. It is no accident that Boko Haram has targeted students, as it did in Chibok, or that Somalia's Al-Shabaab Islamists killed scores of women in the massacre at Kenya's Garissa University in Kenya. As in previous conflicts, women are spoils of war and rape is a weapon of war. It is a way to humiliate the enemy, a \"reward\" for soldiers and a tactic of ethnic cleansing. During the Bosnian war of the 1990s, experts said Serbian soldiers engaged in systematic rape, thinking the babies of raped Bosnian Muslim women would be Serbian. In Darfur, government-backed militias were accused of using mass rape to humiliate the non-Arab groups. But this is different. The women are not simply abused and discarded. ISIS and Boko Haram are enslaving them and incorporating them into the daily life of territories they rule, subjecting them to asphyxiating restrictions and abuses that have caused many of them to attempt suicide, according to some of those who escaped -- a phenomenon reminiscent of Afghanistan during the rule of the Taliban, another radical Islamic group that managed to take control and impose unspeakable rules for women. ISIS is going to great lengths to prove how its treatment of women, including the selling of Yazidi prisoners as slaves, is in keeping with Islamic law. Its online magazine cites Islamic writings proclaiming: \"We will conquer your Rome, break your crosses, and enslave your women, by the permission of Allah.\" The worst fate is reserved for non-Muslims, such as Yazidis, but Muslim women in areas seized by Islamists have seen disaster. From Mosul, Iraq's second-largest city, a modern town until ISIS conquered it last year, women say, \"They have withheld all freedoms from us\" and describe oppressive, fear-filled lives. The brutality of the new jihadis is more than mere sadism. If it is madness, it is madness with a method. And when it comes to women, the method is one that aims to control them as a way to establish the society they envision, one where some women say life is simply not worth living.\n\noutput:",
+      "answer": "The rise of extremist militant groups such as ISIS and Boko Haram has seen the use of women as a tool of war. This new wave of violent Islamist groups proudly brandishes medieval methods of cruelty through modern technology as a tool of recruitment and intimidation. However, there is something very different about the way they treat women. The treatment of their female victims plays an important part in their ambitious radical strategy, which is part of a larger plan of building a \"caliphate,\" a Sharia-ruled state complete with controls and norms harking back to the seventh century. Captures of women are a part of this strategy, using them as slaves and wives, and forcing them to convert to Islam. This is a stark change from the previous generation of jihadis, when Osama bin Laden headed al Qaeda. Women were not a big part of al Qaeda's immediate plans because al Qaeda, unlike ISIS, viewed the establishment of a caliphate as a distant goal, one for future generations.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.17743730545043945,
+        "threshold": 0.3,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.9800563454627991,
+        "threshold": 0.85,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " forcing them to convert to Islam",
+            "start": 672,
+            "end": 705
+          }
+        ]
+      }
+    },
+    {
+      "id": "4747",
+      "source_id": "13962",
+      "task": "Summary",
+      "model": "gpt-3.5-turbo-0613",
+      "change": "poe_new_false_positive",
+      "prompt": "Summarize the following news within 75 words:\nTish County standout Reese Moore signs with Freed-Hardeman\nReese Moore, a senior from Tishomingo County High School, signs with Freed-Hardeman University. Reese signed her National Letter of Intent on October 23rd, after committing back on June 25th.\nThough she is known for her success in basketball, Reese Moore is coming off a very successful volleyball season. The Lady Braves volleyball team finished 13-8 after a second-round playoff loss to the eventual state champions, the Newton County Lady Cougars. Moore is one of the few student-athletes in the state to score 1,000+ points in basketball as well as 1,000+ kills in volleyball. With the completion of this volleyball season, it appears basketball is the future for Reese Moore.\nThe 5’11” guard averaged 20 points and 8.2 rebounds per game for the Lady Braves last year and is looking forward to an even bigger season this year. Moore helped lead the Lady Braves to a 29-3 season last year, which ended in a loss in the 4A state quarterfinals to the eventual runner-up state champions, the Pontotoc Lady Warriors. Moore was also selected for the 2023 North All-Star Game by the Mississippi Association of Coaches. Moore is looking forward to a special year in her final season at Tishomingo County.\nThe Freed-Hardeman Lady Lions are coming off a 24-10 season in which Coach Joshua Epperson led them to a Mid-South Conference Tournament Championship. The Lady Lions lost in the second round of the NAIA Tournament to the eventual National Champions, the Clarke Lady Pride. There is no doubt that Reese Moore will fit in well with the winning mindset of Coach Epperson and the Lady Lions.\nReese Moore and the Lady Braves will be in action on October 28th at the TCHS Jamboree. The Lady Braves will officially begin their season on November 7th, on the road, at Alcorn Central.\noutput:",
+      "answer": "Reese Moore, a standout athlete from Tishomingo County High School, has signed with Freed-Hardeman University. Moore, known for her success in basketball, also had a successful volleyball season. She is one of the few student-athletes in the state to score over 1,000 points in basketball and get over 1,000 kills in volleyball. Moore is looking forward to her final season at Tishomingo County and is excited to join the winning mindset of Coach Epperson and the Lady Lions at Freed-Hardeman University.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.04368550330400467,
+        "threshold": 0.3,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.8966902494430542,
+        "threshold": 0.85,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " 1,000",
+            "start": 261,
+            "end": 267
+          }
+        ]
+      }
+    },
+    {
+      "id": "250",
+      "source_id": "15634",
+      "task": "Summary",
+      "model": "llama-2-13b-chat",
+      "change": "poe_new_false_negative",
+      "prompt": "Summarize the following news within 162 words:\nEmy Afalava is a loyal American and decorated veteran.  He was born in American Samoa, a U.S. territory since 1900. He has been subject to American law his whole life and thinks he should be a citizen. The Constitution would agree.  The Fourteenth Amendment declares that \"All persons born ... in the United States, and subject to the jurisdiction thereof, are citizens of the United States.\" Yet, Afalava has been denied the right to vote because the federal government insists that he is no citizen.  How can it be, in the 21st century, that Americans born on U.S. soil are denied the rights of citizenship? That injustice clouds the recent celebration of the 115th anniversary of the decision of American Samoa to join the United States.  It is a wrong that Afalava and other American Samoans are now seeking to right in a federal lawsuit before the D.C. Circuit. A decision could come any day. Since the United States was established, it adhered to the rule that those born on U.S. lands were U.S. citizens.  The rule is colorblind, yet the only exception that the Supreme Court has ever declared was not. The infamous Dred Scott case legitimized slavery as it declared that free African-Americans had \"no rights that the white man was bound to respect.\"  Though they were Americans, they were not citizens under the Constitution. A Civil War later, the 14th Amendment reversed the ruling in the Dred Scott case. Today, the Dred Scott case has come to be regarded as one of the worst decisions in the history of the Supreme Court. But racial discrimination didn't end there. In 1904, a Puerto Rican woman named Isabel Gonzalez sailed for New York.  Because Puerto Rico was U.S. territory, she believed herself to be a U.S. citizen.  But officials at Ellis Island labeled her an undesirable alien and prevented her from entering the mainland.  She sued, with some reason to hope for a favorable ruling. Yet the Supreme Court that eventually heard Gonzalez's case was still racist.  In preceding years, for example, it had permitted a flat ban on naturalizing anyone of the Chinese race. And, in a case addressing the status of recently acquired island territories such as Puerto Rico, the justices had cited the alleged racial inferiority of tropical peoples as reason to treat these lands as second-class U.S. territories.  Justice Edward Douglas White's opinion stated that U.S. sovereignty extended over them, but that their residents did not hold the same constitutional rights as other Americans.  He did so, he privately revealed, because \"he was much preoccupied by the danger of racial and social questions.\" In the Gonzalez case, the justices agreed unanimously that Puerto Ricans were not aliens and thus not subject to immigration laws.  But they declined to decide whether or not Gonzalez was a citizen.  Though preoccupied by fears that islanders were \"savages\" and racially unfit for citizenship, they were unwilling to violate the Constitution. As a result of the court ruling, federal officials were able to deny Gonzalez and others the full panoply of rights conferred on citizens for years. As Isabel Gonzalez's lawyer told the Court, declaring that residents of America's island territories are not U.S. citizens would mean adding to \"precedents in our history of which we are least proud.\" Those precedents, he warned the Court, had been \"repudiated by the American people in the Civil War, by three amendments to the Constitution of the United States, by this court, and by ... advancing civilization.\" Surely, 147 years after the Dred Scott case was overturned, the time has come to put an end to this farce. In the past century, the inhabitants of every other U.S. island territory have become citizens. Today, Emy Afalava and his fellow American Samoans are the last Americans still waiting to become citizens.\n\noutput:",
+      "answer": "Emy Afalava, a decorated veteran born in American Samoa, is fighting for his right to citizenship despite being subject to American law his entire life. The Constitution grants citizenship to all persons born in the US, but the federal government denies Afalava and other American Samoans this right. This injustice has its roots in historical racism, as seen in the Dred Scott case, which denied citizenship to free African Americans. Similar discrimination was faced by Isabel Gonzalez, a Puerto Rican woman who was labeled an \"undesirable alien\" when she tried to enter the US in 1904. The Supreme Court eventually granted her citizenship, but the fight for equal rights continues for Afalava and other US territory inhabitants.",
+      "gold_spans": [
+        {
+          "label": "Evident Conflict",
+          "text": "The Supreme Court eventually granted her citizenship",
+          "start": 589,
+          "end": 641
+        }
+      ],
+      "standard": {
+        "score": 0.5403193235397339,
+        "threshold": 0.3,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " Supreme Court eventually granted her citizenship",
+            "start": 592,
+            "end": 641
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.0737234354019165,
+        "threshold": 0.85,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "4036",
+      "source_id": "13843",
+      "task": "Summary",
+      "model": "llama-2-13b-chat",
+      "change": "poe_new_false_negative",
+      "prompt": "Summarize the following news within 87 words:\n'Young and the Restless' Spoilers: Nick Forces Sally To Choose-- Either Him Or Adam?\nThe Young and the Restless (Y&R) spoilers for the week of October 23 tease that Nick Newman (Joshua Morrow) forces Sally Spectra (Courtney Hope) to choose between him and Adam Newman (Mark Grossman). The CBS weekly promo shows Nick in a fight with Adam, demanding Sally to choose between them.\nSoap Opera Digest reports that Nick refuses to let Adam ruin his relationship with Sally. After learning Sally has unresolved feelings for Adam, breaking up with the redhead. He urged her to sort out her feelings for his brother so they could move forward.\nSally feels conflicted between the brothers. She cares deeply for Nick and has started to fall in love with him. However, she has a strong connection with Adam and cannot shake her feelings for him. She can't choose between them. She refuses to do it and considers leaving them both to avoid taking a stand.\nThe Young and the Restless spoilers say that Sally and Adam hit the sheets during the week of October 23. It doesn't change her feelings for Nick but solidifies her connection to Adam.\nNick and Adam want Sally to make a decision between them. They both promise her security and undying support. She cannot imagine her life without them in her life. Nick refuses to sit on the sidelines while Adam makes a play for Sally. He attacks Adam, trying to force him to leave Sally alone.\nThe brothers get into a physical altercation. Sally breaks them up, ordering them to stop fighting with each other. Nick turns to Sally and demands she decide who she wants to be with.\nThe Young and the Restless spoilers say that Sally's decision will shock the viewers. She must make the decision that is best for her future.\nY&R fans, which Newman brothers do you think Sally will pick? Keep watching The Young and the Restless, airing weekdays on CBS and streaming on Paramount Plus. Please share your thoughts with me in the comments section below. Remember to follow me to read more of my content.\noutput:",
+      "answer": "Sure! Here's the summary within 89 words:\n\nOn The Young and the Restless, Nick (Joshua Morrow) forces Sally (Courtney Hope) to choose between him and his brother Adam (Mark Grossman), after learning she has unresolved feelings for Adam. Sally is torn between the two brothers, but ultimately makes a decision that will shock viewers. Will she choose the secure and dependable Nick or the passionate and exciting Adam? Tune in to find out!",
+      "gold_spans": [
+        {
+          "label": "Subtle Baseless Info",
+          "text": "Will she choose the secure and dependable Nick or the passionate and exciting Adam?",
+          "start": 334,
+          "end": 417
+        }
+      ],
+      "standard": {
+        "score": 0.32060685753822327,
+        "threshold": 0.3,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " and",
+            "start": 398,
+            "end": 402
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.181559219956398,
+        "threshold": 0.85,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "5852",
+      "source_id": "13637",
+      "task": "Data2txt",
+      "model": "mistral-7B-instruct",
+      "change": "poe_fixes_false_positive",
+      "prompt": "Instruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': 'Hollister Brewing Company', 'address': '6980 Marketplace Dr', 'city': 'Goleta', 'state': 'CA', 'categories': 'Restaurants, Food, Breweries, American (Traditional), Brewpubs', 'hours': {'Monday': '11:30-19:30', 'Tuesday': '11:30-19:30', 'Wednesday': '11:30-19:30', 'Thursday': '11:30-19:30', 'Friday': '11:30-20:0', 'Saturday': '11:30-20:0', 'Sunday': '11:30-19:30'}, 'attributes': {'BusinessParking': {'garage': False, 'street': False, 'validated': False, 'lot': True, 'valet': False}, 'RestaurantsReservations': True, 'OutdoorSeating': True, 'WiFi': 'free', 'RestaurantsTakeOut': True, 'RestaurantsGoodForGroups': True, 'Music': None, 'Ambience': {'touristy': False, 'hipster': False, 'romantic': False, 'divey': False, 'intimate': False, 'trendy': False, 'upscale': False, 'classy': True, 'casual': True}}, 'business_stars': 3.5, 'review_info': [{'review_stars': 1.0, 'review_date': '2022-01-06 18:56:07', 'review_text': \"I miss the old menu a lot! The staff here isn't as friendly and the bartenders drink on the job here including there bar manager! Where's Tom at to take control! Saw the manager tana take shots with employees and completely ignoring guest! Not okay!\"}, {'review_stars': 4.0, 'review_date': '2021-12-22 17:25:43', 'review_text': \"So, so, so excited to have new chef and brand new menu. The favorites from the old still remain but they have been kicked up a notch in flavor. It was such a pleasant surprise and long overdue.\\n\\nI get the Korean chicken wings. I can honestly say they are the best at Hollister and now the chicken comes juicy, not dry, and tons of flavor.\\n\\nI love that Hollister makes their own dressings. I do like getting a salad every once in awhile.\\n\\nMy hubs was actually pleased with the change and finally enjoys eating there. We will be there today!\\n\\nHollister is conveniently located in a large shopping area and has an array of beers they brew right in the restaurant. Full bar and some wine to choose from.\\n\\nHollister has been a staple with my family and we are so happy there's a new menu. Give it a try!!\"}, {'review_stars': 1.0, 'review_date': '2021-12-19 23:13:07', 'review_text': \"Waited 30min until asked to take our drink & food order. \\nVery slow service, if your hungry don't expect to eat soon you will be waiting along time. We had kids and already sat down or else we would of left .\"}]}\nOverview:",
+      "answer": "Hollister Brewing Company is a restaurant in Goleta, CA that serves American (Traditional) cuisine. The restaurant has a Brewpub atmosphere, outdoor seating, and WiFi available for guests. Customers may also place orders for takeout and group seating is available.\nThe business has an average rating of 3.5 out of 5 stars and customers have reviewed their experience at the restaurant. One customer expressed dissatisfaction with the current management and staff, stating that they were not as friendly and the bartenders drank alcohol while working. Another customer was impressed with the new menu, especially the Korean chicken wings which they described as being the best in the area. They also appreciated that Hollister made their own dressings and enjoyed the convenience of the location. However, yet another customer had a negative experience due to slow service. Overall, customers seem to appreciate the changes made to the menu and enjoy dining at Hollister Brewing Company for its American cuisine, outdoor seating, and unique atmosphere.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.3190760016441345,
+        "threshold": 0.3,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " atmosphere",
+            "start": 1039,
+            "end": 1050
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.6514469981193542,
+        "threshold": 0.85,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "11292",
+      "source_id": "14991",
+      "task": "Data2txt",
+      "model": "gpt-4-0613",
+      "change": "poe_fixes_false_positive",
+      "prompt": "Instruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': 'Pierre Lafond Wine Bistro', 'address': '516 State St', 'city': 'Santa Barbara', 'state': 'CA', 'categories': 'Bakeries, Food, Delis, Bars, Wine Bars, American (New), Local Flavor, Italian, Nightlife, Restaurants', 'hours': {'Monday': '11:0-21:0', 'Tuesday': '11:0-21:0', 'Wednesday': '11:0-21:0', 'Thursday': '11:0-21:0', 'Friday': '11:0-21:0', 'Saturday': '11:0-21:0', 'Sunday': '11:0-21:0'}, 'attributes': {'BusinessParking': {'garage': False, 'street': True, 'validated': False, 'lot': False, 'valet': False}, 'RestaurantsReservations': True, 'OutdoorSeating': True, 'WiFi': 'free', 'RestaurantsTakeOut': True, 'RestaurantsGoodForGroups': True, 'Music': None, 'Ambience': {'touristy': False, 'hipster': False, 'romantic': False, 'divey': False, 'intimate': False, 'trendy': False, 'upscale': False, 'classy': False, 'casual': False}}, 'business_stars': 3.5, 'review_info': [{'review_stars': 5.0, 'review_date': '2015-01-27 02:35:09', 'review_text': 'The location on State Street closed down, too bad.  But the one in Montecito is still open and serving great food.  Lots of vegetarian items to choose from that are exceptionally good!  Love the fresh, organic salads. The daily vegetable risotto is always fantastic. Have been eating at the restaurant on State Street for years, but will now go to the Montecito location.'}, {'review_stars': 5.0, 'review_date': '2015-01-26 21:45:03', 'review_text': \"A Montecito local's favorite, this is a relaxing, private cafe with a sweet outdoor patio and nice selection of healthy (some organic) food and treats. The coffee is nice too - they brew Peet's. Enjoy!\"}, {'review_stars': 4.0, 'review_date': '2014-10-12 04:22:20', 'review_text': 'This is a fun place for cheese and wine. They have Wine samples and a fan static cheese plate appetizer that includes blue cheese, Brie, and boscottis. Sit outside of you can to enjoy the nightlife as it happens.\\nSitting outside watching people walk by is so entertaining'}]}\nOverview:",
+      "answer": "Pierre Lafond Wine Bistro is a well-rated local business in Santa Barbara, California, located at 516 State Street. The establishment, which operates seven days a week from 11:00 to 21:00, offers a variety of services, including free Wi-Fi, outdoor seating, takeout, and is suitable for group dining. On-site parking is not available, but street parking is. The restaurant is categorized under Bakeries, Food, Delis, Bars, Wine Bars, American (New), Local Flavor, Italian, Nightlife, and Restaurants. While the State Street location has closed, customers have praised its Montecito location for its great food, particularly the vegetarian options, organic salads, and daily vegetable risotto. The cafe is also appreciated for its relaxing ambiance, outdoor patio, and selection of healthy food and treats. It is particularly popular for its cheese and wine offerings.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.8360721468925476,
+        "threshold": 0.3,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " On-site parking is not available,",
+            "start": 300,
+            "end": 334
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.6692913770675659,
+        "threshold": 0.85,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "8906",
+      "source_id": "14575",
+      "task": "Data2txt",
+      "model": "mistral-7B-instruct",
+      "change": "poe_fixes_false_negative",
+      "prompt": "Instruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': 'Emilios Ristorante & Bar', 'address': '324 W Cabrillo Blvd', 'city': 'Santa Barbara', 'state': 'CA', 'categories': 'Italian, Restaurants', 'hours': None, 'attributes': {'BusinessParking': {'garage': False, 'street': True, 'validated': False, 'lot': False, 'valet': False}, 'RestaurantsReservations': True, 'OutdoorSeating': True, 'WiFi': 'no', 'RestaurantsTakeOut': True, 'RestaurantsGoodForGroups': True, 'Music': None, 'Ambience': {'romantic': True, 'intimate': False, 'touristy': False, 'hipster': False, 'divey': False, 'classy': False, 'trendy': False, 'upscale': False, 'casual': False}}, 'business_stars': 3.5, 'review_info': [{'review_stars': 5.0, 'review_date': '2012-07-08 23:36:48', 'review_text': \"I love Emilios and can't wait for them to re-open!  The goat cheese salad is amazing, as are the chicken and risotto, and the staff are so great.  Fine dining at its finest.\"}, {'review_stars': 5.0, 'review_date': '2012-04-22 21:52:13', 'review_text': 'This is the perfect spot for a special dinner out (even with children)! The food is excellent and the wait staff are so attentive and responsive.'}, {'review_stars': 4.0, 'review_date': '2012-04-13 02:18:51', 'review_text': \"stopped in for dinner at the recommendation of a nearby inn.\\n\\na bit uptight for the beach but maybe i don't really know santa barbara?\\n\\nsalad was good.\\n\\nboar was very good.\\n\\nservice was good.\\n\\nthe mousse was really good.\\n\\nand the hostess who does not miss any of her workouts was nice too.\"}]}\nOverview:",
+      "answer": "Emilios Ristorante & Bar is an Italian restaurant located at 324 W Cabrillo Blvd in Santa Barbara, CA. They offer outdoor seating and takeout services. Customers have highly praised the restaurant for its excellent food and attentive staff. The goat cheese salad, chicken dish, and risotto are among the standout menu items. The restaurant also has a classy and romantic ambiance that makes it a great spot for a special dinner out. Although the restaurant does not offer WiFi, customers can still enjoy their meal in a peaceful setting. Overall, Emilios Ristorante & Bar is a highly recommended restaurant for anyone looking for a memorable dining experience in Santa Barbara.",
+      "gold_spans": [
+        {
+          "label": "Evident Conflict",
+          "text": "classy",
+          "start": 351,
+          "end": 357
+        }
+      ],
+      "standard": {
+        "score": 0.19719697535037994,
+        "threshold": 0.3,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.9986081719398499,
+        "threshold": 0.85,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " restaurant",
+            "start": 328,
+            "end": 339
+          },
+          {
+            "text": " has a classy",
+            "start": 344,
+            "end": 357
+          }
+        ]
+      }
+    },
+    {
+      "id": "6763",
+      "source_id": "13992",
+      "task": "Data2txt",
+      "model": "gpt-3.5-turbo-0613",
+      "change": "poe_fixes_false_negative",
+      "prompt": "Instruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': 'Kogilicious', 'address': '956 Embarcadero Del Norte', 'city': 'Isla Vista', 'state': 'CA', 'categories': 'Korean, Restaurants', 'hours': {'Monday': '10:0-23:0', 'Tuesday': '10:0-23:0', 'Wednesday': '10:0-23:0', 'Thursday': '10:0-23:0', 'Friday': '10:0-23:0', 'Saturday': '10:0-23:0', 'Sunday': '10:0-23:0'}, 'attributes': {'BusinessParking': {'garage': False, 'street': True, 'validated': False, 'lot': False, 'valet': False}, 'RestaurantsReservations': False, 'OutdoorSeating': True, 'WiFi': 'no', 'RestaurantsTakeOut': True, 'RestaurantsGoodForGroups': True, 'Music': None, 'Ambience': {'romantic': False, 'intimate': False, 'touristy': False, 'hipster': False, 'divey': False, 'classy': False, 'trendy': False, 'upscale': False, 'casual': True}}, 'business_stars': 4.0, 'review_info': [{'review_stars': 5.0, 'review_date': '2015-12-31 04:01:57', 'review_text': \"Half and half beef ribs and pork FTW.  Best I've *ever* had, and I've had a lot of good Korean food.\"}, {'review_stars': 5.0, 'review_date': '2015-08-31 01:14:22', 'review_text': \"So. Good. So good. A Kogilicious spicy chicken burrito is one of my favorite foods in the world. But all of the proteins are fantastic- beef, spicy pork, tofu; can't go wrong. Taco, burrito, both are great. And so reasonably priced! Pay cash; you'll get a giant burrito for less than $7, which is unheard of elsewhere in IV. This town desperately needs a proper Korean restaurant, but in the meantime, Kogilicious hits the spot.\"}, {'review_stars': 4.0, 'review_date': '2015-07-22 23:44:51', 'review_text': 'Three words, Spicy Pork Burrito.\\n\\nBomb.\\n\\nBring cash, they charge more if you use a card.'}]}\nOverview:",
+      "answer": "Kogilicious is a Korean restaurant located at 956 Embarcadero Del Norte in Isla Vista, CA. The restaurant is known for its delicious Korean cuisine and is highly rated by customers, with an average rating of 4.0 stars. The business offers a variety of menu options, including beef ribs, pork, spicy chicken, tofu, tacos, and burritos. Customers have praised the quality and taste of the food, with one customer stating that it is the best Korean food they have ever had. The prices at Kogilicious are also reasonable, with customers mentioning that they can get a giant burrito for less than $7, which is considered a great deal in the area. The restaurant does not accept credit cards, so customers are advised to bring cash to avoid additional charges. Kogilicious has outdoor seating and offers takeout services. Overall, Kogilicious is a popular local business that provides delicious Korean food at affordable prices.",
+      "gold_spans": [
+        {
+          "label": "Evident Conflict",
+          "text": "The restaurant does not accept credit cards",
+          "start": 642,
+          "end": 685
+        }
+      ],
+      "standard": {
+        "score": 0.07994070649147034,
+        "threshold": 0.3,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.918842077255249,
+        "threshold": 0.85,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " credit",
+            "start": 672,
+            "end": 679
+          }
+        ]
+      }
+    },
+    {
+      "id": "11179",
+      "source_id": "14972",
+      "task": "Data2txt",
+      "model": "gpt-3.5-turbo-0613",
+      "change": "poe_new_false_positive",
+      "prompt": "Instruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': 'Due Lune Cucina', 'address': '1 State St', 'city': 'Santa Barbara', 'state': 'CA', 'categories': 'Restaurants, Italian', 'hours': {'Monday': '11:0-21:0', 'Tuesday': '11:0-21:0', 'Wednesday': '11:0-21:0', 'Thursday': '11:0-21:0', 'Friday': '11:0-22:0', 'Saturday': '8:0-22:0', 'Sunday': '8:0-21:0'}, 'attributes': {'BusinessParking': {'garage': False, 'street': True, 'validated': False, 'lot': False, 'valet': True}, 'RestaurantsReservations': True, 'OutdoorSeating': True, 'WiFi': 'free', 'RestaurantsTakeOut': True, 'RestaurantsGoodForGroups': True, 'Music': None, 'Ambience': {'touristy': False, 'hipster': False, 'romantic': False, 'divey': False, 'intimate': False, 'trendy': False, 'upscale': False, 'classy': True, 'casual': False}}, 'business_stars': 4.0, 'review_info': [{'review_stars': 4.0, 'review_date': '2020-02-07 22:50:35', 'review_text': 'Came here after taking the morning train to Santa Barbara.  What a cool spot!  Just across the water and friendly staff are awaiting you.  Decent menu for the morning crowd as well.  Pretty busy even on a weekday.  Food and service was great.  Killer spot to take in an enjoyable meal to an adventure in Santa Barbara'}, {'review_stars': 1.0, 'review_date': '2020-01-08 23:38:08', 'review_text': 'Please note: this restaurant is no longer open for business. The phone goes to voice mail and requests you to make a reservation and leave contact info\\n\\nThey will NOT be returning your call. Kind of irresponsible on their part to not honestly let patrons know that they are no longer open \\n\\nThe website still lists their hours and indicates that they are active and open \\n\\nTHEY ARE NEITHER ACTIVE OR OPEN, BUT THEY SURE ARE DISHONEST AND DECEPTIVE!!!!'}, {'review_stars': 5.0, 'review_date': '2019-12-31 03:34:20', 'review_text': \"Food and service is solid 5 stars - the pastas were each delicious and compared with some of the best Italian restaurants in NY / SF / LA etc. They clearly care about quality and crafting flavorful dishes. Please keep up that standard. Looking forward to being back any time I'm in the area!!\"}]}\nOverview:",
+      "answer": "Due Lune Cucina is an Italian restaurant located at 1 State St in Santa Barbara, CA. The restaurant offers a variety of Italian dishes and has received positive reviews for its food and service. One customer mentioned that they visited the restaurant after taking the morning train to Santa Barbara and found it to be a cool spot with friendly staff. They also praised the menu for the morning crowd and mentioned that the restaurant was busy even on a weekday. Another customer gave the restaurant a 1-star review, stating that the restaurant is no longer open for business and criticized them for not being honest about their closure. However, a different customer gave Due Lune Cucina a 5-star review, praising the food and service and comparing it to some of the best Italian restaurants in cities like New York, San Francisco, and Los Angeles. Overall, Due Lune Cucina has a rating of 4.0 stars and has been described as a solid choice for Italian cuisine in the Santa Barbara area.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.1036536917090416,
+        "threshold": 0.3,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.9089325070381165,
+        "threshold": 0.85,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " San Francisco",
+            "start": 816,
+            "end": 830
+          }
+        ]
+      }
+    },
+    {
+      "id": "7026",
+      "source_id": "14039",
+      "task": "Data2txt",
+      "model": "gpt-4-0613",
+      "change": "poe_new_false_positive",
+      "prompt": "Instruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': \"Killer B's BBQ Bar and Grill\", 'address': '731 De La Guerra Plz', 'city': 'Santa Barbara', 'state': 'CA', 'categories': 'Sports Bars, Bars, Barbeque, Nightlife, Restaurants', 'hours': {'Tuesday': '11:30-23:0', 'Wednesday': '11:30-23:0', 'Thursday': '11:30-1:0', 'Friday': '11:30-1:0', 'Saturday': '11:30-1:30', 'Sunday': '9:0-23:0'}, 'attributes': {'BusinessParking': {'garage': True, 'street': False, 'validated': False, 'lot': False, 'valet': False}, 'RestaurantsReservations': False, 'OutdoorSeating': True, 'WiFi': 'free', 'RestaurantsTakeOut': True, 'RestaurantsGoodForGroups': True, 'Music': False, 'Ambience': {'romantic': False, 'intimate': False, 'classy': False, 'hipster': False, 'divey': False, 'touristy': False, 'trendy': False, 'upscale': False, 'casual': True}}, 'business_stars': 3.0, 'review_info': [{'review_stars': 1.0, 'review_date': '2015-08-05 18:22:54', 'review_text': \"This place really made my hemorrhoids flare up. The food came pretty quickly but unfortunately for me it wreaked havoc on my stomach. Within one hour of finishing my food I found myself sitting on a public toilet in downtown Santa Blahblah between a movie theater and a Marshells. The porcelain toilet shone in the way that only a toilet used by countless homeless men, as not only a receptacle for their excrement but also a handy place to nap, could shine. That being said when I left that not so holy of throne rooms it was stained with with the dark blood of man who hasn't been comfortable on a toilet for far too long.\"}, {'review_stars': 1.0, 'review_date': '2015-05-18 17:26:02', 'review_text': \"My fiancee and I frequented Killer B's at their State street location, and I would have given it a 3.5 star at that time.  It was always so-so. A good place to grab a quick drink, or a quick bite when you want something quick and easy, nothing fancy.  The servers were always rather annoying and not very friendly or quick, and they always spent more time talking to each other than to their tables. \\n\\nWe finally decided to try out the new Killer B location with the intent of using our Axxess card there, and we left without even ordering food.  \\n\\nWe sat at a table inside, and was greeted by the bartender who was EXTREMELY rude and unfriendly.  He literally walked away from me mid sentence. He tried everything possible to avoid eye contact, and he had absolutely not hustle in his step. That however wasn't even the last straw.  We went ahead and ordered two drinks, a beer for me and a cosmopolitan for the lady. the cosmo was GROSS! I honestly think that he forgot to put he alcohol in the drink.  It was watered down and tasteless.  \\n\\nBad service, bad drinks... we decided not to continue and order what we can only assume would be bad food. \\n\\nWill never be returning here by my own decision.  Too many other good restaurants to waste time on this place.  We walked over the Santa Barbara Brew and enjoyed a delicious dinner and drinks that actually had alcohol in them.\"}, {'review_stars': 1.0, 'review_date': '2015-05-10 21:37:39', 'review_text': \"Such a shame!\\n\\nThis review is not based on the food at this establishment, rather on the lack of service and attention.\\n\\nI was in Santa Barbara for the day on the weekend of Cinco de Mayo. It was a Sunday around 2pm and I had been looking for a place to eat when I searched for a BBQ joint nearby.\\n\\nWhen I got to the place I walked into the courtyard where a band was setting up and a few people were gathered.\\n\\nAs I walked into the place there was a sign that read something like please wait to be seated.\\n\\nThe girl behind the bar was talking with some other girl and when I asked whether I could sit anywhere there was no response, not even a glance.\\n\\nThe possible owner of the place (An older leathery looking fellow) walked in and ushered a server outside to do something and again, no attention to the new walk in what so ever.\\n\\nFinally I asked the guy behind the line what's going on and he finally told me that they are offering a Cinco de Mayo menu and no BBQ in sight.\\n\\nSo... this place get a 1 star from me and a promise that I will NEVER come back again!\\n\\nWhen I worked in the restaurant business back in NYC there was NO SUCH THING as letting a walk in just stand there unattended within 30 seconds or less. At least acknowledge the person and let them feel like you gave a S!\\n\\nI had high hopes for this place... alas!\"}]}\nOverview:",
+      "answer": "Killer B's BBQ Bar and Grill, located at 731 De La Guerra Plz, Santa Barbara, CA, is a sports bar that offers barbeque, nightlife, and restaurant services. It is open from Tuesday to Sunday with varied hours and offers a casual ambience suitable for groups. There's free Wi-Fi, outdoor seating, and takeout options. It does not, however, require reservations and does not offer live music. Parking is available in the garage. Despite these amenities, it has a 3-star business rating due to negative customer reviews. Complaints include problems with the food and service. Reviewers mentioned rude staff, a lack of attention to customers, and unpleasant experiences related to food quality. Based on these reviews, patrons have been disappointed with their experiences at this establishment.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.07752157747745514,
+        "threshold": 0.3,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.9984681010246277,
+        "threshold": 0.85,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " does not offer live music.",
+            "start": 362,
+            "end": 389
+          }
+        ]
+      }
+    },
+    {
+      "id": "5828",
+      "source_id": "13633",
+      "task": "Data2txt",
+      "model": "mistral-7B-instruct",
+      "change": "poe_new_false_negative",
+      "prompt": "Instruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': 'Viva Modern Mexican', 'address': '1114 State St', 'city': 'Santa Barbara', 'state': 'CA', 'categories': 'Breakfast & Brunch, Venues & Event Spaces, Peruvian, Event Planning & Services, Bars, Nightlife, Latin American, Restaurants, Cocktail Bars, Seafood, Tapas/Small Plates, Mexican', 'hours': None, 'attributes': {'BusinessParking': {'garage': True, 'street': True, 'validated': False, 'lot': False, 'valet': False}, 'RestaurantsReservations': True, 'OutdoorSeating': True, 'WiFi': 'free', 'RestaurantsTakeOut': True, 'RestaurantsGoodForGroups': True, 'Music': False, 'Ambience': {'touristy': False, 'hipster': False, 'romantic': False, 'divey': False, 'intimate': False, 'trendy': False, 'upscale': False, 'classy': True, 'casual': False}}, 'business_stars': 3.5, 'review_info': [{'review_stars': 5.0, 'review_date': '2019-10-15 02:28:28', 'review_text': 'so sad !!!! It was so good. If you open somewhere else will you let your fans know ! Loved your margarita flights ( the best fresh margaritas I have ever had ) and light fresh,flavorful  salads.'}, {'review_stars': 1.0, 'review_date': '2019-09-01 19:31:50', 'review_text': \"My husband got really bad food poisoning from this place. We ate there Friday evening and he's been vomiting etc since. He is currently in the ER for treatment. To top it off they dropped a plate and glass flew everywhere and cut my ankle.\"}, {'review_stars': 5.0, 'review_date': '2019-08-26 02:49:23', 'review_text': 'We had our rehearsal dinner and welcome party here in July and it was so perfect!! We rented the upstairs space for the evening and had 30 guests for the rehearsal dinner and then the rest of the guests (about 75 people) joined after for drinks. The taco buffet was delicious!!! And the space was exactly what we wanted for our group.  Dina, the Events Coordinator, was incredibly helpful throughout our planning process, starting in January and right through the event itself. All of the staff here were amazing. I highly recommend this restaurant for anyone looking to host a similar event, or even for dinner - the food was amazing!!'}]}\nOverview:",
+      "answer": "Viva Modern Mexican is a popular restaurant in Santa Barbara, California, that offers a variety of services and amenities to its customers. The business categories listed for Viva Modern Mexican include Breakfast & Brunch, Venues & Event Spaces, Peruvian, Event Planning & Services, Bars, Nightlife, Latin American, Restaurants, Cocktail Bars, Seafood, Tapas/Small Plates, and Mexican. \n\nBased on the reviews provided in the structured data, Viva Modern Mexican appears to have a reputation for offering high-quality cuisine, with many customers praising the freshness and flavor of their dishes. The restaurant also has outdoor seating available, making it a great option for customers who want to enjoy their meals in a relaxing environment. In addition, Viva Modern Mexican is said to be a great venue for hosting events such as rehearsal dinners and parties, with helpful staff and easy accessibility. \n\nHowever, not all customers have had positive experiences at Viva Modern Mexican. One customer reported experiencing food poisoning after eating at the restaurant, which may be a concern for those considering dining there. Additionally, some customers have criticized the service and cleanliness of the premises. \n\nOverall, while Viva Modern Mexican appears to be a popular and well-regarded business, potential customers should be aware of the mixed reviews and take steps to ensure their safety and satisfaction when visiting the restaurant.",
+      "gold_spans": [
+        {
+          "label": "Evident Baseless Info",
+          "text": "Additionally, some customers have criticized the service and cleanliness of the premises.",
+          "start": 1130,
+          "end": 1219
+        }
+      ],
+      "standard": {
+        "score": 0.9034464955329895,
+        "threshold": 0.3,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " Additionally, some customers have criticized the service and cleanliness of the premises",
+            "start": 1129,
+            "end": 1218
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.37348857522010803,
+        "threshold": 0.85,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "11194",
+      "source_id": "14974",
+      "task": "Data2txt",
+      "model": "llama-2-13b-chat",
+      "change": "poe_new_false_negative",
+      "prompt": "Instruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': 'La Hacienda Mexican Restaurant', 'address': '298 Pine Ave', 'city': 'Goleta', 'state': 'CA', 'categories': 'Restaurants, Mexican', 'hours': {'Monday': '7:0-17:0', 'Tuesday': '7:0-17:0', 'Wednesday': '7:0-17:0', 'Thursday': '7:0-17:0', 'Friday': '7:0-17:0', 'Saturday': '7:0-17:0', 'Sunday': '7:0-17:0'}, 'attributes': {'BusinessParking': {'garage': False, 'street': False, 'validated': False, 'lot': True, 'valet': False}, 'RestaurantsReservations': True, 'OutdoorSeating': True, 'WiFi': 'no', 'RestaurantsTakeOut': True, 'RestaurantsGoodForGroups': True, 'Music': None, 'Ambience': {'touristy': False, 'hipster': False, 'romantic': False, 'divey': False, 'intimate': False, 'trendy': False, 'upscale': False, 'classy': False, 'casual': True}}, 'business_stars': 4.0, 'review_info': [{'review_stars': 5.0, 'review_date': '2021-10-27 19:55:41', 'review_text': \"Chile Rellenos lunch special was so yummy and the Chili verde ...the meat wasn't as tender as I was hoping for and the sauce was different in what I was used to.All in all it wasn't half bad.The best was our server Luz.She was friendly and made sure we were taking care of.Can't wait to go back and try something else.Very happy customers. Thank You\"}, {'review_stars': 4.0, 'review_date': '2021-09-21 03:08:14', 'review_text': \"I had Chicken tortilla soup today. It was absolutely delicious!! Can't wait for Luz/executive chef of the restaurant. Kudos to the chef!! Love her sister Juanita. Nicest sever/waitress EVER!! LOVE BOTH OF THEM DEARLY!! Would definitely recommend this restaurant ALWAYS!!\"}, {'review_stars': 5.0, 'review_date': '2021-08-19 22:34:28', 'review_text': 'Service here is the bomb!! And the food was pretty good too. We ordered off menu special plates and they accommodated us. She told us that they are focused on serving and keeping happy customers who often order off menu. I highly recommend this restaurant and will be back.'}]}\nOverview:",
+      "answer": "Sure! Here's an objective overview of La Hacienda Mexican Restaurant based on the provided structured data in JSON format:\n\nLa Hacienda Mexican Restaurant is a popular dining spot located in Goleta, CA, offering a variety of Mexican cuisine options. With an overall rating of 4.0 stars out of 5.0, the restaurant has received positive reviews from customers for its delicious food, friendly service, and welcoming ambiance.\n\nThe restaurant's hours of operation are Monday through Sunday from 7:00 am to 7:00 pm, with lunch and dinner specials available. La Hacienda offers both indoor and outdoor seating, and WiFi is not currently available. Customers can make reservations, take out their orders, or enjoy the restaurant's outdoor patio area.\n\nOne customer praised the restaurant's Chile Rellenos lunch special, describing it as \"so yummy,\" while another reviewer raved about the Chicken Tortilla Soup, saying it was \"absolutely delicious.\" Several reviewers highlighted the exceptional service provided by the staff, particularly Luz, who was described as \"friendly\" and \"attentive.\"\n\nSome reviewers noted that the meat in one of their dishes was not as tender as expected, and the sauce was different from what they were used to, but overall, the feedback was positive. Many reviewers expressed appreciation for the restaurant's willingness to accommodate special requests and recommended La Hacienda to others. Based on the reviews, La Hacienda Mexican Restaurant appears to be a great choice for delicious Mexican cuisine, attentive service, and a welcoming atmosphere in Goleta, CA.",
+      "gold_spans": [
+        {
+          "label": "Evident Conflict",
+          "text": "from 7:00 am to 7:00 pm",
+          "start": 487,
+          "end": 510
+        }
+      ],
+      "standard": {
+        "score": 0.720805823802948,
+        "threshold": 0.3,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " Monday through Sunday from 7:00 am to 7:00 pm",
+            "start": 464,
+            "end": 510
+          },
+          {
+            "text": " with lunch and dinner specials available",
+            "start": 511,
+            "end": 552
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.792176365852356,
+        "threshold": 0.85,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    }
+  ]
+}
