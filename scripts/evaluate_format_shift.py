@@ -6,12 +6,10 @@ import json
 from pathlib import Path
 
 import numpy as np
-import torch
-from transformers import AutoModelForTokenClassification, AutoTokenizer
 
 from data.evaluate import response_score, score_group
 from data.format_shift import CONDITIONS, validate
-from scripts.evaluate_model import predict_samples
+from scripts.evaluate_model import load_model, predict_samples
 
 
 COMPARISONS = (
@@ -23,17 +21,14 @@ COMPARISONS = (
 
 
 def load_json(path):
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
+    return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 def save_json(data, path):
+    """Write results atomically."""
     path = Path(path)
     temp = path.with_suffix(".tmp")
-
-    with open(temp, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2)
-
+    temp.write_text(json.dumps(data, indent=2), encoding="utf-8")
     temp.replace(path)
 
 
@@ -46,14 +41,7 @@ def load_datasets(data_dir, limit=None):
     }
 
     validate(datasets)
-
-    if limit is not None:
-        datasets = {
-            condition: samples[:limit]
-            for condition, samples in datasets.items()
-        }
-
-    return datasets
+    return {name: samples[:limit] for name, samples in datasets.items()}
 
 
 def validate_predictions(samples, preds, reference=None):
@@ -67,27 +55,21 @@ def validate_predictions(samples, preds, reference=None):
         assert len(probs) == len(offsets), sid
         assert all(0 <= p <= 1 for p in probs), sid
         assert all(
-            0 <= start <= end <= len(sample["answer"])
-            for start, end in offsets
+            0 <= s <= e <= len(sample["answer"]) for s, e in offsets
         ), sid
 
         if reference is not None:
-            assert offsets == reference[sid]["offsets"], (
-                f"Offset mismatch for {sid}"
-            )
+            assert offsets == reference[sid]["offsets"], f"Offset mismatch for {sid}"
 
 
 def paired_metrics(samples, reference, transformed, threshold):
     """Measure paired changes in response-level predictions."""
     y_true = np.array([bool(x["labels"]) for x in samples])
 
-    ref_scores = np.array([
-        response_score(reference[x["id"]]) for x in samples
-    ])
-    trans_scores = np.array([
-        response_score(transformed[x["id"]]) for x in samples
-    ])
+    def scores(preds):
+        return np.array([response_score(preds[x["id"]]) for x in samples])
 
+    ref_scores, trans_scores = scores(reference), scores(transformed)
     ref_pred = ref_scores > threshold
     trans_pred = trans_scores > threshold
 
@@ -130,46 +112,55 @@ def metric_changes(reference, transformed):
         "span_f1": transformed["span"]["f1"] - reference["span"]["f1"],
         "auroc": (
             transformed["auroc"] - reference["auroc"]
-            if reference["auroc"] is not None
-            and transformed["auroc"] is not None
+            if reference["auroc"] is not None and transformed["auroc"] is not None
             else None
         ),
     }
 
 
 def print_results(results, comparisons):
-    def pct(value):
-        return "-" if value is None else f"{100 * value:.1f}"
+    def pct(v):
+        return "-" if v is None else f"{100 * v:.1f}"
 
     print("\nDetection performance:")
     print(f"{'Condition':22s}{'Resp F1':>10s}{'Span F1':>10s}{'AUROC':>10s}")
 
-    for condition, m in results.items():
-        print(
-            f"{condition:22s}"
-            f"{pct(m['response']['f1']):>10s}"
-            f"{pct(m['span']['f1']):>10s}"
-            f"{pct(m['auroc']):>10s}"
-        )
+    for name, m in results.items():
+        values = (m["response"]["f1"], m["span"]["f1"], m["auroc"])
+        print(f"{name:22s}" + "".join(f"{pct(v):>10s}" for v in values))
 
     print("\nPaired comparisons:")
     print(
-        f"{'Comparison':38s}{'dResp F1':>10s}"
-        f"{'dSpan F1':>10s}{'dAUROC':>10s}"
-        f"{'Mean d':>10s}{'Mean |d|':>10s}{'Flip %':>9s}"
+        f"{'Comparison':38s}{'dResp F1':>10s}{'dSpan F1':>10s}"
+        f"{'dAUROC':>10s}{'Mean d':>10s}{'Mean |d|':>10s}{'Flip %':>9s}"
     )
 
     for name, m in comparisons.items():
         changes = m["metric_changes"]
+        values = [changes[k] for k in ("response_f1", "span_f1", "auroc")]
+
         print(
             f"{name:38s}"
-            f"{pct(changes['response_f1']):>10s}"
-            f"{pct(changes['span_f1']):>10s}"
-            f"{pct(changes['auroc']):>10s}"
-            f"{m['mean_signed_score_change']:10.4f}"
-            f"{m['mean_absolute_score_change']:10.4f}"
-            f"{pct(m['flip_rate']):>9s}"
+            + "".join(f"{pct(v):>10s}" for v in values)
+            + f"{m['mean_signed_score_change']:10.4f}"
+            + f"{m['mean_absolute_score_change']:10.4f}"
+            + f"{pct(m['flip_rate']):>9s}"
         )
+
+
+def validate_cache(output_dir, metadata, reuse_predictions):
+    metadata_path = output_dir / "run_metadata.json"
+
+    if list(output_dir.glob("*_preds.json")):
+        if not reuse_predictions:
+            raise ValueError(
+                "Predictions already exist. Use a new output directory or --reuse_predictions."
+            )
+
+        if not metadata_path.exists() or load_json(metadata_path) != metadata:
+            raise ValueError("Cached predictions have incompatible run metadata.")
+
+    save_json(metadata, metadata_path)
 
 
 def main():
@@ -200,24 +191,14 @@ def main():
     output_dir.mkdir(parents=True, exist_ok=True)
 
     metadata = {
-        "model_path": args.model_path,
-        "data_dir": args.data_dir,
-        "answer_only": args.answer_only,
-        "original_preds": args.original_preds,
-        "batch_size": args.batch_size,
-        "limit": args.limit,
+        key: getattr(args, key)
+        for key in (
+            "model_path", "data_dir", "answer_only",
+            "original_preds", "batch_size", "limit",
+        )
     }
 
-    metadata_path = output_dir / "run_metadata.json"
-    existing_preds = list(output_dir.glob("*_preds.json"))
-
-    if existing_preds:
-        if not args.reuse_predictions:
-            raise ValueError("Predictions already exist. Use a new output directory or --reuse_predictions.")
-        if not metadata_path.exists() or load_json(metadata_path) != metadata:
-            raise ValueError("Cached predictions have incompatible run metadata.")
-
-    save_json(metadata, metadata_path)
+    validate_cache(output_dir, metadata, args.reuse_predictions)
 
     model = tokenizer = None
     predictions, results = {}, {}
@@ -236,25 +217,17 @@ def main():
             preds = load_json(pred_path)
 
         else:
+            # Load the model only if inference is needed.
             if model is None:
-                device = (
-                    "cuda" if torch.cuda.is_available()
-                    else "mps" if torch.backends.mps.is_available()
-                    else "cpu"
-                )
-                print(f"Loading {args.model_path} on {device}")
-                tokenizer = AutoTokenizer.from_pretrained(args.model_path)
-                model = AutoModelForTokenClassification.from_pretrained(
-                    args.model_path
-                ).to(device)
+                model, tokenizer = load_model(args.model_path)
 
             preds = predict_samples(
                 model, tokenizer, samples,
-                answer_only=args.answer_only,
-                batch_size=args.batch_size,
+                answer_only=args.answer_only, batch_size=args.batch_size,
             )
 
         validate_predictions(samples, preds, predictions.get("original"))
+
         predictions[condition] = preds
         results[condition] = score_group(samples, preds, args.threshold)
 
@@ -265,13 +238,12 @@ def main():
     comparisons = {}
 
     for ref, trans in COMPARISONS:
-        name = f"{ref}_to_{trans}"
-        comparisons[name] = paired_metrics(
-            samples, predictions[ref], predictions[trans], args.threshold
-        )
-        comparisons[name]["metric_changes"] = metric_changes(
-            results[ref], results[trans]
-        )
+        comparisons[f"{ref}_to_{trans}"] = {
+            **paired_metrics(
+                samples, predictions[ref], predictions[trans], args.threshold
+            ),
+            "metric_changes": metric_changes(results[ref], results[trans]),
+        }
 
     summary = {
         **metadata,

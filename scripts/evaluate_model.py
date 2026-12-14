@@ -1,7 +1,6 @@
-"""Evaluate any Hugging Face-compatible binary token hallucination detector.
 
-Run from repository root with: python -m scripts.evaluate_model --help
-"""
+"""Evaluate any Hugging Face-compatible binary token hallucination detector."""
+
 import argparse
 import json
 from pathlib import Path
@@ -15,31 +14,61 @@ from data.evaluate import (
 )
 
 
+def load_model(model_path):
+    device = (
+        "cuda" if torch.cuda.is_available()
+        else "mps" if torch.backends.mps.is_available()
+        else "cpu"
+    )
+
+    print(f"Loading {model_path} on {device}")
+    tokenizer = AutoTokenizer.from_pretrained(model_path)
+    model = AutoModelForTokenClassification.from_pretrained(model_path).to(device)
+
+    if model.config.num_labels != 2:
+        raise ValueError(f"Expected 2 output labels; found {model.config.num_labels}")
+
+    return model, tokenizer
+
+
 def predict_samples(model, tokenizer, samples, *, answer_only=False, batch_size=2):
-    """Predict answer-token probabilities; pad batches to reduce GPU overhead."""
+    """Predict answer-token probabilities using padded batches."""
     predictions = {}
     model.eval()
     device = next(model.parameters()).device
 
     for start in range(0, len(samples), batch_size):
         batch = samples[start:start + batch_size]
-        encodings = [encode_example(tokenizer, x["prompt"], x["answer"], x["labels"],
-                                    answer_only=answer_only) for x in batch]
+
+        encodings = [
+            encode_example(
+                tokenizer, x["prompt"], x["answer"], x["labels"],
+                answer_only=answer_only,
+            )
+            for x in batch
+        ]
+
         inputs = tokenizer.pad(
-            [{"input_ids": enc["input_ids"], "attention_mask": enc["attention_mask"]}
-             for enc in encodings],
+            [
+                {"input_ids": enc["input_ids"], "attention_mask": enc["attention_mask"]}
+                for enc in encodings
+            ],
             padding=True, return_tensors="pt",
         ).to(device)
+
         with torch.inference_mode():
             logits = model(**inputs).logits
             probs = torch.softmax(logits.float(), dim=-1)[..., 1].cpu()
 
         for sample, enc, row in zip(batch, encodings, probs):
             length = len(enc["input_ids"])
-            predictions[sample["id"]] = prediction_from_encoding(enc, row[:length].tolist())
+            predictions[sample["id"]] = prediction_from_encoding(
+                enc, row[:length].tolist()
+            )
 
-        if (start + len(batch)) % 100 < batch_size or start + len(batch) == len(samples):
-            print(f"Predicted {start + len(batch)}/{len(samples)}", flush=True)
+        done = start + len(batch)
+        if done % 100 < batch_size or done == len(samples):
+            print(f"Predicted {done}/{len(samples)}", flush=True)
 
     return predictions
 
@@ -68,54 +97,62 @@ def main():
     if args.tune_on_dev and args.split == "train":
         parser.error("Do not tune a threshold on dev while reporting train metrics")
 
-    device = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
-    print(f"Loading {args.model_path} on {device}")
-    tokenizer = AutoTokenizer.from_pretrained(args.model_path)
-    model = AutoModelForTokenClassification.from_pretrained(args.model_path).to(device)
-    if model.config.num_labels != 2:
-        raise ValueError(f"Expected 2 output labels; found {model.config.num_labels}")
+    model, tokenizer = load_model(args.model_path)
 
-    with open(args.data, encoding="utf-8") as f:
-        data = json.load(f)
-    samples = [x for x in data if x["split"] == args.split]
-    if args.limit is not None:
-        samples = samples[:args.limit]
+    data = json.loads(Path(args.data).read_text(encoding="utf-8"))
+    samples = [x for x in data if x["split"] == args.split][:args.limit]
+
     if not samples:
         parser.error("No examples found for requested split")
 
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
-    run_name = args.split if args.limit is None else f"{args.split}_first{args.limit}"
-    if args.answer_only:
-        run_name += "_answer_only"
 
-    predictions = predict_samples(model, tokenizer, samples,
-                                  answer_only=args.answer_only, batch_size=args.batch_size)
+    suffix = "_answer_only" if args.answer_only else ""
+    run_name = args.split
+    if args.limit is not None:
+        run_name += f"_first{args.limit}"
+    run_name += suffix
+
+    def predict(samples):
+        return predict_samples(
+            model, tokenizer, samples,
+            answer_only=args.answer_only, batch_size=args.batch_size,
+        )
+
+    predictions = predict(samples)
     pred_path = output_dir / f"{run_name}_preds.json"
     pred_path.write_text(json.dumps(predictions), encoding="utf-8")
 
     threshold = args.threshold
+
     if args.tune_on_dev:
         if args.split == "dev" and args.limit is None:
             dev_samples, dev_preds = samples, predictions
         else:
-            # Tune on the full development set, even if test --limit is specified.
+            # Always tune on the full development set.
             dev_samples = [x for x in data if x["split"] == "dev"]
-            dev_preds = predict_samples(model, tokenizer, dev_samples,
-                                        answer_only=args.answer_only, batch_size=args.batch_size)
-            dev_suffix = "_answer_only" if args.answer_only else ""
-            (output_dir / f"dev{dev_suffix}_preds.json").write_text(
-                json.dumps(dev_preds), encoding="utf-8")
+            dev_preds = predict(dev_samples)
+
+            (output_dir / f"dev{suffix}_preds.json").write_text(
+                json.dumps(dev_preds), encoding="utf-8"
+            )
+
         threshold = tune_threshold(dev_samples, dev_preds, metric=args.tune_metric)
         print(f"Dev-tuned {args.tune_metric} threshold: {threshold:.2f}")
 
     results = evaluate(samples, predictions, threshold=threshold)
-    results["model_path"] = args.model_path
-    results["answer_only"] = args.answer_only
-    results["split"] = args.split
+    results.update(
+        model_path=args.model_path,
+        answer_only=args.answer_only,
+        split=args.split,
+    )
+
     if args.bootstrap:
         results["bootstrap_95ci"] = bootstrap_ci(samples, predictions, threshold)
+
     print(format_table(results))
+
     results_path = output_dir / f"{run_name}_results.json"
     results_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(f"Saved {pred_path} and {results_path}")

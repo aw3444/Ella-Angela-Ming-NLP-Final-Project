@@ -1,3 +1,6 @@
+
+"""Create rebalanced and size-matched RAGTruth training datasets."""
+
 import argparse
 import json
 import math
@@ -13,12 +16,8 @@ SEED = 42
 
 def group_by_task_and_label(samples):
     groups = defaultdict(lambda: {0: [], 1: []})
-
-    for example in samples:
-        task = example["task_type"]
-        label = int(bool(example["labels"]))
-        groups[task][label].append(example)
-
+    for x in samples:
+        groups[x["task_type"]][int(bool(x["labels"]))].append(x)
     return groups
 
 
@@ -34,21 +33,17 @@ def compute_retention_fraction(groups, target_rate):
     fractions = []
 
     for task, labels in sorted(groups.items()):
-        n_pos = len(labels[1])
-        n_neg = len(labels[0])
-        n_total = n_pos + n_neg
+        n_neg, n_pos = len(labels[0]), len(labels[1])
 
-        if n_pos == 0 or n_neg == 0:
+        if not n_pos or not n_neg:
             raise ValueError(f"Missing response class in {task}")
 
-        max_retained = min(
+        fraction = min(
             n_pos / target_rate,
             n_neg / (1 - target_rate),
-        )
+        ) / (n_pos + n_neg)
 
-        fraction = max_retained / n_total
         fractions.append(fraction)
-
         print(f"{task} maximum retention: {fraction:.4%}")
 
     return min(fractions)
@@ -57,55 +52,41 @@ def compute_retention_fraction(groups, target_rate):
 def create_subsets(train_samples, seed=SEED):
     groups = group_by_task_and_label(train_samples)
 
-    # Preserve the original overall hallucination prevalence.
+    # Preserve overall prevalence and relative task proportions.
     target_rate = hallucination_rate(train_samples)
-
-    # Preserve the original relative task proportions.
     retention = compute_retention_fraction(groups, target_rate)
 
     print(f"\nTarget prevalence: {target_rate:.4%}")
     print(f"Common retention fraction: {retention:.4%}")
 
     rng = random.Random(seed)
-
-    rebalanced = []
-    size_matched = []
+    rebalanced, size_matched = [], []
 
     for task, labels in sorted(groups.items()):
         positives = labels[1].copy()
         negatives = labels[0].copy()
 
-        n_pos = len(positives)
-        n_neg = len(negatives)
-        n_total = n_pos + n_neg
-
-        original_rate = n_pos / n_total
-
-        # Same number of examples for this task in both subsets.
+        n_total = len(positives) + len(negatives)
         target_size = math.floor(retention * n_total)
-
-        # Rebalanced: equalize hallucination prevalence.
-        rb_pos = round(target_size * target_rate)
-        rb_neg = target_size - rb_pos
-
-        # Size-matched: preserve original hallucination prevalence.
-        sm_pos = round(target_size * original_rate)
-        sm_neg = target_size - sm_pos
-
-        assert 0 <= rb_pos <= n_pos
-        assert 0 <= rb_neg <= n_neg
-        assert 0 <= sm_pos <= n_pos
-        assert 0 <= sm_neg <= n_neg
+        original_rate = len(positives) / n_total
 
         # Shared random ordering maximizes overlap between subsets.
         rng.shuffle(positives)
         rng.shuffle(negatives)
 
-        rebalanced.extend(positives[:rb_pos])
-        rebalanced.extend(negatives[:rb_neg])
+        # Rebalanced equalizes prevalence; size-matched preserves it.
+        for subset, rate in (
+            (rebalanced, target_rate),
+            (size_matched, original_rate),
+        ):
+            n_pos = round(target_size * rate)
+            n_neg = target_size - n_pos
 
-        size_matched.extend(positives[:sm_pos])
-        size_matched.extend(negatives[:sm_neg])
+            assert 0 <= n_pos <= len(positives)
+            assert 0 <= n_neg <= len(negatives)
+
+            subset.extend(positives[:n_pos])
+            subset.extend(negatives[:n_neg])
 
     rng.shuffle(rebalanced)
     rng.shuffle(size_matched)
@@ -114,68 +95,55 @@ def create_subsets(train_samples, seed=SEED):
 
 
 def verify_subsets(original, rebalanced, size_matched):
-    original_groups = group_by_task_and_label(original)
-    rb_groups = group_by_task_and_label(rebalanced)
-    sm_groups = group_by_task_and_label(size_matched)
-
-    assert set(original_groups) == set(rb_groups) == set(sm_groups)
     assert len(rebalanced) == len(size_matched)
 
     original_ids = {x["id"] for x in original}
     original_rate = hallucination_rate(original)
 
-    # Check that subsets contain unique original training examples.
     for subset in (rebalanced, size_matched):
         ids = {x["id"] for x in subset}
 
         assert len(ids) == len(subset)
-        assert ids.issubset(original_ids)
+        assert ids <= original_ids
         assert all(x["split"] == "train" for x in subset)
+
+    groups = [
+        group_by_task_and_label(samples)
+        for samples in (original, rebalanced, size_matched)
+    ]
+
+    assert set(groups[0]) == set(groups[1]) == set(groups[2])
 
     print("\nPer-task statistics:")
 
-    for task in sorted(original_groups):
-        orig_pos = len(original_groups[task][1])
-        orig_neg = len(original_groups[task][0])
+    for task in sorted(groups[0]):
+        orig, rb, sm = [
+            group[task][0] + group[task][1]
+            for group in groups
+        ]
 
-        rb_pos = len(rb_groups[task][1])
-        rb_neg = len(rb_groups[task][0])
+        orig_rate, rb_rate, sm_rate = map(
+            hallucination_rate, (orig, rb, sm)
+        )
 
-        sm_pos = len(sm_groups[task][1])
-        sm_neg = len(sm_groups[task][0])
+        assert len(rb) == len(sm) > 0
 
-        orig_count = orig_pos + orig_neg
-        rb_count = rb_pos + rb_neg
-        sm_count = sm_pos + sm_neg
-
-        assert rb_count == sm_count
-        assert rb_count > 0
-
-        orig_task_rate = orig_pos / orig_count
-        rb_rate = rb_pos / rb_count
-        sm_rate = sm_pos / sm_count
-
-        # Rebalanced prevalence matches the overall target.
-        assert abs(rb_rate - original_rate) <= 1 / rb_count
-
-        # Size-matched prevalence matches original task prevalence.
-        assert abs(sm_rate - orig_task_rate) <= 1 / sm_count
-
-        # Original task proportions are preserved.
-        orig_proportion = orig_count / len(original)
-        rb_proportion = rb_count / len(rebalanced)
-
-        assert abs(orig_proportion - rb_proportion) < 0.001
+        # Preserve the intended prevalence and task proportions.
+        assert abs(rb_rate - original_rate) <= 1 / len(rb)
+        assert abs(sm_rate - orig_rate) <= 1 / len(sm)
+        assert abs(
+            len(orig) / len(original)
+            - len(rb) / len(rebalanced)
+        ) < 0.001
 
         print(f"\n{task}:")
-        print(f"  Original:     {orig_count} ({orig_task_rate:.4%})")
-        print(f"  Rebalanced:   {rb_count} ({rb_rate:.4%})")
-        print(f"  Size-matched: {sm_count} ({sm_rate:.4%})")
+        print(f"  Original:     {len(orig)} ({orig_rate:.4%})")
+        print(f"  Rebalanced:   {len(rb)} ({rb_rate:.4%})")
+        print(f"  Size-matched: {len(sm)} ({sm_rate:.4%})")
 
     rb_rate = hallucination_rate(rebalanced)
     sm_rate = hallucination_rate(size_matched)
 
-    # Match overall prevalence, allowing for integer rounding.
     assert abs(rb_rate - original_rate) < 0.001
     assert abs(sm_rate - original_rate) < 0.001
     assert abs(rb_rate - sm_rate) < 0.001
@@ -188,56 +156,31 @@ def verify_subsets(original, rebalanced, size_matched):
 
 def main():
     parser = argparse.ArgumentParser()
-
-    parser.add_argument(
-        "--data",
-        default="data/processed/ragtruth_data.json",
-    )
-    parser.add_argument(
-        "--output_dir",
-        default="data/processed",
-    )
-    parser.add_argument(
-        "--seed",
-        type=int,
-        default=SEED,
-    )
-
+    parser.add_argument("--data", default="data/processed/ragtruth_data.json")
+    parser.add_argument("--output_dir", default="data/processed")
+    parser.add_argument("--seed", type=int, default=SEED)
     args = parser.parse_args()
 
-    with open(args.data, encoding="utf-8") as f:
-        samples = json.load(f)
+    samples = json.loads(Path(args.data).read_text(encoding="utf-8"))
 
-    train_samples = [
-        x for x in samples if x["split"] == "train"
-    ]
-
-    other_samples = [
-        x for x in samples if x["split"] != "train"
-    ]
+    train_samples = [x for x in samples if x["split"] == "train"]
+    other_samples = [x for x in samples if x["split"] != "train"]
 
     print(f"Original training examples: {len(train_samples)}")
     print(f"Sampling seed: {args.seed}")
 
-    (
-        rebalanced_train,
-        size_matched_train,
-        target_rate,
-        retention,
-    ) = create_subsets(train_samples, seed=args.seed)
-
-    verify_subsets(
-        train_samples,
-        rebalanced_train,
-        size_matched_train,
+    rebalanced, size_matched, target_rate, retention = create_subsets(
+        train_samples, seed=args.seed
     )
+
+    verify_subsets(train_samples, rebalanced, size_matched)
 
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
     variants = {
-        "rebalanced": rebalanced_train,
-        "size_matched": size_matched_train,
+        "rebalanced": rebalanced,
+        "size_matched": size_matched,
     }
 
     for name, subset in variants.items():
@@ -260,13 +203,10 @@ def main():
         stats_path = output_dir / f"ragtruth_{name}_stats.json"
 
         data_path.write_text(
-            json.dumps(dataset, ensure_ascii=False),
-            encoding="utf-8",
+            json.dumps(dataset, ensure_ascii=False), encoding="utf-8"
         )
-
         stats_path.write_text(
-            json.dumps(stats, indent=2),
-            encoding="utf-8",
+            json.dumps(stats, indent=2), encoding="utf-8"
         )
 
         print(f"\nSaved dataset to {data_path}")
