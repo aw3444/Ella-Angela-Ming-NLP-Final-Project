@@ -1,0 +1,19 @@
+# PoE training environment
+# Python 3.10.12
+# Ubuntu Linux, NVIDIA L4 GPU
+# PyTorch CUDA 12.9 build
+
+torch==2.9.1+cu129
+torchaudio==2.9.1+cu129
+torchvision==0.24.1+cu129
+transformers==5.20.2
+datasets==5.2.0
+huggingface_hub==2.4.0
+tokenizers==0.23.3
+accelerate==1.15.0
+safetensors==0.8.0
+scikit-learn==1.7.2
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+pytest==9.2.0
