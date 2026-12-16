@@ -41,6 +41,7 @@ scripts/
 ├── eval_majority.py              # Majority-class baseline
 ├── analyze_cross_task.py         # Cross-task AUROC analysis
 ├── analyze_disagreements.py      # Standard vs. PoE error analysis
+├── analyze_significance.py       # Paired source-level bootstrap comparisons
 └── upload_model.py               # Upload checkpoints to Hugging Face
 
 tests/                           # Tests
@@ -144,6 +145,14 @@ The standard detector does not receive `task_type` as an explicit input, althoug
 
 For PoE, the task-specific bias expert is incorporated into the training objective. At inference time, only the learned detector is used.
 
+The task-only baseline uses the fraction of training responses in each task containing a hallucination. PoE instead uses the fraction of labeled answer tokens that are hallucinated in each task, computed from the full training split with the detector's tokenizer. The token priors remain fixed during training; they do not use development or test labels.
+ 
+| Task | Training response prevalence | Training token prevalence (PoE) |
+|---|---:|---:|
+| QA | 31.4% | 8.4% |
+| Summary | 31.1% | 3.1% |
+| Data2txt | 69.2% | 4.8% |
+
 ### Rebalanced and Size-Matched Datasets
 
 Generate both training subsets:
@@ -197,6 +206,23 @@ checkpoints/<experiment>/seed_<seed>/
 ├── training_history.json
 └── training_summary.json
 ```
+
+### Product-of-Experts Detector
+ 
+Train and evaluate the PoE detector on the original RAGTruth split:
+ 
+```bash
+python -m scripts.train_standard \
+    --experiment poe \
+    --seed 123
+ 
+python -m scripts.evaluate_model \
+    --model_path checkpoints/poe/seed_123/final \
+    --tune_on_dev \
+    --output_dir results/poe/seed_123
+```
+ 
+The PoE objective is implemented in `src/models/poe_loss.py` and integrated into the shared trainer in `src/train.py`. The training summary records the token priors and best validation checkpoint. The seed-123 run environment is recorded in `results/poe/poe_environment.txt` (a version record rather than a standalone installation procedure).
 
 ### Multiple Training Seeds
 
@@ -420,13 +446,31 @@ This analysis compares response-level predictions from the standard and PoE dete
 - New false positives introduced by PoE.
 - New false negatives introduced by PoE.
 
-It also saves representative examples for qualitative error analysis.
+The script uses each detector's own development-tuned threshold. It saves counts by task and up to two randomly sampled examples per task and disagreement type (selection seed 0), including the source, response, gold spans, and predicted spans.
+ 
+Saved analysis outputs:
+ 
+- `results/cross_task/test_cross_task_auroc.json`
+- `results/disagreements/test_standard_vs_poe.json`
+ 
+### Paired Bootstrap Comparisons
+ 
+```bash
+python -m scripts.analyze_significance \
+    --baseline standard --candidate poe --seeds 123 --analysis all
+```
+ 
+The script resamples source clusters within tasks, using the same resample for both detectors. The saved seed-123 comparison uses 10,000 replicates and reports 95% percentile confidence intervals for metric differences, cross-task AUROC differences, and selected format-shift comparisons. These intervals quantify test-set uncertainty conditional on the trained models, not variation across training seeds.
+ 
+Saved output: `results/significance/standard_vs_poe/seed_123/all.json`.
 
 ## Model Checkpoints
 
 Model weights are stored separately from the GitHub repository.
 
 The evaluation scripts accept either a local checkpoint directory or a Hugging Face model identifier through `--model_path`.
+
+The saved PoE seed-123 checkpoint is available at [aw28/ragtruth-modernbert-poe-seed-123](https://huggingface.co/aw28/ragtruth-modernbert-poe-seed-123), revision `08581f3f25fa2ab0b6ac2bdce481a8d3a378c429` (access may require authentication).
 
 To upload a trained checkpoint:
 
@@ -455,7 +499,14 @@ These include:
 - Cross-task AUROC matrices.
 - Standard versus PoE disagreement analysis.
 
-For multi-seed experiments, we report the mean and standard deviation across training seeds while holding the dataset fixed.
+For multi-seed experiments, we report the mean and standard deviation across training seeds while holding the dataset fixed. The PoE comparison below is for matching seed-123 runs.
+
+| Detector | Threshold | Response F1 (%) | Span F1 (%) | Pooled AUROC (%) | Task-macro AUROC (%) |
+|---|---:|---:|---:|---:|---:|
+| Standard (123) | 0.30 | 76.31 | 56.10 | 89.54 | 85.79 |
+| PoE (123) | 0.85 | 75.82 | 54.42 | 88.60 | 85.00 |
+ 
+The complete per-task metrics and predictions are in `results/standard/seed_123/` and `results/poe/seed_123/`.
 
 ## References
 
