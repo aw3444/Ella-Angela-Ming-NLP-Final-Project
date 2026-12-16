@@ -1,0 +1,14 @@
+{
+  "experiment": "poe",
+  "data": "data/processed/ragtruth_data.json",
+  "seed": 789,
+  "answer_only": false,
+  "best_checkpoint": "checkpoints/poe/seed_789/checkpoint-6792",
+  "best_metric": 0.532269347358603,
+  "global_step": 10188,
+  "token_priors": {
+    "Summary": 0.030806480609466256,
+    "Data2txt": 0.04817866817739122,
+    "QA": 0.08433704216852109
+  }
+}
