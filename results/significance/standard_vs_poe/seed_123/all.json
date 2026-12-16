@@ -1,0 +1,314 @@
+{
+  "settings": {
+    "analysis": "all",
+    "baseline": "standard",
+    "candidate": "poe",
+    "seeds": [
+      123
+    ],
+    "n_boot": 10000,
+    "bootstrap_seed": 42,
+    "data": "data/processed/ragtruth_data.json",
+    "output_dir": "results/significance"
+  },
+  "results": {
+    "main": {
+      "response_f1": {
+        "difference": -0.0048802956287374855,
+        "ci_95": [
+          -0.021825696697140236,
+          0.011655394863851566
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "span_f1": {
+        "difference": -0.01677445085983098,
+        "ci_95": [
+          -0.03755829186932433,
+          0.003301543794902644
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "auroc": {
+        "difference": -0.009408812258917654,
+        "ci_95": [
+          -0.018242923141018084,
+          -0.0008080743563057976
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "macro_response_f1": {
+        "difference": 0.003989773158218579,
+        "ci_95": [
+          -0.01825223554919667,
+          0.026073875811797726
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "macro_span_f1": {
+        "difference": -0.016473066196915687,
+        "ci_95": [
+          -0.038037788685395466,
+          0.0031939086391119475
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "macro_auroc": {
+        "difference": -0.007876830625045184,
+        "ci_95": [
+          -0.019874430160748174,
+          0.0038176997170897
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "fpr_reduction": {
+        "difference": 0.02162777461582241,
+        "ci_95": [
+          0.004506915437475736,
+          0.038728530386435825
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "fnr_reduction": {
+        "difference": -0.03287380699893955,
+        "ci_95": [
+          -0.053022269353128315,
+          -0.013014129096558604
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      }
+    },
+    "cross_task": {
+      "QA_vs_QA": {
+        "difference": -0.014577702702702644,
+        "ci_95": [
+          -0.031909214951421516,
+          0.002164569173533708
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "QA_vs_Summary": {
+        "difference": -0.06483477011494254,
+        "ci_95": [
+          -0.0941024940873098,
+          -0.036440515640268824
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "QA_vs_Data2txt": {
+        "difference": -0.0073598130841122655,
+        "ci_95": [
+          -0.03772771895348333,
+          0.02225908408312746
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "Summary_vs_QA": {
+        "difference": 0.043289613142554306,
+        "ci_95": [
+          0.021388573859526222,
+          0.06610130748906573
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "Summary_vs_Summary": {
+        "difference": -0.013550822627901749,
+        "ci_95": [
+          -0.04116835962438096,
+          0.014020694624192661
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "Summary_vs_Data2txt": {
+        "difference": 0.0859446582371266,
+        "ci_95": [
+          0.04858666174143596,
+          0.12354460801852908
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "Data2txt_vs_QA": {
+        "difference": -0.009109368435793463,
+        "ci_95": [
+          -0.01728531032851286,
+          -0.0012218797274742982
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "Data2txt_vs_Summary": {
+        "difference": -0.033343755583348234,
+        "ci_95": [
+          -0.045783664340197656,
+          -0.021545638959832015
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "Data2txt_vs_Data2txt": {
+        "difference": 0.004498033455468842,
+        "ci_95": [
+          -0.01049185245753656,
+          0.019555911966591392
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      }
+    },
+    "original_to_shuffled": {
+      "response_f1": {
+        "difference": 0.011040694807603724,
+        "ci_95": [
+          -0.005908365498863993,
+          0.02830004539294753
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "span_f1": {
+        "difference": -0.003887972939272788,
+        "ci_95": [
+          -0.02034621516765668,
+          0.0122774482572587
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "auroc": {
+        "difference": -0.00055418354774317,
+        "ci_95": [
+          -0.011395624573055188,
+          0.00999063545150492
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "flip_rate": {
+        "difference": -0.01444444444444444,
+        "ci_95": [
+          -0.035583333333333314,
+          0.007777777777777772
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "mean_absolute_score_change": {
+        "difference": -0.022717581841732483,
+        "ci_95": [
+          -0.03197657399116885,
+          -0.013796831555250622
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      }
+    },
+    "original_to_prose": {
+      "response_f1": {
+        "difference": 0.003540378689112944,
+        "ci_95": [
+          -0.015608826553445773,
+          0.021962146931481047
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "span_f1": {
+        "difference": 0.009176425710324843,
+        "ci_95": [
+          -0.0160731889580599,
+          0.03332123052754705
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "auroc": {
+        "difference": -0.006876180330250281,
+        "ci_95": [
+          -0.023568363672960217,
+          0.008773487725985721
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "flip_rate": {
+        "difference": 0.009999999999999995,
+        "ci_95": [
+          -0.012222222222222232,
+          0.032222222222222235
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "mean_absolute_score_change": {
+        "difference": 0.019400605387313086,
+        "ci_95": [
+          0.007315489702405297,
+          0.031464995180702914
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      }
+    },
+    "instruction_control_to_prose": {
+      "response_f1": {
+        "difference": 0.005221395661486161,
+        "ci_95": [
+          -0.013540392942122384,
+          0.023255646954210913
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "span_f1": {
+        "difference": 0.007351182375279097,
+        "ci_95": [
+          -0.018099897270283518,
+          0.031151614808019756
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "auroc": {
+        "difference": -0.0069784083633289695,
+        "ci_95": [
+          -0.023526665354761712,
+          0.008298339594993738
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "flip_rate": {
+        "difference": 0.012222222222222218,
+        "ci_95": [
+          -0.010000000000000009,
+          0.034444444444444444
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "mean_absolute_score_change": {
+        "difference": 0.02014608249275221,
+        "ci_95": [
+          0.008145129461177722,
+          0.03195678838916743
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      }
+    }
+  }
+}
