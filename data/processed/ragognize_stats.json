@@ -1,0 +1,47 @@
+{
+  "counts": {
+    "test/ALL": 1000,
+    "test/QA": 1000
+  },
+  "response_level_rate": {
+    "test/ALL": 0.266,
+    "test/QA": 0.266
+  },
+  "char_level_rate": {
+    "test/ALL": 0.1816,
+    "test/QA": 0.1816
+  },
+  "answer_chars_mean": {
+    "test/ALL": 272.2,
+    "test/QA": 272.2
+  },
+  "prompt_chars_mean": {
+    "test/ALL": 1991.9,
+    "test/QA": 1991.9
+  },
+  "label_types": {
+    "train": {},
+    "dev": {},
+    "test": {
+      "RAGognize": 326
+    }
+  },
+  "quality": {
+    "train": {},
+    "dev": {},
+    "test": {
+      "good": 1000
+    }
+  },
+  "conversion": {
+    "questions": 250,
+    "answers": 1000,
+    "seed": 42,
+    "invalid_skipped": 0,
+    "span_relocated": 0,
+    "span_not_found": 0,
+    "span_out_of_range": 0,
+    "no_answer_text": 0,
+    "empty_answer": 0
+  }
+}

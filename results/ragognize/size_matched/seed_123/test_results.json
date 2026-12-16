@@ -1,0 +1,49 @@
+{
+  "threshold": 0.3,
+  "ALL": {
+    "n": 1000,
+    "n_hallucinated": 266,
+    "response": {
+      "precision": 0.5,
+      "recall": 0.21804511278195488,
+      "f1": 0.3036649214659686
+    },
+    "auroc": 0.6516871197066236,
+    "span": {
+      "precision": 0.4435828178095321,
+      "recall": 0.10297746672600025,
+      "f1": 0.16715094804235409
+    }
+  },
+  "QA": {
+    "n": 1000,
+    "n_hallucinated": 266,
+    "response": {
+      "precision": 0.5,
+      "recall": 0.21804511278195488,
+      "f1": 0.3036649214659686
+    },
+    "auroc": 0.6516871197066236,
+    "span": {
+      "precision": 0.4435828178095321,
+      "recall": 0.10297746672600025,
+      "f1": 0.16715094804235409
+    }
+  },
+  "TASK_MACRO": {
+    "response": {
+      "precision": 0.5,
+      "recall": 0.21804511278195488,
+      "f1": 0.3036649214659686
+    },
+    "span": {
+      "precision": 0.4435828178095321,
+      "recall": 0.10297746672600025,
+      "f1": 0.16715094804235409
+    },
+    "auroc": 0.6516871197066236
+  },
+  "model_path": "elchise/ragtruth-modernbert-size-matched-seed-123",
+  "answer_only": false,
+  "split": "test"
+}
