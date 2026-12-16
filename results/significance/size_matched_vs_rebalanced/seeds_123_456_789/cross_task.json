@@ -1,0 +1,101 @@
+{
+  "settings": {
+    "analysis": "cross_task",
+    "baseline": "size_matched",
+    "candidate": "rebalanced",
+    "seeds": [
+      123,
+      456,
+      789
+    ],
+    "n_boot": 10000,
+    "bootstrap_seed": 42,
+    "data": "data/processed/ragtruth_data.json",
+    "output_dir": "results/significance"
+  },
+  "results": {
+    "cross_task": {
+      "QA_vs_QA": {
+        "difference": -0.006103603603603551,
+        "ci_95": [
+          -0.017089773188328636,
+          0.0043537668014301915
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "QA_vs_Summary": {
+        "difference": -0.006091355363984678,
+        "ci_95": [
+          -0.021405866090147843,
+          0.008852449131221836
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "QA_vs_Data2txt": {
+        "difference": 0.05887201453790225,
+        "ci_95": [
+          0.03799799174680431,
+          0.08059378377181663
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "Summary_vs_QA": {
+        "difference": -0.023953365129835664,
+        "ci_95": [
+          -0.03929183090070932,
+          -0.00868432014647727
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "Summary_vs_Summary": {
+        "difference": -0.02290398918187971,
+        "ci_95": [
+          -0.03991286419913434,
+          -0.005875197176404945
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "Summary_vs_Data2txt": {
+        "difference": 0.11106529839350072,
+        "ci_95": [
+          0.08801710530964262,
+          0.1350012676267934
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "Data2txt_vs_QA": {
+        "difference": -0.03274945930386345,
+        "ci_95": [
+          -0.042036468379455585,
+          -0.023948387849832522
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "Data2txt_vs_Summary": {
+        "difference": -0.04502246573892088,
+        "ci_95": [
+          -0.054369886424075996,
+          -0.0359073545079576
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "Data2txt_vs_Data2txt": {
+        "difference": 0.027095809188686,
+        "ci_95": [
+          0.01567175358842582,
+          0.038692591769021796
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      }
+    }
+  }
+}

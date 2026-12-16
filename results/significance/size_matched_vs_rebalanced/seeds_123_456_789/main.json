@@ -1,0 +1,92 @@
+{
+  "settings": {
+    "analysis": "main",
+    "baseline": "size_matched",
+    "candidate": "rebalanced",
+    "seeds": [
+      123,
+      456,
+      789
+    ],
+    "n_boot": 10000,
+    "bootstrap_seed": 42,
+    "data": "data/processed/ragtruth_data.json",
+    "output_dir": "results/significance"
+  },
+  "results": {
+    "main": {
+      "response_f1": {
+        "difference": -0.01564371013914767,
+        "ci_95": [
+          -0.027424296731498106,
+          -0.003960559509924294
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "span_f1": {
+        "difference": -0.012706290234103116,
+        "ci_95": [
+          -0.024108209889163942,
+          -0.001634661407939258
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "auroc": {
+        "difference": -0.015156160692784137,
+        "ci_95": [
+          -0.02166776690508598,
+          -0.008577819861034931
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "macro_response_f1": {
+        "difference": -0.014846535313777517,
+        "ci_95": [
+          -0.028756532656852678,
+          -0.0006935138256114714
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "macro_span_f1": {
+        "difference": -0.009848062391433413,
+        "ci_95": [
+          -0.02263331527914599,
+          0.002022631008455069
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "macro_auroc": {
+        "difference": -0.0006372611989324076,
+        "ci_95": [
+          -0.008229858594793282,
+          0.007111093310693857
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "fpr_reduction": {
+        "difference": -0.0459115917283248,
+        "ci_95": [
+          -0.05754223459497731,
+          -0.0344093465492656
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "fnr_reduction": {
+        "difference": 0.022976316719688954,
+        "ci_95": [
+          0.008696728097329203,
+          0.037076838199500216
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      }
+    }
+  }
+}
