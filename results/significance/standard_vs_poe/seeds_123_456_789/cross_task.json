@@ -1,0 +1,101 @@
+{
+  "settings": {
+    "analysis": "cross_task",
+    "baseline": "standard",
+    "candidate": "poe",
+    "seeds": [
+      123,
+      456,
+      789
+    ],
+    "n_boot": 10000,
+    "bootstrap_seed": 42,
+    "data": "data/processed/ragtruth_data.json",
+    "output_dir": "results/significance"
+  },
+  "results": {
+    "cross_task": {
+      "QA_vs_QA": {
+        "difference": 0.0011373873873874822,
+        "ci_95": [
+          -0.009543432854670433,
+          0.011738815287960423
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "QA_vs_Summary": {
+        "difference": -0.04955100574712638,
+        "ci_95": [
+          -0.0685031216021183,
+          -0.03241267950474746
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "QA_vs_Data2txt": {
+        "difference": -0.01160436137071652,
+        "ci_95": [
+          -0.028772375806924884,
+          0.004550010466670186
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "Summary_vs_QA": {
+        "difference": 0.051497085320614734,
+        "ci_95": [
+          0.03746758590978095,
+          0.06671927358364745
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "Summary_vs_Summary": {
+        "difference": -0.010827511081060762,
+        "ci_95": [
+          -0.02783315052596273,
+          0.00553753353887673
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "Summary_vs_Data2txt": {
+        "difference": 0.06388837985869322,
+        "ci_95": [
+          0.042300635137834296,
+          0.08580320056991983
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "Data2txt_vs_QA": {
+        "difference": 0.0010911170237594507,
+        "ci_95": [
+          -0.003895331293649304,
+          0.00585297650349938
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "Data2txt_vs_Summary": {
+        "difference": -0.025333098419126603,
+        "ci_95": [
+          -0.03228085325597445,
+          -0.018843459150313685
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "Data2txt_vs_Data2txt": {
+        "difference": 0.0014455402572200644,
+        "ci_95": [
+          -0.007162950583881728,
+          0.010243083773331387
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      }
+    }
+  }
+}
