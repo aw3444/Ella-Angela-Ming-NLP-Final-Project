@@ -1,0 +1,932 @@
+{
+  "split": "test",
+  "standard": {
+    "predictions": "results/standard/seed_456",
+    "threshold": 0.4
+  },
+  "poe": {
+    "predictions": "results/poe/seed_456",
+    "threshold": 0.85
+  },
+  "counts": {
+    "ALL": {
+      "answers": 2700,
+      "hallucinated": 943,
+      "faithful": 1757,
+      "standard_confusion": {
+        "tp": 737,
+        "fp": 255,
+        "fn": 206,
+        "tn": 1502
+      },
+      "poe_confusion": {
+        "tp": 733,
+        "fp": 260,
+        "fn": 210,
+        "tn": 1497
+      },
+      "agree": 2415,
+      "disagree": 285,
+      "both_wrong": 323,
+      "both_correct": 2092,
+      "poe_fixes_false_positive": 97,
+      "poe_fixes_false_negative": 41,
+      "poe_new_false_positive": 102,
+      "poe_new_false_negative": 45
+    },
+    "QA": {
+      "answers": 900,
+      "hallucinated": 160,
+      "faithful": 740,
+      "standard_confusion": {
+        "tp": 115,
+        "fp": 94,
+        "fn": 45,
+        "tn": 646
+      },
+      "poe_confusion": {
+        "tp": 112,
+        "fp": 78,
+        "fn": 48,
+        "tn": 662
+      },
+      "agree": 825,
+      "disagree": 75,
+      "both_wrong": 95,
+      "both_correct": 730,
+      "poe_fixes_false_positive": 37,
+      "poe_fixes_false_negative": 7,
+      "poe_new_false_positive": 21,
+      "poe_new_false_negative": 10
+    },
+    "Summary": {
+      "answers": 900,
+      "hallucinated": 204,
+      "faithful": 696,
+      "standard_confusion": {
+        "tp": 105,
+        "fp": 85,
+        "fn": 99,
+        "tn": 611
+      },
+      "poe_confusion": {
+        "tp": 112,
+        "fp": 109,
+        "fn": 92,
+        "tn": 587
+      },
+      "agree": 777,
+      "disagree": 123,
+      "both_wrong": 131,
+      "both_correct": 646,
+      "poe_fixes_false_positive": 34,
+      "poe_fixes_false_negative": 19,
+      "poe_new_false_positive": 58,
+      "poe_new_false_negative": 12
+    },
+    "Data2txt": {
+      "answers": 900,
+      "hallucinated": 579,
+      "faithful": 321,
+      "standard_confusion": {
+        "tp": 517,
+        "fp": 76,
+        "fn": 62,
+        "tn": 245
+      },
+      "poe_confusion": {
+        "tp": 509,
+        "fp": 73,
+        "fn": 70,
+        "tn": 248
+      },
+      "agree": 813,
+      "disagree": 87,
+      "both_wrong": 97,
+      "both_correct": 716,
+      "poe_fixes_false_positive": 26,
+      "poe_fixes_false_negative": 15,
+      "poe_new_false_positive": 23,
+      "poe_new_false_negative": 23
+    }
+  },
+  "example_selection": "up to 2 per task and change, random.Random(0) over answers sorted by id",
+  "examples": [
+    {
+      "id": "15649",
+      "source_id": "15529",
+      "task": "QA",
+      "model": "gpt-3.5-turbo-0613",
+      "change": "poe_fixes_false_positive",
+      "prompt": "Briefly answer the following question:\nsalary exchange pension contributions\nBear in mind that your response should be strictly based on the following three passages:\npassage 1:Launch Calculator. Salary exchange is a way of making pension contributions that could allow both employers and employees to save money. 1  An employee agrees to give up part of their salary or bonus in exchange for a pension payment paid by their employer.2  Employers pay lower NICs as a result of paying their employees a reduced salary.alary exchange offers a way to set up pension payments that can allow both employers and their employees to make a saving. Throughout these pages you’ll find a series of tools designed to help you introduce the concept to your clients, along with all the information you need to help them make an informed decision.\n\npassage 2:Back to Top. Salary exchange (also referred to as salary sacrifice), is where someone gives up part of their salary in return for a non-cash benefit, often a pension contribution.alary Exchange Calculator. Salary exchange (also referred to as salary sacrifice), is where someone gives up part of their salary in return for a non-cash benefit, often a pension contribution.\n\npassage 3:The salary you waive under the Salary Exchange is equal to the value of your regular pension contribution to USS, USPAS or SGSS (as appropriate) - excluding additional contributions (“AVCs”). In exchange, the University would then pay a corresponding amount into the relevant pension scheme.For example, for members of USS, your regular contribution with effect from 1 October 2011 will be 7.5% of your pay; for members of USPAS, your regular contribution with effect from 1 August 2011 is 9%.n exchange, the University would then pay a corresponding amount into the relevant pension scheme. For example, for members of USS, your regular contribution with effect from 1 October 2011 will be 7.5% of your pay; for members of USPAS, your regular contribution with effect from 1 August 2011 is 9%.\n\nIn case the passages do not contain the necessary information to answer the question, please reply with: \"Unable to answer based on given passages.\"\noutput:",
+      "answer": "Salary exchange pension contributions allow employees to give up part of their salary or bonus in exchange for a pension payment made by their employer. This arrangement benefits both employers and employees as employers pay lower National Insurance Contributions (NICs) due to the reduced salary, and employees can save money by making pension contributions through this method. The amount of salary waived under the salary exchange is equivalent to the regular pension contribution, and the employer pays a corresponding amount into the pension scheme. The specific details of the contributions may vary depending on the pension scheme being used.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.7156683802604675,
+        "threshold": 0.4,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " The specific details of the contributions may vary depending on the pension scheme being used.",
+            "start": 554,
+            "end": 649
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.044372111558914185,
+        "threshold": 0.85,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "15731",
+      "source_id": "15542",
+      "task": "QA",
+      "model": "llama-2-70b-chat",
+      "change": "poe_fixes_false_positive",
+      "prompt": "Briefly answer the following question:\nhow do raffles work\nBear in mind that your response should be strictly based on the following three passages:\npassage 1:How does a reverse raffle work? ♦ The reverse raffle is a raffle but backwards. ♦ Your entry ticket has a number on it from 1 to approximately 55. ♦ Tickets are $50 each and a table consists of 20 individuals, which constitutes one complete ticket at $1000. and two $500 prizes (one for the early bird drawing and one for the first ticket pulled). individuals totaling twenty.\n\npassage 2:How does the 50-50 draw work? The 50-50 draw is essentially a raffle held during a single day at a particular event. Tickets are sold to patrons throughout the stadium during the event by roaming staff equipped with handheld electronic mobile devices. The gross proceeds of 50-50 tickets sold at the event go into a prize pool. 50% of the prize pool will go to the winner of the random draw which occurs towards the end of the event. The remaining 50% will be set aside for a charitable purpose chosen by the sporting club.\n\npassage 3:Drinks and dinner are included with your ticket price. ♦ In addition to your ticket entry, you will have the opportunity to participate in cash tip board raffles. not included in the ticket price. have the chance to win $10,000!!\n\nIn case the passages do not contain the necessary information to answer the question, please reply with: \"Unable to answer based on given passages.\"\noutput:",
+      "answer": "Based on the given passages, here's how raffles work:\n\nA raffle is a game of chance where participants buy tickets with a unique number, and a prize is awarded to the holder of the winning ticket drawn at random. In a reverse raffle, the process is similar, but the tickets are numbered from 1 to approximately 55, and tables consist of 20 individuals, constituting one complete ticket at $1000, with two $500 prizes available. In a 50-50 draw, tickets are sold during an event, and the gross proceeds go into a prize pool, with 50% going to the winner of the random draw and the remaining 50% going to a charitable cause.\n\nTherefore, raffles typically involve buying tickets with unique numbers, and a random draw determines the winner, with a percentage of the proceeds often going to a charitable cause.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.659149169921875,
+        "threshold": 0.4,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " raffle is a game of chance where participants buy tickets with a unique number",
+            "start": 56,
+            "end": 135
+          },
+          {
+            "text": " a prize is awarded to the holder of the winning ticket drawn at random",
+            "start": 140,
+            "end": 211
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.7374173402786255,
+        "threshold": 0.85,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "12693",
+      "source_id": "14433",
+      "task": "QA",
+      "model": "llama-2-7b-chat",
+      "change": "poe_fixes_false_negative",
+      "prompt": "Briefly answer the following question:\ndifference between vietnam and india\nBear in mind that your response should be strictly based on the following three passages:\npassage 1:So in other words the trends in India are much more typical than are the trends in Vietnam. And the early focus, which was a very appropriate one at the time, was getting children into school in the first place, which meant basically looking at resources and facilities, setting up schools, training teachers and so on.t the same time the education system in Vietnam is relatively equitable and this means that poorer children really get the same deal as those who are better-off than they are. And they are therefore not less advantaged in the school system. AB: That’s really interesting.\n\npassage 2:India supported Vietnam's independence from France, opposed American involvement in the Vietnam War, and supported unification of Vietnam. During the Vietnam War, India supported the North, albeit not by conducting military hostilities against the South.he Republic of India and the Socialist Republic of Vietnam enjoy strong bilateral relations. Cultural and economic links between India and Vietnam date back to 2nd century. The Indic Chăm Pa kingdom had some influence on Vietnamese music.\n\npassage 3:France and the United Kingdom, holding some of the largest colonies in the world, were feeling this wave of nationalism, and both suffered colonial loss around the same time. The United Kingdom lost India in 1947, and France lost the colony of Indochina, modern day Vietnam, shortly after World War II in 1945.The two colonies were both the largest of their colonizers at the time and both were economically most contributing.ollowing decolonization both France and left their respective colonies in similar conditions. After The United Kingdom left India the country became divided between the Hindus, Muslims and Sikhs, which resulted in numerous conflicts.\n\nIn case the passages do not contain the necessary information to answer the question, please reply with: \"Unable to answer based on given passages.\"\noutput:",
+      "answer": "Based on the provided passages, here are some differences between Vietnam and India:\n\n1. Education system: While India's education system is more focused on getting children into school, Vietnam's education system is more equitable, meaning that poorer children receive the same quality of education as their wealthier counterparts.\n2. Colonial history: India was a colony of the United Kingdom, while Vietnam was a colony of France. Both countries gained independence from their colonizers in the mid-20th century.\n3. Relationship with France: India supported Vietnam's independence from France, whereas France opposed Indian involvement in the Vietnam War.\n4. Economic links: Both India and Vietnam have cultural and economic ties dating back to the 2nd century, with the Indic Chăm Pa kingdom having some influence on Vietnamese music.\n5. Post-colonial division: Unlike India, where the country became divided between Hindus, Muslims, and Sikhs after independence, Vietnam did not experience such divisions after gaining independence from France.\n\nUnable to answer based on given passages.",
+      "gold_spans": [
+        {
+          "label": "Evident Baseless Info",
+          "text": "France opposed Indian involvement in the Vietnam War",
+          "start": 605,
+          "end": 657
+        }
+      ],
+      "standard": {
+        "score": 0.31842029094696045,
+        "threshold": 0.4,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.9938667416572571,
+        "threshold": 0.85,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " in the mid-20th century.",
+            "start": 490,
+            "end": 515
+          }
+        ]
+      }
+    },
+    {
+      "id": "14135",
+      "source_id": "15275",
+      "task": "QA",
+      "model": "llama-2-70b-chat",
+      "change": "poe_fixes_false_negative",
+      "prompt": "Briefly answer the following question:\nwhat are examples of potential and kinetic energy?\nBear in mind that your response should be strictly based on the following three passages:\npassage 1:The kinetic energy of an object depends on both its mass and velocity, with its velocity playing a much greater role. Examples of Kinetic Energy: 1. An airplane has a large amount of kinetic energy in flight due to its large mass and fast velocity. 2. A baseball thrown by a pitcher, although having a small mass, can have a large amount of kinetic energy due to its fast velocity. 3.\n\npassage 2:Examples of Potential Energy and Kinetic Energy. Potential energy is that energy stored in any body whereas kinetic energy is the energy a body possesses by its motion. We see many a activities across us like a car moves,a ball rolls, river flows, an athlete runs, rides in amusement park, a satellite in orbit etc.\n\npassage 3:Gravitational Potential Energy. The two examples above illustrate the two forms of potential energy to be discussed in this course-gravitational potential energy and elastic potential energy. Gravitational potential energy is the energy stored in an object as the result of its vertical position or height.\n\nIn case the passages do not contain the necessary information to answer the question, please reply with: \"Unable to answer based on given passages.\"\noutput:",
+      "answer": "Sure! Here are some examples of potential and kinetic energy based on the given passages:\n\nPotential Energy:\n\n* Gravitational potential energy: energy stored in an object due to its vertical position or height (Passage 3)\n* Elastic potential energy: energy stored in an object due to its stretching or compressing (not explicitly mentioned in the passages)\n\nKinetic Energy:\n\n* The kinetic energy of an object depends on its mass and velocity (Passage 1)\n* Examples of kinetic energy include:\n\t+ An airplane in flight (Passage 1)\n\t+ A baseball thrown by a pitcher (Passage 1)\n\t+ A car moving (Passage 2)\n\t+ A ball rolling (Passage 2)\n\t+ An athlete running (Passage 2)\n\t+ A satellite in orbit (Passage 2)",
+      "gold_spans": [
+        {
+          "label": "Evident Baseless Info",
+          "text": "* Elastic potential energy: energy stored in an object due to its stretching or compressing (not explicitly mentioned in the passages)",
+          "start": 222,
+          "end": 356
+        }
+      ],
+      "standard": {
+        "score": 0.22613710165023804,
+        "threshold": 0.4,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.9488940834999084,
+        "threshold": 0.85,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " in an object",
+            "start": 263,
+            "end": 276
+          },
+          {
+            "text": " to its stretching",
+            "start": 280,
+            "end": 298
+          },
+          {
+            "text": " compressing (not explicitly mentioned in the passages)",
+            "start": 301,
+            "end": 356
+          }
+        ]
+      }
+    },
+    {
+      "id": "16663",
+      "source_id": "12269",
+      "task": "QA",
+      "model": "gpt-3.5-turbo-0613",
+      "change": "poe_new_false_positive",
+      "prompt": "Briefly answer the following question:\nhow has it technology changed the workplace\nBear in mind that your response should be strictly based on the following three passages:\npassage 1:Is your company keeping up with the evolution of technology in the workplace? Here are 4 ways technology has modified the modern workplace, for the better. 1. Efficiency and Increased Productivity The modern workplace has experienced a complete shift in how we spend our time.\n\npassage 2:The continuous evolution of technology is changing the way do business, the dynamics of the workplace and what we perceive is possible. Here are six ways in which technology is transforming that environment. Over the last 10 to 15 years, technology has drastically changed the attitude and processes of the workplace.\n\npassage 3:Tweet. Technology has dramatically reshaped the average workplace in America over the past couple of decades. The office environment of yesteryear is no longer, and has been taken over by rapid technological advancement, allowing employees to interact with a global market, and even take work out on the road.\n\nIn case the passages do not contain the necessary information to answer the question, please reply with: \"Unable to answer based on given passages.\"\noutput:",
+      "answer": "Based on the given passages, technology has changed the workplace by increasing efficiency and productivity, transforming the dynamics of the workplace, and allowing employees to interact with a global market and work remotely.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.08115722239017487,
+        "threshold": 0.4,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.994183361530304,
+        "threshold": 0.85,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " work remotely.",
+            "start": 212,
+            "end": 227
+          }
+        ]
+      }
+    },
+    {
+      "id": "16635",
+      "source_id": "12264",
+      "task": "QA",
+      "model": "llama-2-7b-chat",
+      "change": "poe_new_false_positive",
+      "prompt": "Briefly answer the following question:\nhow to force removal of a printer in devices and printers\nBear in mind that your response should be strictly based on the following three passages:\npassage 1:In summary, if you use the Print Manager or Printers folder to remove a printer or printer port, then close Print Manager or the Printers folder, stop and restart the Spooler Service.\n\npassage 2:Step 2: Then click on Control Panel. Step 3: Then click on Hardware and Sound. Step 4: T hen clicking Printers. Step 5: Right-click the printer that you want to remove, and then click Delete. If you can't delete the printer, right-click it again, click Run as administrator, and then click Delete.\n\npassage 3:Step 2: Remove the printer from the devices list. Remove printers and uninstall any Windows print drivers using Windows Devices and Printers. If your printer connects to the computer with a USB cable, disconnect the cable from the printer. Turn the printer off and on again, and make sure that it is in a ready state.\n\nIn case the passages do not contain the necessary information to answer the question, please reply with: \"Unable to answer based on given passages.\"\noutput:",
+      "answer": "Based on the provided passages, here are the steps to force the removal of a printer in Windows:\n\nPassage 1:\n\n* Open the Print Manager or Printers folder.\n* Right-click the printer you want to remove and select \"Delete\".\n* Close the Print Manager or Printers folder.\n* Stop and restart the Spooler Service.\n\nPassage 2:\n\n* Click on Control Panel.\n* Click on Hardware and Sound.\n* Click on Printers.\n* Right-click the printer you want to remove and select \"Delete\".\n* If unable to delete the printer, right-click it again, click \"Run as administrator\", and then click \"Delete\".\n\nPassage 3:\n\n* Remove the printer from the devices list by right-clicking it and selecting \"Remove\".\n* Uninstall any Windows print drivers using Windows Devices and Printers.\n* Disconnect the USB cable from the printer (if it connects to the computer via USB).\n* Turn the printer off and on again and ensure it is in a ready state.\n\nBased on the provided passages, there is no specific instruction on how to force the removal of a printer if the above steps fail. Therefore, the answer to the question \"How to force removal of a printer in devices and printers\" is: Unable to answer based on given passages.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.18651871383190155,
+        "threshold": 0.4,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.9950013756752014,
+        "threshold": 0.85,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": "* Right-click the printer you want to remove and select \"Delete\".",
+            "start": 155,
+            "end": 220
+          }
+        ]
+      }
+    },
+    {
+      "id": "13162",
+      "source_id": "15112",
+      "task": "QA",
+      "model": "llama-2-13b-chat",
+      "change": "poe_new_false_negative",
+      "prompt": "Briefly answer the following question:\nhow to cook a small prime rib roast in oven\nBear in mind that your response should be strictly based on the following three passages:\npassage 1:Directions. Allow roast to stand at room temperature for at least 1 hour. Preheat the oven to 375 degree F. Rub roast with House Seasoning; place roast on a rack in the pan with the rib side down and the fatty side up.Roast for 1 hour.Turn off oven.irections. Allow roast to stand at room temperature for at least 1 hour. Preheat the oven to 375 degree F. Rub roast with House Seasoning; place roast on a rack in the pan with the rib side down and the fatty side up.\n\npassage 2:1 Set oven to 450°F and allow the oven to preheat for a minimum of 15 minutes. 2  Season the roast with only a small amount of salt but lots of fresh ground black pepper pepper (that's all nothing else but a little salt and fresh ground black pepper, using any other spices will take away the flavor from the prime rib!). Set oven to 450°F and allow the oven to preheat for a minimum of 15 minutes. 2  Season the roast with only a small amount of salt but lots of fresh ground black pepper pepper (that's all nothing else but a little salt and fresh ground black pepper, using any other spices will take away the flavor from the prime rib!).\n\npassage 3:1 While the roast is resting prepare the au jus; place the roasting pan on top of the stove over high heat. 2  Add in the wine; cook for 8-10 minutes, stirring and scraping any brown bits. 3  Add in the beef stock; cook and reduce the juice by half (this might take about 20 minutes). 4  Add salt and pepper to taste. Set oven to 450°F and allow the oven to preheat for a minimum of 15 minutes. 2  Season the roast with only a small amount of salt but lots of fresh ground black pepper pepper (that's all nothing else but a little salt and fresh ground black pepper, using any other spices will take away the flavor from the prime rib!).\n\nIn case the passages do not contain the necessary information to answer the question, please reply with: \"Unable to answer based on given passages.\"\noutput:",
+      "answer": "Based on the given passages, here are the steps to cook a small prime rib roast in the oven:\n\n1. Allow the roast to stand at room temperature for at least 1 hour.\n2. Preheat the oven to 375°F.\n3. Rub the roast with House Seasoning and place it on a rack in the pan with the rib side down and the fatty side up.\n4. Roast the prime rib for 1 hour.\n5. Turn off the oven and allow the roast to stand for 1 hour.\n6. Preheat the oven to 450°F.\n7. Season the roast with a small amount of salt and lots of fresh ground black pepper.\n8. Place the roasting pan on top of the stove over high heat and add the wine. Cook for 8-10 minutes, stirring and scraping any brown bits.\n9. Add the beef stock and cook until the juice is reduced by half (about 20 minutes).\n10. Add salt and pepper to taste.\n\nPlease note that these instructions assume that the prime rib roast is small enough to fit in a standard-sized roasting pan. If the roast is larger, the cooking time may need to be adjusted accordingly.",
+      "gold_spans": [
+        {
+          "label": "Subtle Baseless Info",
+          "text": "Please note that these instructions assume that the prime rib roast is small enough to fit in a standard-sized roasting pan. If the roast is larger, the cooking time may need to be adjusted accordingly.",
+          "start": 786,
+          "end": 988
+        }
+      ],
+      "standard": {
+        "score": 0.9005343317985535,
+        "threshold": 0.4,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": "sized",
+            "start": 891,
+            "end": 896
+          },
+          {
+            "text": " If the roast is larger, the cooking time may need to be adjusted accordingly.",
+            "start": 910,
+            "end": 988
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.5687023401260376,
+        "threshold": 0.85,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "13070",
+      "source_id": "15097",
+      "task": "QA",
+      "model": "mistral-7B-instruct",
+      "change": "poe_new_false_negative",
+      "prompt": "Briefly answer the following question:\nwhat is psa levels mean\nBear in mind that your response should be strictly based on the following three passages:\npassage 1:Prostate-specific antigen, or PSA, is a protein produced by cells of the prostate gland. The PSA test measures the level of PSA in a man’s blood.For this test, a blood sample is sent to a laboratory for analysis. The results are usually reported as nanograms of PSA per milliliter (ng/mL) of blood.The blood level of PSA is often elevated in men with prostate cancer, and the PSA test was originally approved by the FDA in 1986 to monitor the progression of prostate cancer in men who had already been diagnosed with the disease.he PSA test measures the level of PSA in a man’s blood. For this test, a blood sample is sent to a laboratory for analysis. The results are usually reported as nanograms of PSA per milliliter (ng/mL) of blood.\n\npassage 2:A. A. A. Prostate-specific antigen (PSA) is a substance produced by the prostate gland. Elevated PSA levels may indicate prostate cancer, a noncancerous condition such as prostatitis, or an enlarged prostate.. A. A. Prostate-specific antigen (PSA) is a substance produced by the prostate gland. Elevated PSA levels may indicate prostate cancer, a noncancerous condition such as prostatitis, or an enlarged prostate.\n\npassage 3:1 Total PSA levels between 4.0 ng/ml and 10.0 ng/ml may indicate prostate cancer (about a 25% chance, according to the ACS), benign prostate hyperplasia (BPH) , or inflammation of the prostate. 2  These conditions are more common in the elderly, as is a general increase in PSA levels.f the DRE is normal but the PSA is moderately elevated, a free PSA test may be used to look at the ratio of free to total PSA. This can help to distinguish between prostate cancer and other non-cancer causes of elevated PSA.\n\nIn case the passages do not contain the necessary information to answer the question, please reply with: \"Unable to answer based on given passages.\"\noutput:",
+      "answer": "Based on the given passages, PSA levels refer to the amount of prostate-specific antigen (PSA) present in a man's blood. Elevated PSA levels may indicate prostate cancer, a noncancerous condition such as prostatitis, or an enlarged prostate. The PSA test measures the level of PSA in a man's blood and the results are usually reported as nanograms of PSA per milliliter (ng/mL) of blood. The normal range for PSA levels varies depending on factors such as age and medical history, and different ranges may apply to different individuals. However, according to the American Cancer Society (ACS), 1 total PSA levels between 4.0 ng/ml and 10.0 ng/ml may indicate prostate cancer, benign prostate hyperplasia (BPH), or inflammation of the prostate.",
+      "gold_spans": [
+        {
+          "label": "Evident Baseless Info",
+          "text": "The normal range for PSA levels varies depending on factors such as age and medical history, and different ranges may apply to different individuals.",
+          "start": 388,
+          "end": 537
+        }
+      ],
+      "standard": {
+        "score": 0.6153970956802368,
+        "threshold": 0.4,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " such as age and medical history",
+            "start": 447,
+            "end": 479
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.21040871739387512,
+        "threshold": 0.85,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "587",
+      "source_id": "15690",
+      "task": "Summary",
+      "model": "llama-2-70b-chat",
+      "change": "poe_fixes_false_positive",
+      "prompt": "Summarize the following news within 200 words:\nLos Angeles (CNN)She's one of the hottest and most successful Latinas in Hollywood, but now Sofia Vergara is playing defense in a legal battle initiated by her ex-fiance: He wants to keep the two frozen embryos from their relationship, both female. The 42-year-old actress and star of the hit TV sitcom \"Modern Family\" split from businessman Nick Loeb in May 2014. Loeb is suing the Colombian-born actress in Los Angeles to prevent Vergara from destroying their two embryos conceived through in vitro fertilization in November 2013, according to published reports by New York Daily News and In Touch magazine. The lawsuit cited by the two publications, however, lists the plaintiff as \"Joe Doe\" and the defendant as \"Jane Doe.\" The suit doesn't identify the names of the actual litigants. Instead, the suit asks the court to advance the matter anonymously to protect the two individuals' privacy. The two publications cited unidentified sources in their reports. On Tuesday, Loeb's attorney Abram Moore confirmed in a statement that Loeb filed the lawsuit. Representatives for Vergara declined to comment. Court papers allege the couple created the embryos while they were engaged, and their plan was to eventually have children together. On \"Modern Family,\" Vergara plays Gloria Delgado Pritchett, an eccentric and voluptuous Colombian immigrant who in recent episodes had a baby. But the sitcom make-believe is far from what Vergara is dealing with now. The lawsuit states the embryos should not be destroyed under any circumstances by Jane Doe until both parties reach an agreement. The suit also names as a defendant the clinic where the embryos are being held, the Art Reproductive Center in Beverly Hills. The center didn't respond to a message seeking comment Friday. According to the legal paperwork, the ex-couple had already used two surrogate mothers, one being a close friend of Jane Doe's, in an attempt to have children. However, neither of the implantations was successful. In his own statement, Loeb said he wants to implant the embryos in a surrogate and bring them to term, but he doesn't want any money from the egg donor. His statement doesn't directly identify Vergara as the donor, other than referring to his \"ex.\" \"I have previously offered to waive any parental or financial responsibilities or obligations on the part of my ex, and to even give her the opportunity to be involved with the child in the future, should she change her mind,\" Loeb said. He believes that \"life begins at fertilization,\" he said. \"Creating an embryo in the natural way can lead to parenthood obligations, even where a man doesn't want to become a father. Where a man does want to become a father, and wants to impose no obligations on the other party, he should have that corresponding right.  However life comes to be created, it should have no determination on either the rights of wanting to be or the requirements of having to be a parent,\" Loeb said. In an interview with ABC in April 2013, while the couple was still engaged, Vergara spoke of how she helped create embryos and what motivated her to do it. \"We just wanted to plan ahead. My boyfriend Nick is three years younger than me and he's never had a son. I have my son, Manolo, so it's not that import(ant)... you know, it's not like an emergency for me to have another kid. For Nick, yes, because he's never had a baby,\" Vergara said. During the interview she seemed excited about wanting children with Loeb. \"I already froze some eggs so, you know, I wanted to take advantage of science. Why not?\" Vergara said. The ABC anchor asked Vergara how far along she was in the process, to which the actress replied: \"I took them out already. They're in a refrigerator.\" Laughing, she added, \"Hopefully they'll be fresh by the time I use them.\" The case has led to questions about who has the right to embryos. Typically, a prior legal agreement between a couple spells out who has ultimate authority, said fertility specialist Dr. David Tourgeman, who's not involved in this case. \"Usually when embryos are created, whether the couple is married or just consenting adults, there's usually a power of attorney that is described to these embryos, if they are frozen for future use,\" he said. In most cases, the mother or the origin of the egg is given power of attorney, although anyone can make a request, Tourgeman said. If there's a disagreement, the courts usually get involved to decide who legally owns the embryos, he said. \"The documents that were signed during the fertility process will probably only apply in the case of death of one of the partners,\" he said. \"In the scenario where there's a disagreement as to who these embryos belong to, it will usually be decided by a court of law.\" But experts say this lawsuit is bringing up a lot of interesting issues. \"Religious, moral issues, to legal and contract issues. When does life begin? Are these embryos alive?\" said California attorney Vance Owen. \"To Catholics, for example, conception marks the beginning of life. To abortion advocates, the child has to be in a more advanced state, perhaps the third trimester, so it's a very interesting time to be discussing these life issues,\" Owen said. Owen said Loeb has a case because no court in California will allow the destruction of the embryos if both parties disagree. \"This case is a gray area of law because it's new,\" Owen said. \"It's developing as we speak,\" he said. \"It's a question, I think, of whether to decide if these frozen (embryos)are human beings or whether they are property. Since they are unborn, some states in the United States look at these (embryos) not as life, but as property.\" Owen said the lawsuit reportedly filed by Loeb will now open new issues, and a California court will have to decide to whom the embryos belong. \"These embryos are not inside her body,\" he said. \"They are in a nitrogen tank in a clinic in Beverly Hills, so there the Planned Parenthood of Central Missouri vs. Danforth case cannot be used by the Sofia Vergara team to allege that the (embryos) would present some danger to her health as they did in that case.\" In that case, the U.S. Supreme Court declared a statute that requires parental and spousal consent for abortions to be unconstitutional. The lawsuit comes as Vergara promotes her new movie, \"Hot Pursuit,\" with co-star Reese Witherspoon. Vergara is now reportedly engaged to actor Joe Manganiello. CNN's Krecyte Villarreal and Stella Chan contributed to this report.\n\noutput:",
+      "answer": "Actress Sofia Vergara is facing a legal battle with her ex-fiance Nick Loeb over two frozen embryos they created during their relationship. Loeb is suing Vergara to prevent her from destroying the embryos, which are currently being held at a clinic in Beverly Hills. The lawsuit, which names the couple as \"Jane Doe\" and \"John Doe,\" requests that the court allow Loeb to implant the embryos in a surrogate and bring them to term. Loeb believes that \"life begins at fertilization\" and that he has a corresponding right to be a father since he wants to bring the embryos to term. Vergara's representatives have declined to comment on the matter. The case raises questions about who has the right to embryos in situations where a couple disagrees, and experts say it could lead to new legal precedents.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.45871663093566895,
+        "threshold": 0.4,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": "Jane Doe\"",
+            "start": 307,
+            "end": 316
+          },
+          {
+            "text": " \"John Doe",
+            "start": 320,
+            "end": 330
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.7719817757606506,
+        "threshold": 0.85,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "4443",
+      "source_id": "13911",
+      "task": "Summary",
+      "model": "llama-2-7b-chat",
+      "change": "poe_fixes_false_positive",
+      "prompt": "Summarize the following news within 105 words:\nThis day in MN History - Celebrating Rosalie Wahl: Minnesota's First Female Supreme Court Justice\nIn a groundbreaking moment in Minnesota's legal history, Rosalie Wahl was appointed as the state's first female Supreme Court justice on this day in history.\nHer remarkable career spanned over three decades and left an indelible mark on the court system, championing gender fairness, racial equality, and the rights of the underserved.\nLet's delve into the life and accomplishments of this pioneering woman who dedicated her life to justice.\nEarly Life and Education:\nBorn Sara Rosalie Erwin in 1924, in Gordon, Kansas, Wahl's early life was marked by hardship and empathy for the less fortunate.\nRaised by her grandmother after the tragic loss of her mother and other family members, Wahl developed a deep understanding of the struggles faced by the poor and downtrodden.\nStudying sociology at the University of Kansas during World War II, Wahl's passion for social justice was ignited, shaping her worldview and planting the seeds for her future endeavors.\nA Journey to the Bench:\nAfter marrying Ross Wahl and relocating to Minnesota, Wahl spent several years as a homemaker and community volunteer before making a bold decision to attend William Mitchell College of Law in 1962.\nDespite being a mother of four, she excelled in her studies and later worked as an assistant public defender, building a strong reputation in criminal defense.\nHer experience and dedication caught the attention of Governor Rudy Perpich, who appointed Wahl as the first female justice in the Minnesota Supreme Court in 1977.\nChampioning Equality and Justice\nWahl's impact on the Minnesota court system extended far beyond her historic appointment.\nDuring her tenure, she chaired task forces on gender fairness and racial bias, leading to significant reforms that transformed the treatment of women and minorities within the court system.\nHer 549 written opinions displayed elegant clarity, emphasizing the implementation of legislative will and advocating for independent state constitutional standards.\nLegacy and National Recognition:\nWahl's commitment to justice extended beyond Minnesota's borders. Nationally recognized for her work with the American Bar Association, she played a pivotal role in reshaping legal education and accreditation standards.\nEmphasizing skills training for law students, Wahl's contributions focused on preparing future lawyers for real-world practice.\nRosalie Wahl's appointment as Minnesota's first female Supreme Court justice marked a pivotal moment in the state's legal history.\nThroughout her career, she tirelessly fought for gender fairness, racial equality, and the rights of the underserved.\nHer legacy continues to inspire and shape the pursuit of justice, reminding us of the importance of empathy, and championing the rights of all individuals.\nSources:\nWahl, Rosalie (1924–2013) | MNopedia\nRosalie Wahl: Minnesota trailblazer | MinnPost\noutput:",
+      "answer": "On this day in Minnesota history, Rosalie Wahl was appointed as the state's first female Supreme Court justice in 1977, marking a significant milestone in the state's legal history. Wahl dedicated her career to championing gender fairness, racial equality, and the rights of the underserved through her work on the bench and nationally with the American Bar Association. Her legacy continues to inspire and shape the pursuit of justice, emphasizing the importance of empathy and equal treatment under the law.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.8654500246047974,
+        "threshold": 0.4,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " and equal treatment under the law.",
+            "start": 474,
+            "end": 509
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.09680714458227158,
+        "threshold": 0.85,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "885",
+      "source_id": "15740",
+      "task": "Summary",
+      "model": "llama-2-7b-chat",
+      "change": "poe_fixes_false_negative",
+      "prompt": "Summarize the following news within 121 words:\nThe graffiti, written in a French chalk quarry and dating back almost 100 years, is plain and stark. \"HJ Leach. Merely a private. 13/7/16. SA Australia,\" reads one inscription. \"HA Deanate, 148th Aero Squadron, USA. 150 Vermilyea Ave, New York City,\" another says. \"9th Batt Australians, G. Fitzhenry, Paddington, Sydney, N.S.W., 1916 July; Alistair Ross, Lismore, July,\" reads a third. They were World War I soldiers, four of almost 2,000, whose writings have recently been found underneath battlefields near Naours, France, about 120 miles north of Paris. Photographer Jeff Gusky, who has been chronicling details of the site, describes the inscriptions -- and the underground city in which they were found -- as \"breathtaking.\" \"This is a treasure trove,\" he said Monday night from his home in East Texas, where he works as an ER doctor. \"Even locally, no one realized what was there.\" Gusky, a National Geographic photographer, has chronicled the area in a portfolio he calls \"The Hidden World of WWI.\" The revelations of the underground city, which extends for miles in some directions, have come to light recently only because of a series of events, Gusky said. The underground city actually dates back centuries but was sealed up in the 18th century. It was rediscovered in the late 19th century. During World War I, soldiers would take refuge in the carved-out rooms and pathways. The front was sometimes mere miles away; the Battle of the Somme, one of the bloodiest in world history, was fought nearby in 1916. The land was privately owned for many years and generally off-limits to outsiders, said Gusky, but it changed hands in 2013. The rights to operate it were purchased by a consortium of villages that wanted to promote awareness of the area's history, he said. Researching the city is a painstaking task. For one thing, it's dark, so observers generally haven't realized what's in there until they've gone exploring. Moreover, the maze-like extensiveness of the site has made discovery a slow process. \"They go on and on and on. They're so elaborate in some places, there are maps carved into stone so the soldiers wouldn't get lost,\" he said. The graffiti looks like it was written yesterday, he added. Gusky has noted 1,821 names. About 40% are Australian, with most of the others identified as British. Fifty-five are Americans, and 662 have yet to be traced. For Gusky, the graffiti provides a human connection with men who lived a century ago. In many cases, they just wanted to be remembered, he said. \"Someone could be in this place one day and the next fighting at the front,\" he said. Leach, \"merely a private,\" was killed a month later in battle, Gusky observed. \"It could very well have been the last time he recorded his name as a living, breathing human being,\" he said. 7 things you didn't know about the man who started WWI.\n\noutput:",
+      "answer": "Here is a summary of the article in 121 words:\n\nGraffiti left behind by World War I soldiers has been discovered in a French chalk quarry, including the names and ranks of nearly 2,000 soldiers. The inscriptions date back to 1916 and provide a personal glimpse into the lives of the soldiers. Many of the inscriptions are from Australian and British soldiers, with a smaller number from the US. The graffiti is fragile and difficult to find, as it is hidden beneath layers of earth and debris. The discoveries have been documented by photographer Jeff Gusky, who has been working to preserve the history of the area. The graffiti serves as a poignant reminder of the human cost of war.",
+      "gold_spans": [
+        {
+          "label": "Evident Baseless Info",
+          "text": "it is hidden beneath layers of earth and debris",
+          "start": 445,
+          "end": 492
+        }
+      ],
+      "standard": {
+        "score": 0.026151664555072784,
+        "threshold": 0.4,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.9889020919799805,
+        "threshold": 0.85,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " The graffiti is fragile",
+            "start": 394,
+            "end": 418
+          },
+          {
+            "text": " difficult",
+            "start": 422,
+            "end": 432
+          },
+          {
+            "text": " as it is hidden beneath layers of earth and debris",
+            "start": 441,
+            "end": 492
+          }
+        ]
+      }
+    },
+    {
+      "id": "2247",
+      "source_id": "11839",
+      "task": "Summary",
+      "model": "llama-2-7b-chat",
+      "change": "poe_fixes_false_negative",
+      "prompt": "Summarize the following news within 38 words:\nJerusalem (CNN)The Israeli military conducted airstrikes Sunday night in the area between Israel and Syria, targeting a group of militants allegedly trying to plant a bomb on the Israeli border. The Israel Defense Forces said the airstrikes were carried out in the occupied Golan Heights against four militants who crossed into the area from Syria. \"A group of armed terrorists approached the border with an explosive device, which was intended to be detonated against IDF forces,\" the Israeli military said. The airstrikes prevented the bombing, the military said. Three of the alleged attackers were killed, Israeli media reported, citing IDF sources. It was not immediately known to what militant group the men belonged. The Golan is regarded internationally as occupied territory despite Israeli governmental control. It is home to 41,000 residents, including Jews, Druze and Alawites. Israel seized the territory from Syria during the 1967 Israel-Arab war, and it was eventually annexed.\n\noutput:",
+      "answer": "Here is a summary of the news in 38 words:\n\nIsraeli jets struck targets in the occupied Golan Heights after militants attempted to plant a bomb near the Israeli border. Four alleged attackers were killed, but their affiliation remains unclear.",
+      "gold_spans": [
+        {
+          "label": "Evident Conflict",
+          "text": "Four alleged attackers were killed",
+          "start": 169,
+          "end": 203
+        }
+      ],
+      "standard": {
+        "score": 0.3286438584327698,
+        "threshold": 0.4,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.9431062936782837,
+        "threshold": 0.85,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": "i jets",
+            "start": 50,
+            "end": 56
+          },
+          {
+            "text": " Four alleged attackers were killed",
+            "start": 168,
+            "end": 203
+          }
+        ]
+      }
+    },
+    {
+      "id": "4027",
+      "source_id": "13842",
+      "task": "Summary",
+      "model": "gpt-3.5-turbo-0613",
+      "change": "poe_new_false_positive",
+      "prompt": "Summarize the following news within 102 words:\nSurvivor host Jeff Probst explains the reasons for new sit-out rule\nSurvivor fans had complained for several years about the unclear sit-out rules.\nAs Jeff Probst explained before, castaways could not sit out consecutive challenges.\nBut there was a wrinkle to that rule. It meant consecutive challenges within a single cycle.\nEverything would reset at a Tribal Council. If there were no Reward Challenges, the same people could sit out (technically) consecutive Immunity Challenges.\nThe game was sped up to be completed in 26 days (rather than the old 39-day length). This meant less time to battle for rewards.\nIt also created a situation where one person frequently sat out.\nJeff Probst explains the new sit-out rules\n“You cannot sit out of back-to-back challenges, period. So, whoever sits out of this challenge will run in the next challenge. Make sense?” Jeff told the Survivor 45 castaways during Episode 2.\nIt makes sense. And it should alleviate any future questions. Simplifying the rule also makes it easier for Survivor fans (at home) to understand.\nDuring the 39-day seasons, episodes typically featured two challenges. That made it easier to notice when someone was sitting out too often. An adjustment to the rule was needed when the seasons became shortened.\nClaire Rafson from Survivor 44 forced this rule change\nSurvivor fans saw Claire sit out three consecutive Immunity Challenges during Season 44.\nIt led to pushback from fans and her fellow tribe members.\nAs previously reported on Monsters and Critics, Claire sitting out became a hot topic on social media. It also led to Jeff addressing the situation during his On Fire podcast.\nThe podcast has returned this fall, accompanying episodes of the reality competition show on Wednesdays.\nNew Survivor episodes are 90 minutes long, providing additional footage for fans to enjoy.\nHopefully, the producers keep this format for future seasons. For now, it is seen as a consequence of the Hollywood strikes. Those strikes have limited production for shows like NCIS and Fire Country.\nHannah Rose spoke about why she quit Survivor 45. She provided her reasoning for asking the Lulu Tribe to vote her out at the first Tribal Council.\nSocial media has not been kind to Hannah following her elimination. Fans still debate whether or not she took a spot from someone else.\nRecently eliminated castaway Brandon Donlon also spoke about his experience. Brandon shared a goal he completed on Survivor 45. He also talked about suffering a panic attack and blacking out.\nPrevious episodes from Survivor 45 are available for streaming on Paramount+.\nSurvivor airs Wednesday at 8/7c on CBS.\noutput:",
+      "answer": "Survivor host Jeff Probst has clarified the new sit-out rule, addressing complaints from fans about its previous ambiguity. The rule states that contestants cannot sit out consecutive challenges, with the clarification that this applies within a single cycle. However, the rule has been simplified to now mean that participants cannot sit out back-to-back challenges, regardless of the type. This change was prompted by previous contestant Claire Rafson, who sat out three consecutive Immunity Challenges during Season 44, causing backlash from fans and fellow tribe members. The new rule is seen as a consequence of the shortened 26-day format of the show. In other news, recently eliminated contestants Hannah Rose and Brandon Donlon have spoken about their experiences on Survivor 45.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.10530645400285721,
+        "threshold": 0.4,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.9708830118179321,
+        "threshold": 0.85,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " shortened 26-day format of the show",
+            "start": 620,
+            "end": 656
+          }
+        ]
+      }
+    },
+    {
+      "id": "1481",
+      "source_id": "11317",
+      "task": "Summary",
+      "model": "llama-2-70b-chat",
+      "change": "poe_new_false_positive",
+      "prompt": "Summarize the following news within 200 words:\nAs goes Walmart, so goes the nation? Everyone from Apple CEO Tim Cook to the head of the NCAA slammed religious freedom laws being considered in several states this week, warning that they would open the door to discrimination against gay and lesbian customers. But it was the opposition from Walmart, the ubiquitous retailer that dots the American landscape, that perhaps resonated most deeply, providing the latest evidence of growing support for gay rights in the heartland. Walmart's staunch criticism of a religious freedom law in its home state of Arkansas came after the company said in February it would boost pay for about 500,000 workers well above the federal minimum wage. Taken together, the company is emerging as a bellwether for shifting public opinion on hot-button political issues that divide conservatives and liberals. And some prominent Republicans are urging the party to take notice. Former Minnesota Gov. Tim Pawlenty, who famously called on the GOP to \"be the party of Sam's Club, not just the country club,\" told CNN that Walmart's actions \"foreshadow where the Republican Party will need to move.\" \"The Republican Party will have to better stand for\" ideas on helping the middle class, said Pawlenty, the head of the Financial Services Roundtable, a Washington lobbying group for the finance industry. The party's leaders must be \"willing to put forward ideas that will help modest income workers, such as a reasonable increase in the minimum wage, and prohibit discrimination in things such as jobs, housing, public accommodation against gays and lesbians.\" Walmart, which employs more than 50,000 people in Arkansas, emerged victorious on Wednesday. Hours after the company's CEO, Doug McMillon, called on Republican Gov. Asa Hutchinson to veto the bill, the governor held a news conference and announced he would not sign the legislation unless its language was fixed. Walmart's opposition to the religious freedom law once again puts the company at odds with many in the Republican Party, which the company's political action committee has tended to support. In 2004, the Walmart PAC gave around $2 million to Republicans versus less than $500,000 to Democrats, according to data from the Center for Responsive Politics. That gap has grown less pronounced in recent years. In 2014, the PAC spent about $1.3 million to support Republicans and around $970,000 for Democrats. It has been a gradual transformation for Walmart. In 2011, the company bulked up its nondiscrimination policies by adding protections for gender identity. Two years later, the company announced that it would start offering health insurance benefits to same-sex partners of employees starting in 2014. Retail experts say Walmart's evolution on these issues over the years is partly a reflection of its diverse consumer base, as well as a recognition of the country's increasingly progressive views of gay equality (support for same-sex marriage is at a new high of 59%, according to a recent Wall Street Journal/NBC News poll). \"It's easy for someone like a Chick-fil-A to take a really polarizing position,\" said Dwight Hill, a partner at the retail consulting firm McMillanDoolittle. \"But in the world of the largest retailer in the world, that's very different.\" Hill added: Same-sex marriage, \"while divisive, it's becoming more common place here within the U.S., and the businesses by definition have to follow the trend of their customer.\" The backlash over the religious freedom measures in Indiana and Arkansas this week is shining a bright light on the broader business community's overwhelming support for workplace policies that promote gay equality. After Indiana Gov. Mike Pence, a Republican, signed his state's religious freedom bill into law, CEOs of companies big and small across the country threatened to pull out of the Hoosier state. The resistance came from business leaders of all political persuasions, including Bill Oesterle, CEO of the business-rating website Angie's List and a one-time campaign manager for former Indiana Gov. Mitch Daniels. Oesterle announced that his company would put plans on hold to expand its footprint in Indianapolis in light of the state's passage of the religious freedom act. NASCAR, scheduled to hold a race in Indianapolis this summer, also spoke out against the Indiana law. \"What we're seeing over the past week is a tremendous amount of support from the business community who are standing up and are sending that equality is good for business and discrimination is bad for business,\" said Jason Rahlan, spokesman for the Human Rights Campaign. The debate has reached presidential politics. National Republicans are being forced to walk the fine line of protecting religious liberties and supporting nondiscrimination. Likely GOP presidential candidate Jeb Bush initially backed Indiana's religious freedom law and Pence, but moderated his tone a few days later. The former Florida governor said Wednesday that Indiana could have taken a \"better\" and \"more consensus-oriented approach.\" \"By the end of the week, Indiana will be in the right place,\" Bush said, a reference to Pence's promise this week to fix his state's law in light of the widespread backlash. Others in the GOP field are digging in. Sen. Ted Cruz of Texas, the only officially declared Republican presidential candidate, said Wednesday that he had no interest in second-guessing Pence and lashed out at the business community for opposing the law. \"I think it is unfortunate that large companies today are listening to the extreme left wing agenda that is driven by an aggressive gay marriage agenda,\" Cruz said. Meanwhile, former Secretary of State Hillary Clinton, who previously served on Walmart's board of directors, called on Hutchinson to veto the Arkansas bill, saying it would \"permit unfair discrimination\" against the LGBT community. Jay Chesshir, CEO of the Little Rock Regional Chamber of Commerce in Arkansas, welcomed Hutchinson's pledge on Wednesday to seek changes to his state's bill. He said businesses are not afraid to wade into a politically controversial debate to ensure inclusive workplace policies. \"When it comes to culture and quality of life, businesses are extremely interested in engaging in debate simply because it impacts its more precious resource -- and that's its people,\" Chesshir said. \"Therefore, when issues arise that have negative or positive impact on those things, then the business community will again speak and speak loudly.\"\n\noutput:",
+      "answer": "Walmart, the largest retailer in the world, has emerged as a bellwether for shifting public opinion on hot-button political issues, including religious freedom laws that critics say open the door to discrimination against the LGBTQ+ community. The company's opposition to such laws in Arkansas and Indiana has been met with applause from the LGBTQ+ community and criticism from conservatives. Walmart's stance reflects the changing views of corporate America, with many businesses now supporting workplace policies that promote gay equality. The backlash against religious freedom laws has reached presidential politics, with some Republicans backing away from their initial support and others digging in their heels. The issue is likely to continue to be a contentious one in the coming months, with businesses and politicians facing pressure to take a stand on both religious liberties and anti-discrimination measures.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.10246597975492477,
+        "threshold": 0.4,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.8882150650024414,
+        "threshold": 0.85,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " away from their",
+            "start": 650,
+            "end": 666
+          }
+        ]
+      }
+    },
+    {
+      "id": "2654",
+      "source_id": "11908",
+      "task": "Summary",
+      "model": "mistral-7B-instruct",
+      "change": "poe_new_false_negative",
+      "prompt": "Summarize the following news within 77 words:\nBeer and ice cream. It doesn't exactly spring to mind when you think of classic food pairings -- old friends such as bacon and eggs or steak and cabernet. But Colorado's New Belgium Brewery and the folks at Ben & Jerry's are teaming up on a beer inspired by ice cream -- salted caramel brownie ice cream, to be precise. \"At this time I can confirm that Ben & Jerry's and New Belgium are collaborating to raise awareness around issues we are passionate about, and that the results will be delicious,\" New Belgium's Director of Sustainability, Jenn Vervier, said in a statement. Both companies have a history of social activism, and the new project will be no different, they say. Their release doesn't say what the campaign will be all about, but Ben & Jerry's Senior Global Marketing Manager Jay Curley promises it will be \"impactful.\" \"We're big fans of New Belgium Brewery, their values, and their fun culture, and of course their beer,\" he said. \"We're excited for the campaign we've developed together.\" The companies will announce the details later this year, and the beer is set to hit shelves in the fall. New Belgium and Ben & Jerry's are both what are called \"B Corporations,\" a certification issued by the private non-profit B Labs to companies that meet its social, environmental, accountability and transparency standards. New Belgium supports sustainable agriculture, climate change and other initiatives, while Ben & Jerry's -- now a subsidiary of global conglomerate Unilever -- stays true to its hippie roots with support for environmental initiatives, fair trade efforts, marriage equality and more. Last month, Ben & Jerry's cofounder Ben Cohen said he'd be open to the idea of a marijuana-infused ice cream someday, news that set pot fans ablaze. But sadly for beer fans, there's no talk of a beer-flavored ice cream. Not yet anyway.\n\noutput:",
+      "answer": "New Belgium Brewery and Ben & Jerry's have joined forces to create a beer inspired by ice cream. The collaboration aims to raise awareness about social issues and will be announced later this year. Both companies are B Corporations and share a passion for sustainability, environmental initiatives, and social justice. This is the first known partnership between a beer company and an ice cream brand. The release date for the beer is fall and it will hit shelves then.",
+      "gold_spans": [
+        {
+          "label": "Evident Baseless Info",
+          "text": "This is the first known partnership between a beer company and an ice cream brand.",
+          "start": 319,
+          "end": 401
+        }
+      ],
+      "standard": {
+        "score": 0.7766776084899902,
+        "threshold": 0.4,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " is",
+            "start": 323,
+            "end": 326
+          },
+          {
+            "text": " first known partnership between a beer company and an ice cream brand",
+            "start": 330,
+            "end": 400
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.2856152653694153,
+        "threshold": 0.85,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "180",
+      "source_id": "15623",
+      "task": "Summary",
+      "model": "gpt-4-0613",
+      "change": "poe_new_false_negative",
+      "prompt": "Summarize the following news within 200 words:\nChris Copeland of the Indiana Pacers was stabbed after leaving a trendy New York nightclub early Wednesday, and two Atlanta Hawks -- who had just finished a home game hours before the incident -- were among those arrested, according to police and CNN affiliates. The Hawks were not involved in the stabbing incident, police said, but were arrested on obstruction and other charges later. Though New York Police Department Det. Kelly Ort initially told CNN the incident occurred just before 4 a.m. at 1OAK, a club in New York's Chelsea neighborhood known to draw celebrities among its clientele, the club later told CNN that the stabbing occurred in front of the Fulton Houses project down the street. \"1OAK staff was unaware of the incident when it happened, as it occurred beyond their view in a different location. However, 1OAK's team assisted Mr. Copeland to their fullest capabilities, and called for help as soon as he was seen walking back towards the venue,\" the statement said. The statement continued, \"A review of the video footage seems to reveal the incident did not originate from the venue or its immediate surroundings that are under 1OAK supervision.\" Copeland and a female companion, Katrine Saltara, were in the club for about 10 minutes before leaving and walking down the street toward Fulton Houses, where their car was parked, said a 1OAK spokesperson. The spokesperson gave CNN additional details on condition of anonymity because 1OAK's legal team had approved only the club's official statement. The suspect, who the spokesperson said never entered 1OAK, stabbed Copeland and Saltara in front of Fulton Houses, and according to the club's statement, \"Mr. Copeland's driver sprang to accost and detain the apparent perpetrator and that individual is now in police custody.\" Charges against the suspect are pending, and his name will be released once charges are filed, Ort said. Copeland and Saltara tried to make their way back to the club to seek help from the 20 or so security personnel on hand, leaving a \"bloody trail of handprints\" between the site of the stabbing and the club, the spokesperson said. Copeland \"almost landed right next to the club,\" the spokesperson said, adding that surveillance footage will not show the actual stabbing because it occurred too far away from the club. The club shut down immediately after the incident, the spokesperson said. A male and two females were taken to area hospitals, Ort said. A knife was recovered, a suspect was arrested and two individuals not involved in the dispute -- the Hawks' Pero Antic, 32, and Thabo Sefolosha, 30 -- were arrested on charges of obstructing governmental administration and disorderly conduct, she said. Sefolosha faces an additional charge of resisting arrest, Ort said. Word of the stabbing quickly spread through the club, reaching Antic and Sefolosha, who went outside to check on their friend, Copeland, the 1OAK spokesperson said. At one point, the two began pushing their way through a crowd that had gathered around the scene, leading to their arrests, the spokesperson said. \"We will contest these charges and look forward to communicating the facts of the situation at the appropriate time,\" the players said in a joint statement released by the team. \"We apologize to our respective families, teammates, and the Hawks' organization for any negative attention this incident has brought upon them.\" The Hawks are in New York for a Wednesday night game against the Brooklyn Nets. Neither player will be in uniform, the team said. Police released little information Wednesday, but local media identified the injured man as Copeland, 31, who is from Orange, New Jersey. The Pacers released a statement saying Copeland suffered a knife wound to his left elbow and abdomen, and he's in stable condition at a New York hospital. \"We are aware that Chris Copeland was injured early this morning in New York City. We are still gathering information and will update when we know more. Our thoughts are with Chris and those injured,\" Larry Bird, the Pacers' president of basketball operations, said in a statement. Copeland's agent, John Spencer, issued a statement saying, \"We're concerned about the safety of Chris and Katrine. We don't have any details at this particular time. All we can do is pray and wait.\" The NBA and the Hawks front office said they were looking into the incident. \"We are aware of the situation involving Pero Antic and Thabo Sefolosha this morning. We are in the process of gathering more information and will have further comment at the appropriate time,\" Hawks spokesman Garin Narain said in an email. Copeland's Pacers are slated to play the New York Knicks on Wednesday night. The pair apparently had only recently arrived in New York prior to their arrests, as both were on the court for the Hawks' 96-69 win over the Phoenix Suns in Atlanta on Tuesday night. Antic played 12 minutes, and Sefolosha played 20. The game ended around 10 p.m. Copeland, a former Knick, was near the nightclub with Saltara when a 22-year-old Brooklyn man approached them, police told CNN affiliate WABC. There was some sort of dispute before the suspect stabbed the 6-foot-8-inch Copeland in the abdomen, slashed Saltara and then slashed another woman, the station reported. Saltara suffered cuts to her arm, breast and buttock, and the other woman suffered a slash to her stomach, CNN affiliate WCBS reported. While WCBS reported that the second woman was 53 years old, WABC reported she was 23. Images published in the New York Daily News showed a considerable amount of blood on the sidewalk and a white sports coupe, roped off with police tape, with several streaks of blood on its driver's side. Antic and Sefolosha interfered with officers trying to establish a crime scene, and one of the Hawks pushed a police officer, WABC reported. The Hawks are preparing for a historic playoff run after clinching the No. 1 seed in the NBA's Eastern Conference. Tuesday's win over the Suns marked a franchise-best 58 wins in a season for the club. The Pacers sit in the conference's 10th spot but are only one game out of playoff contention. CNN's Laura Ly, Jason Durand and Jill Martin contributed to this report.\n\noutput:",
+      "answer": "Indiana Pacers forward, Chris Copeland, and his wife were stabbed outside the Manhattan nightclub 1OAK last night. Copeland suffered knife wounds to his elbow and abdomen and is in a stable condition at a New York hospital. Atlanta Hawks players Pero Antic and Thabo Sefolosha were at the nightclub and were arrested for obstruction of justice and disorderly conduct. The players were not involved in the stabbing incident, but allegedly interfered with police officers trying to establish a crime scene. The suspect is in police custody, and charges are pending. The incident took place just before 4 a.m. and the club was shut down immediately afterwards.",
+      "gold_spans": [
+        {
+          "label": "Evident Conflict",
+          "text": "his wife",
+          "start": 44,
+          "end": 52
+        }
+      ],
+      "standard": {
+        "score": 0.665646493434906,
+        "threshold": 0.4,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " his wife",
+            "start": 43,
+            "end": 52
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.7391583919525146,
+        "threshold": 0.85,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "9581",
+      "source_id": "14689",
+      "task": "Data2txt",
+      "model": "llama-2-70b-chat",
+      "change": "poe_fixes_false_positive",
+      "prompt": "Instruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': 'Night Lizard Brewing Company', 'address': '607 State St', 'city': 'Santa Barbara', 'state': 'CA', 'categories': 'Food, Breweries, Beer Gardens, Mediterranean, Nightlife, Restaurants', 'hours': {'Monday': '12:0-19:0', 'Tuesday': '14:0-21:0', 'Wednesday': '15:0-22:0', 'Thursday': '15:0-0:0', 'Friday': '12:0-0:0', 'Saturday': '12:0-0:0', 'Sunday': '10:0-20:0'}, 'attributes': {'BusinessParking': {'garage': True, 'street': False, 'validated': False, 'lot': False, 'valet': False}, 'RestaurantsReservations': None, 'OutdoorSeating': True, 'WiFi': 'free', 'RestaurantsTakeOut': True, 'RestaurantsGoodForGroups': None, 'Music': True, 'Ambience': None}, 'business_stars': 4.5, 'review_info': [{'review_stars': 5.0, 'review_date': '2022-01-16 22:31:18', 'review_text': 'The only hazy on the strip! Much lower key and chill than the other breweries, but still has a couple of tvs to watch the game while listening to some Reggae!'}, {'review_stars': 5.0, 'review_date': '2022-01-16 19:55:20', 'review_text': \"A fire pit, live music, delicious beer, and sales that support an eco-friendly, sustainable cause? Fantastic! This was the line on loop in my head a few nights ago at Night Lizard. After several visits to this State Street brewery, I can easily say it's one of my tops. Staff are friendly, beers are tasty, and the vibe--whether sitting indoors or out--is neat. Gotta love all those hanging plants. \\n\\nAmong beers tried are the Gnatcatcher IPA, Tiger Salamander Saison, and Monkeyflower Double White Ale. All are solid brews. I have yet to sample the food menu from Yona Redz, but look forward to it. \\n\\nThere's usually room to sit on the outdoor patio, a Covid-safer option that offers great people-watching. I love holding a tulip glass of a tasty beverage, seeing folks passing by and eying the place. Thinking at them 'yes, you do want to stop here!' I smile a bit when someone does.\"}, {'review_stars': 5.0, 'review_date': '2022-01-01 00:48:08', 'review_text': 'Trivia night is soooo cool. Best kombucha and seltzer. They say the beers are good too!'}]}\nOverview:",
+      "answer": "Night Lizard Brewing Company is a brewery, restaurant, and beer garden located in Santa Barbara, CA. According to their structured data, they offer a variety of amenities such as free WiFi, outdoor seating, and live music. Their hours of operation vary throughout the week, with extended hours on weekends. The business has received an average rating of 4.5 stars from customers and has been praised for its relaxed atmosphere, tasty beers, and eco-friendly practices. One reviewer noted that the brewery supports sustainable causes and has a fire pit and hanging plants, creating a cozy ambiance. The menu offers a range of options, including Mediterranean cuisine, and the staff is known to be friendly. Additionally, the brewery hosts events such as trivia nights and has a selection of kombucha and seltzer. Overall, Night Lizard Brewing Company appears to be a unique and enjoyable spot for beer enthusiasts and those looking for a casual, environmentally conscious dining experience.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.5684765577316284,
+        "threshold": 0.4,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " hours",
+            "start": 287,
+            "end": 293
+          },
+          {
+            "text": " weekends",
+            "start": 296,
+            "end": 305
+          },
+          {
+            "text": " casual",
+            "start": 936,
+            "end": 943
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.8315074443817139,
+        "threshold": 0.85,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "11292",
+      "source_id": "14991",
+      "task": "Data2txt",
+      "model": "gpt-4-0613",
+      "change": "poe_fixes_false_positive",
+      "prompt": "Instruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': 'Pierre Lafond Wine Bistro', 'address': '516 State St', 'city': 'Santa Barbara', 'state': 'CA', 'categories': 'Bakeries, Food, Delis, Bars, Wine Bars, American (New), Local Flavor, Italian, Nightlife, Restaurants', 'hours': {'Monday': '11:0-21:0', 'Tuesday': '11:0-21:0', 'Wednesday': '11:0-21:0', 'Thursday': '11:0-21:0', 'Friday': '11:0-21:0', 'Saturday': '11:0-21:0', 'Sunday': '11:0-21:0'}, 'attributes': {'BusinessParking': {'garage': False, 'street': True, 'validated': False, 'lot': False, 'valet': False}, 'RestaurantsReservations': True, 'OutdoorSeating': True, 'WiFi': 'free', 'RestaurantsTakeOut': True, 'RestaurantsGoodForGroups': True, 'Music': None, 'Ambience': {'touristy': False, 'hipster': False, 'romantic': False, 'divey': False, 'intimate': False, 'trendy': False, 'upscale': False, 'classy': False, 'casual': False}}, 'business_stars': 3.5, 'review_info': [{'review_stars': 5.0, 'review_date': '2015-01-27 02:35:09', 'review_text': 'The location on State Street closed down, too bad.  But the one in Montecito is still open and serving great food.  Lots of vegetarian items to choose from that are exceptionally good!  Love the fresh, organic salads. The daily vegetable risotto is always fantastic. Have been eating at the restaurant on State Street for years, but will now go to the Montecito location.'}, {'review_stars': 5.0, 'review_date': '2015-01-26 21:45:03', 'review_text': \"A Montecito local's favorite, this is a relaxing, private cafe with a sweet outdoor patio and nice selection of healthy (some organic) food and treats. The coffee is nice too - they brew Peet's. Enjoy!\"}, {'review_stars': 4.0, 'review_date': '2014-10-12 04:22:20', 'review_text': 'This is a fun place for cheese and wine. They have Wine samples and a fan static cheese plate appetizer that includes blue cheese, Brie, and boscottis. Sit outside of you can to enjoy the nightlife as it happens.\\nSitting outside watching people walk by is so entertaining'}]}\nOverview:",
+      "answer": "Pierre Lafond Wine Bistro is a well-rated local business in Santa Barbara, California, located at 516 State Street. The establishment, which operates seven days a week from 11:00 to 21:00, offers a variety of services, including free Wi-Fi, outdoor seating, takeout, and is suitable for group dining. On-site parking is not available, but street parking is. The restaurant is categorized under Bakeries, Food, Delis, Bars, Wine Bars, American (New), Local Flavor, Italian, Nightlife, and Restaurants. While the State Street location has closed, customers have praised its Montecito location for its great food, particularly the vegetarian options, organic salads, and daily vegetable risotto. The cafe is also appreciated for its relaxing ambiance, outdoor patio, and selection of healthy food and treats. It is particularly popular for its cheese and wine offerings.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.4469779133796692,
+        "threshold": 0.4,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " not",
+            "start": 319,
+            "end": 323
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.3720620274543762,
+        "threshold": 0.85,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "7141",
+      "source_id": "14060",
+      "task": "Data2txt",
+      "model": "gpt-3.5-turbo-0613",
+      "change": "poe_fixes_false_negative",
+      "prompt": "Instruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': \"Danny's Deli Bait & Tackle\", 'address': '4890 Carpinteria Ave', 'city': 'Carpinteria', 'state': 'CA', 'categories': 'Restaurants, Hunting & Fishing Supplies, Delis, Sporting Goods, Automotive, Car Wash, Shopping', 'hours': {'Monday': '9:0-18:0', 'Tuesday': '9:0-18:0', 'Wednesday': '9:0-18:0', 'Thursday': '9:0-18:0', 'Friday': '9:0-18:0', 'Saturday': '8:0-18:0', 'Sunday': '9:0-17:0'}, 'attributes': {'BusinessParking': {'garage': False, 'street': None, 'validated': False, 'lot': True, 'valet': False}, 'RestaurantsReservations': False, 'OutdoorSeating': True, 'WiFi': 'no', 'RestaurantsTakeOut': False, 'RestaurantsGoodForGroups': True, 'Music': None, 'Ambience': {'romantic': False, 'intimate': False, 'touristy': False, 'hipster': False, 'divey': False, 'classy': False, 'trendy': False, 'upscale': False, 'casual': True}}, 'business_stars': 4.0, 'review_info': [{'review_stars': 4.0, 'review_date': '2022-01-18 03:05:40', 'review_text': 'Got two sandwiches.  Hot pastrami on a roll. Husband loved it.  I got the Italian which was also delicious.  Will definitely go back. Support local businesses.'}, {'review_stars': 5.0, 'review_date': '2021-12-27 21:05:57', 'review_text': \"Oh my. If you haven't tried the pastrami or turkey or tri tip at Danny's, you haven't had one of the best sandwiches on the planet yet ! They're the bomb!!!!!\"}, {'review_stars': 5.0, 'review_date': '2021-09-12 02:53:51', 'review_text': \"BEST no frills sandwiches prepared by great staff! Italian sandwich was great BUT the tuna is INCREDIBLE! All white meat Albacore and they don't skimp on the meat!  A plus rating!!\"}]}\nOverview:",
+      "answer": "Danny's Deli Bait & Tackle is a local business located at 4890 Carpinteria Ave in Carpinteria, CA. It offers a variety of services and products, including restaurants, hunting and fishing supplies, delis, sporting goods, automotive services, car wash, and shopping. The business operates on specific hours, opening from 9:00 am to 6:00 pm from Monday to Thursday, 9:00 am to 6:00 pm on Friday, 8:00 am to 6:00 pm on Saturday, and 9:00 am to 5:00 pm on Sunday.\n\nCustomers have left positive reviews about the deli, with an average rating of 4.0 stars. One customer mentioned getting hot pastrami and Italian sandwiches, both of which were delicious. Another customer highly recommended trying the pastrami, turkey, or tri-tip sandwiches, stating that they are some of the best sandwiches on the planet. The staff is praised for their great service and preparation of no-frills sandwiches. The tuna sandwich, made with all white meat Albacore, is particularly impressive.\n\nOverall, Danny's Deli Bait & Tackle is a local business that offers a diverse range of products and services. It is known for its delicious sandwiches and friendly staff. With positive customer reviews and a wide array of offerings, this establishment is a popular choice for locals and visitors alike. Support for local businesses is encouraged.",
+      "gold_spans": [
+        {
+          "label": "Subtle Baseless Info",
+          "text": "for locals and visitors alike",
+          "start": 1243,
+          "end": 1272
+        }
+      ],
+      "standard": {
+        "score": 0.2895372807979584,
+        "threshold": 0.4,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.9948469400405884,
+        "threshold": 0.85,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " this establishment is a popular choice for locals and visitors alike",
+            "start": 1203,
+            "end": 1272
+          }
+        ]
+      }
+    },
+    {
+      "id": "7983",
+      "source_id": "14205",
+      "task": "Data2txt",
+      "model": "llama-2-7b-chat",
+      "change": "poe_fixes_false_negative",
+      "prompt": "Instruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': \"Jay C's Place\", 'address': '966 Embarcadero Del Mar, Unit C', 'city': 'Isla Vista', 'state': 'CA', 'categories': 'Restaurants, Chinese, Hot Pot, Pan Asian, Szechuan, Chicken Wings', 'hours': {'Monday': '11:0-14:0', 'Tuesday': '11:0-14:0', 'Wednesday': '11:0-14:0', 'Thursday': '11:0-14:0', 'Friday': '11:0-14:0', 'Saturday': '11:0-14:0', 'Sunday': '11:0-14:0'}, 'attributes': {'BusinessParking': None, 'RestaurantsReservations': None, 'OutdoorSeating': None, 'WiFi': None, 'RestaurantsTakeOut': None, 'RestaurantsGoodForGroups': None, 'Music': None, 'Ambience': None}, 'business_stars': 4.5, 'review_info': [{'review_stars': 5.0, 'review_date': '2020-07-24 00:35:40', 'review_text': 'This place always being one of my favourite! Friendly owner and Foods are sooooooooooo good! I love their homemade dumplings, Chicken popcorn, Taiwanese sausage, pork belly bowl, special carts noodle and lamp skewers!!'}, {'review_stars': 5.0, 'review_date': '2020-03-23 00:54:06', 'review_text': \"Place has amazing homemade dumplings that I can't get enough of. The staff is very nice and helpful. I went for the soft opening and while it wasn't perfect, they did all they could to make the service amazing, and it worked. They also serve Mala Tang, which I tried, and it was really good. The medium spicy is exactly as it sounds like. They also have other items I haven't tried yet but I will definitely go back for more!\"}, {'review_stars': 2.0, 'review_date': '2020-02-25 08:58:42', 'review_text': 'A bit pricey for just a simple dumplings n malatang ( the spicy soup) ... But it taste good... Just not worthy to go back again.'}]}\nOverview:",
+      "answer": "Jay C's Place is a popular restaurant located in Isla Vista, California, serving a variety of Asian cuisines including Chinese, hot pot, pan-Asian, Szechuan, and chicken wings. The restaurant is highly rated with a 4.5-star rating, based on five reviews. Customers praise the friendly owner and delicious homemade dumplings, Chicken popcorn, Taiwanese sausage, pork belly bowl, special carts noodle, and lamp skewers. While some customers find the prices to be a bit high, overall, the restaurant is known for its excellent food quality and welcoming atmosphere.",
+      "gold_spans": [
+        {
+          "label": "Evident Baseless Info",
+          "text": "five",
+          "start": 241,
+          "end": 245
+        }
+      ],
+      "standard": {
+        "score": 0.37864476442337036,
+        "threshold": 0.4,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.9154033660888672,
+        "threshold": 0.85,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " reviews",
+            "start": 245,
+            "end": 253
+          },
+          {
+            "text": " welcoming atmosphere.",
+            "start": 540,
+            "end": 562
+          }
+        ]
+      }
+    },
+    {
+      "id": "6142",
+      "source_id": "13688",
+      "task": "Data2txt",
+      "model": "llama-2-13b-chat",
+      "change": "poe_new_false_positive",
+      "prompt": "Instruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': 'Uniboil', 'address': '5599 Hollister Ave, Unit C', 'city': 'Goleta', 'state': 'CA', 'categories': 'Food, Bubble Tea, Chinese, Restaurants, Asian Fusion, Hot Pot', 'hours': {'Monday': '0:0-0:0', 'Tuesday': '11:30-20:30', 'Wednesday': '11:30-20:30', 'Thursday': '11:30-20:30', 'Friday': '11:30-20:30', 'Saturday': '11:30-20:30', 'Sunday': '11:30-20:30'}, 'attributes': {'BusinessParking': {'garage': False, 'street': False, 'validated': False, 'lot': True, 'valet': False}, 'RestaurantsReservations': True, 'OutdoorSeating': True, 'WiFi': 'free', 'RestaurantsTakeOut': True, 'RestaurantsGoodForGroups': True, 'Music': None, 'Ambience': {'touristy': False, 'hipster': False, 'romantic': False, 'divey': False, 'intimate': False, 'trendy': True, 'upscale': False, 'classy': False, 'casual': True}}, 'business_stars': 4.0, 'review_info': [{'review_stars': 4.0, 'review_date': '2021-12-16 18:44:11', 'review_text': \"I ate here three times already.\\n\\nParking is easy; there are plenty of spaces. They have both indoor and outdoor dining. The restaurant is connected to Phresh Tea (located on the right), and both use the same kitchen, so you can order Boba or anything on Phresh Tea menu while dining at Uniboil. \\n\\nUniboil are known for their hotpots. They also have other dishes on the menu if you're not into that. The prices are reasonable, and the hotpot portion is huge; you could probably share it with another person if you aren't too hungry. \\n\\nI really enjoyed the Beef Thai Tom Yum Hotpot. I've also had the Korean Army Stew the first time my family and I went, and it was good; I do prefer the Thai one better though. I've tried the sizzling beef dish (forgot what is called), popcorn chicken, and beef noodle soup. Sizzling beef and popcorn chicken were fantastic. I didn't like the beef noodle soup. The broth tasted fine, but the meats were terrible. I didn't have any meats in my bowl actually; it was like just fatty parts. \\n\\nCustomer service has been inconsistent; sometimes they're slow, and other times they're quick. Staffs are friendly though. They checked up on us all the time.\"}, {'review_stars': 4.0, 'review_date': '2021-11-20 04:45:18', 'review_text': 'Their boba drink is surprisedly good, I have a high standard for boba, their boba is definitely above average. Try their kumquat drink, or milk drink with less sweet ( it could be really sweet ). As for their food, I ordered a noodle soup for my son, the soup is good but not the round noodle they use. Order their drink if you visit.'}, {'review_stars': 1.0, 'review_date': '2021-11-16 05:36:18', 'review_text': \"Felt weird vibes here. Was confused that it was also attached to the tea place next door and all the workers were more situated there. Thus it was a while and took effort to get a table at the restaurant side. Even tho there was only one other party there... \\n\\nWe came for the beef noodle soup and coffee. The soup Is the first picture on Yelp and looked delicious. But upon ordering the waitress said they didn't have it. They had run out. Plus they didn't have coffee either. At the end we decided not to stay\"}]}\nOverview:",
+      "answer": "Here is an objective overview of Uniboil based on the provided structured data:\n\nUniboil is a popular restaurant located in Goleta, California, offering a variety of Chinese and Asian fusion dishes, including hot pot and bubble tea. The restaurant has a cozy atmosphere and offers both indoor and outdoor seating options. According to customer reviews, the restaurant's strengths include its delicious hot pot options, reasonable prices, and friendly staff. However, some customers have noted inconsistent service and difficulty getting the attention of servers.\n\nOne reviewer praised the restaurant's Beef Thai Tom Yum hot pot and popcorn chicken, while another preferred the Korean Army Stew. However, another customer was disappointed with the beef noodle soup, finding the meat to be of poor quality.\n\nThe restaurant offers free WiFi and takes reservations, and customers can order from the Phresh Tea menu while dining at Uniboil. Parking is easy, with plenty of spaces available. Overall, Uniboil appears to be a solid choice for those looking for flavorful and affordable Asian fusion cuisine in a cozy setting.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.3469086289405823,
+        "threshold": 0.4,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.9611141085624695,
+        "threshold": 0.85,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " has a cozy atmosphere",
+            "start": 247,
+            "end": 269
+          }
+        ]
+      }
+    },
+    {
+      "id": "8623",
+      "source_id": "14524",
+      "task": "Data2txt",
+      "model": "gpt-3.5-turbo-0613",
+      "change": "poe_new_false_positive",
+      "prompt": "Instruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': 'Aksum Restaurant', 'address': '815 E Figueroa St', 'city': 'Santa Barbara', 'state': 'CA', 'categories': 'Ethiopian, Soul Food, Restaurants, Comfort Food', 'hours': {'Tuesday': '12:0-16:0', 'Wednesday': '12:0-16:0', 'Thursday': '12:0-16:0', 'Friday': '12:0-16:0', 'Saturday': '12:0-16:0'}, 'attributes': {'BusinessParking': None, 'RestaurantsReservations': None, 'OutdoorSeating': True, 'WiFi': None, 'RestaurantsTakeOut': True, 'RestaurantsGoodForGroups': None, 'Music': None, 'Ambience': None}, 'business_stars': 5.0, 'review_info': [{'review_stars': 5.0, 'review_date': '2021-10-09 22:42:10', 'review_text': 'We stopped by here for lunch. Aksum is a great option for Ethiopian food in Santa Barbara. The staff was super friendly and the food was delicious. We tried the vegetable combo and meat combo since it was our first time here and we wanted to try some things. It was all delicious and I would probably roll with one or two of the combos next time around as well. Injera was on point and overall we had a great lunch. Thanks Aksum!!'}, {'review_stars': 5.0, 'review_date': '2021-10-07 19:08:02', 'review_text': \"A friend an I were excited to try this place. I recently moved from San Diego to SB, and was really hoping to find some great Ethiopian food. We got the veggie combo, and it was honestly amazing. The service was outstanding!! We were there for my birthday, and they made me feel as home as I've felt in SB. Highly recommend.\"}, {'review_stars': 5.0, 'review_date': '2021-09-18 23:06:49', 'review_text': \"Went here for  lunch today. Wasn't Planning on stopping here but people's plates looked amazing. So glad we did. I have always heard Ethiopian food was amazing so I was excited to try it and so glad I did. Got the meat platter and shared with a friend and thoroughly enjoyed it. I will be back. Bummer they're only open for lunch. They share the location with the carribean restaurant too.\"}]}\nOverview:",
+      "answer": "Aksum Restaurant is a local business located at 815 E Figueroa St, Santa Barbara, CA. It offers Ethiopian and Soul Food cuisine, specializing in comfort food. The restaurant has received positive reviews from customers, with an average rating of 5.0 stars. \n\nCustomers have praised the friendly staff and delicious food at Aksum Restaurant. The vegetable combo and meat combo are highly recommended for those who want to try a variety of dishes. The injera, a traditional Ethiopian bread, is particularly praised for its taste. The service at the restaurant is outstanding, making customers feel at home.\n\nThe restaurant operates from Tuesday to Saturday, from 12:00 PM to 4:00 PM. It offers outdoor seating and takeout options. The ambience, music, Wi-Fi availability, and parking details are not specified in the provided data.\n\nOverall, Aksum Restaurant in Santa Barbara is a highly recommended option for those seeking Ethiopian and Soul Food in the area. The positive reviews and delicious food make it a popular choice for lunch. However, it is worth noting that the restaurant is only open for lunch and shares its location with a Caribbean restaurant.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.26458653807640076,
+        "threshold": 0.4,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.9570112228393555,
+        "threshold": 0.85,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " a traditional Ethiopian bread",
+            "start": 457,
+            "end": 487
+          }
+        ]
+      }
+    },
+    {
+      "id": "9075",
+      "source_id": "14604",
+      "task": "Data2txt",
+      "model": "llama-2-7b-chat",
+      "change": "poe_new_false_negative",
+      "prompt": "Instruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': 'Xanadu Bakery', 'address': '1028 Coast Village Rd', 'city': 'Santa Barbara', 'state': 'CA', 'categories': 'Restaurants, Bakeries, Food', 'hours': {'Monday': '6:0-19:0', 'Tuesday': '6:0-19:0', 'Wednesday': '6:0-19:0', 'Thursday': '6:0-19:0', 'Friday': '6:0-20:0', 'Saturday': '6:0-20:0', 'Sunday': '6:0-18:0'}, 'attributes': {'BusinessParking': {'garage': False, 'street': False, 'validated': False, 'lot': True, 'valet': False}, 'RestaurantsReservations': None, 'OutdoorSeating': None, 'WiFi': None, 'RestaurantsTakeOut': None, 'RestaurantsGoodForGroups': None, 'Music': None, 'Ambience': None}, 'business_stars': 3.0, 'review_info': [{'review_stars': 5.0, 'review_date': '2015-01-05 05:15:41', 'review_text': 'I am truly beyond sad that Xanadu is closing due to a greedy, out of town landlord who has tried for years to drive the owner out. To lose such a wonderful bakery and a delightful place to linger over coffee or breakfast/lunch is a travesty! Exquisite bakery goods for parties, holidays, etc. are truly not available elsewhere. The owner is so nice and friendly making those of us who are regular customers feel like family. Her family members and employees have always made us feel the same. I am so sorry you have been bullied out, we will miss you terribly!'}, {'review_stars': 1.0, 'review_date': '2014-12-07 08:21:17', 'review_text': 'Their pastry is made with crisco. Tastes Trimble and unhealthy.\\nThey lie about the ingredients .\\nThey have stayed in business because people have such low standards.\\nWorst tasting pastry I ever had. Bad management bad service.\\nOnly fools shop there.'}, {'review_stars': 4.0, 'review_date': '2014-11-22 07:41:11', 'review_text': \"Don't come here if you're craving sweets. The array of baked goods with pound you into submission. I had a ganache here and it was really good. Not legendary good in the sense that I would go out of my way to get it but good enough that if I find myself in the vicinity I might peak through that glass display one more time. \\n\\nAt the time of this review I am craving an eclair. I'll edit my review later after I try it! If you would like to see how I rate the eclair, check back later? Bookmark the page.\\n\\nThe coffee here is ok, but don't have the mocha it's basically hot chocolate. But they are warm and tasty.\"}]}\nOverview:",
+      "answer": "Based on the provided structured data, here is an objective overview of Xanadu Bakery:\n\nXanadu Bakery is a local bakery located in Santa Barbara, California, with a rating of 3.0 stars. The bakery offers a variety of delicious baked goods, including pastries, cakes, and cookies, as well as coffee and other beverages. Customers have praised the bakery's excellent products and friendly service, with many expressing their disappointment at its impending closure due to a greedy landlord. However, some reviewers have criticized the bakery's use of Crisco in their pastries and lack of transparency regarding their ingredients. Despite these issues, Xanadu Bakery remains a popular spot for locals and visitors alike, offering a cozy atmosphere and enjoyable dining experience.",
+      "gold_spans": [
+        {
+          "label": "Evident Baseless Info",
+          "text": "cakes, and cookies",
+          "start": 260,
+          "end": 278
+        }
+      ],
+      "standard": {
+        "score": 0.784874439239502,
+        "threshold": 0.4,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " cookies",
+            "start": 270,
+            "end": 278
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.8417595624923706,
+        "threshold": 0.85,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "8731",
+      "source_id": "14542",
+      "task": "Data2txt",
+      "model": "gpt-3.5-turbo-0613",
+      "change": "poe_new_false_negative",
+      "prompt": "Instruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': 'Three Pickles', 'address': '420 S Fairview Ave', 'city': 'Goleta', 'state': 'CA', 'categories': 'Sandwiches, Restaurants, Delis', 'hours': {'Monday': '10:30-15:0', 'Tuesday': '10:30-15:0', 'Wednesday': '10:30-15:0', 'Thursday': '10:30-15:0', 'Friday': '10:30-15:0'}, 'attributes': {'BusinessParking': {'garage': False, 'street': False, 'validated': False, 'lot': True, 'valet': False}, 'RestaurantsReservations': False, 'OutdoorSeating': True, 'WiFi': 'no', 'RestaurantsTakeOut': True, 'RestaurantsGoodForGroups': True, 'Music': None, 'Ambience': {'romantic': False, 'intimate': False, 'touristy': False, 'hipster': False, 'divey': False, 'classy': False, 'trendy': False, 'upscale': False, 'casual': True}}, 'business_stars': 4.0, 'review_info': [{'review_stars': 5.0, 'review_date': '2021-07-08 22:47:35', 'review_text': \"Three Pickles, an innocuous name for a Goleta outpost with a local branch in downtown Santa Barbara, puts out a sandwich called The Goucho.  And that, friends, is just the beginning of a dream come true.  \\n\\nThis sandwich might just be at the very tippy top of the hot, messy, cheesy, roast beef creations I've ever sampled.  It's difficult to describe the coming together of the meat, cheese, and very little else -- there's optional bell peppers for those who want them -- piled high on a thin, crunchy and unbeatably tasty torpedo roll.  \\n\\nNice people here, working very hard to manage a large and obviously seasoned (no pun intended) repeat crowd of locals.  And to think I'd have never found it without the urging of friends whose home is serving as a retreat from the desert heat.  \\n\\nThe challenge:  staying away for at least a few days before I go back for another dive into sandwich nirvana.\"}, {'review_stars': 4.0, 'review_date': '2021-06-03 19:26:23', 'review_text': 'My wife and always hope the Three Pickles sandwich shoppe is open when we fly into Santa Barbara Airport.  Today it was and they always deliver a great sandwich!.\\nFast service, lots of options, well worth finding.\\nOnly open from 10am to 3pm Monday through Friday.'}, {'review_stars': 5.0, 'review_date': '2021-05-25 04:18:36', 'review_text': \"I LOVE THIS PLACE. I come here for lunch breaks on work every so often and it is such a treat. I got the Goodland club the first time and now I can't get anything else it's so good!! My fiancé has had the meatball sub, pastrami, and Cuban. He loves them all but the Cuban takes the win. Super joyous atmosphere as well.\"}]}\nOverview:",
+      "answer": "Three Pickles is a local business located at 420 S Fairview Ave in Goleta, CA. They specialize in sandwiches and are also categorized as a restaurant and deli. The business operates from Monday to Friday, from 10:30 am to 3:00 pm. \n\nAccording to customer reviews, Three Pickles is highly regarded for their sandwiches. One customer mentioned the sandwich called The Gaucho, describing it as a hot, messy, cheesy, and roast beef creation that was difficult to put into words. The sandwich is served on a thin, crunchy, and delicious torpedo roll. Optional bell peppers are available for those who want them. The reviewer also praised the friendly staff and the fact that the business is well-managed and frequented by locals.\n\nAnother customer mentioned that Three Pickles consistently delivers great sandwiches. They highlighted the fast service, ample options, and the overall worthiness of the establishment. However, it should be noted that the business is only open from 10 am to 3 pm on weekdays.\n\nOverall, Three Pickles has received positive reviews, with customers expressing their love for the place and recommending various sandwiches such as the Goodland club, meatball sub, pastrami, and Cuban. The atmosphere is described as joyous, making it a delightful place to enjoy a delicious lunch.",
+      "gold_spans": [
+        {
+          "label": "Evident Conflict",
+          "text": "open from 10 am to 3 pm on weekdays.",
+          "start": 965,
+          "end": 1001
+        }
+      ],
+      "standard": {
+        "score": 0.8212986588478088,
+        "threshold": 0.4,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " sandwich called The Gaucho",
+            "start": 345,
+            "end": 372
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.20666289329528809,
+        "threshold": 0.85,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    }
+  ]
+}

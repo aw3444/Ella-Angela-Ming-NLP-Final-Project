@@ -1,0 +1,893 @@
+{
+  "split": "test",
+  "standard": {
+    "predictions": "results/standard/seed_789",
+    "threshold": 0.6
+  },
+  "poe": {
+    "predictions": "results/poe/seed_789",
+    "threshold": 0.8
+  },
+  "counts": {
+    "ALL": {
+      "answers": 2700,
+      "hallucinated": 943,
+      "faithful": 1757,
+      "standard_confusion": {
+        "tp": 728,
+        "fp": 194,
+        "fn": 215,
+        "tn": 1563
+      },
+      "poe_confusion": {
+        "tp": 801,
+        "fp": 347,
+        "fn": 142,
+        "tn": 1410
+      },
+      "agree": 2394,
+      "disagree": 306,
+      "both_wrong": 296,
+      "both_correct": 2098,
+      "poe_fixes_false_positive": 31,
+      "poe_fixes_false_negative": 82,
+      "poe_new_false_positive": 184,
+      "poe_new_false_negative": 9
+    },
+    "QA": {
+      "answers": 900,
+      "hallucinated": 160,
+      "faithful": 740,
+      "standard_confusion": {
+        "tp": 115,
+        "fp": 71,
+        "fn": 45,
+        "tn": 669
+      },
+      "poe_confusion": {
+        "tp": 121,
+        "fp": 89,
+        "fn": 39,
+        "tn": 651
+      },
+      "agree": 828,
+      "disagree": 72,
+      "both_wrong": 86,
+      "both_correct": 742,
+      "poe_fixes_false_positive": 19,
+      "poe_fixes_false_negative": 11,
+      "poe_new_false_positive": 37,
+      "poe_new_false_negative": 5
+    },
+    "Summary": {
+      "answers": 900,
+      "hallucinated": 204,
+      "faithful": 696,
+      "standard_confusion": {
+        "tp": 98,
+        "fp": 57,
+        "fn": 106,
+        "tn": 639
+      },
+      "poe_confusion": {
+        "tp": 136,
+        "fp": 145,
+        "fn": 68,
+        "tn": 551
+      },
+      "agree": 760,
+      "disagree": 140,
+      "both_wrong": 118,
+      "both_correct": 642,
+      "poe_fixes_false_positive": 6,
+      "poe_fixes_false_negative": 39,
+      "poe_new_false_positive": 94,
+      "poe_new_false_negative": 1
+    },
+    "Data2txt": {
+      "answers": 900,
+      "hallucinated": 579,
+      "faithful": 321,
+      "standard_confusion": {
+        "tp": 515,
+        "fp": 66,
+        "fn": 64,
+        "tn": 255
+      },
+      "poe_confusion": {
+        "tp": 544,
+        "fp": 113,
+        "fn": 35,
+        "tn": 208
+      },
+      "agree": 806,
+      "disagree": 94,
+      "both_wrong": 92,
+      "both_correct": 714,
+      "poe_fixes_false_positive": 6,
+      "poe_fixes_false_negative": 32,
+      "poe_new_false_positive": 53,
+      "poe_new_false_negative": 3
+    }
+  },
+  "example_selection": "up to 2 per task and change, random.Random(0) over answers sorted by id",
+  "examples": [
+    {
+      "id": "15783",
+      "source_id": "15551",
+      "task": "QA",
+      "model": "llama-2-7b-chat",
+      "change": "poe_fixes_false_positive",
+      "prompt": "Briefly answer the following question:\nlyrics he was a friend of mine\nBear in mind that your response should be strictly based on the following three passages:\npassage 1:In 1963, the Greenbriar Boys recorded He Was a Friend of Mine with singer Dian James on their Elektra Records album Dian & the Greenbriar Boys. The Briarwood Singers, a five-piece folk group, released a version of the song that reached #126 on the Billboard charts in December 1963. Bobby Bare also recorded He Was a Friend of Mine in 1964, in memory of air crash victim Jim Reeves. That same year, Petula Clark released a French version of the song under the title Toi qui m'as fait pleurer (=You, who have made me cry), with Bobby Bare credited as writer.\n\npassage 2:He was a friend of mine he was a friend of mine. He died without a penny he didn't have a dime he was a friend of mine. He died neath the midnight sun he died neath the midnight sun.\n\npassage 3:And I never been quite satisfied. And he was a friend of mine. He never done no wrong. He never done no wrong. A thousand miles from home. And he never harmed no one. And he was a friend of mine. He was a friend of mine. He was a friend of mine. Every time I hear his name. Lord, I just can't keep from cryin'. 'Cause he was a friend of mine. Songwriters. DYLAN, BOB. Published by.\n\nIn case the passages do not contain the necessary information to answer the question, please reply with: \"Unable to answer based on given passages.\"\noutput:",
+      "answer": "Based on the provided passages, the lyrics \"he was a friend of mine\" are mentioned in the following passages:\n\n* Passage 1: In the context of the Greenbriar Boys recording the song \"He Was a Friend of Mine\" with singer Dian James in 1963.\n* Passage 2: As part of a fragmented repetition of the line \"He was a friend of mine\" in the passage.\n\nTherefore, the answer to the question is:\n\nPassage 1 and Passage 2",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.9167436957359314,
+        "threshold": 0.6,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " 2: As part of a fragmented repetition of the line \"He was a friend of mine\" in the passage.",
+            "start": 248,
+            "end": 340
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.18437139689922333,
+        "threshold": 0.8,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "15790",
+      "source_id": "15552",
+      "task": "QA",
+      "model": "llama-2-13b-chat",
+      "change": "poe_fixes_false_positive",
+      "prompt": "Briefly answer the following question:\nwhat traits do people have that are born in october?\nBear in mind that your response should be strictly based on the following three passages:\npassage 1:If You Were Born Today, October 14: You have a great interest in, and eye for, form and structure. You would make a good architect, interior decorator, designer, or any profession that combines art and structure.\n\npassage 2:Born Today: Personality Profiles. What follows are general characteristics for people born on a date in any birth year, based on Astrology, Numerology, and Cartomancy. If You Were Born Today, October 1: You are a success-oriented, charming, and personally powerful individual. You are at your best when you are in control, your own boss, or working on your own. However, you get along with others and have the necessary “people skills” to do so, although occasionally your impatience comes through!\n\npassage 3:Famous people born today: Charlton Heston, Jackie Collins, Anne Rice, Susan Sarandon, Alicia Silverstone, Rachael Leigh Cook, Buster Keaton. If You Were Born Today, October 5: Although restless at heart, you are a person who craves stability and security. This is why you work so hard at whatever you do.\n\nIn case the passages do not contain the necessary information to answer the question, please reply with: \"Unable to answer based on given passages.\"\noutput:",
+      "answer": "Based on the given passages, here are some traits associated with people born in October:\n\n* Interest in form and structure (Passage 1)\n* Success-oriented and charming (Passage 2)\n* Personal power and impatience (Passage 2)\n* Crave stability and security (Passage 3)\n\nHowever, it's important to note that these are generalizations based on astrological signs and not all individuals will exhibit these traits. Additionally, there is no information about specific personality traits or characteristics of people born in October. Therefore, I cannot provide a more detailed answer based solely on the given passages.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.6497910618782043,
+        "threshold": 0.6,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " are",
+            "start": 310,
+            "end": 314
+          },
+          {
+            "text": " on ast",
+            "start": 336,
+            "end": 343
+          },
+          {
+            "text": " not",
+            "start": 362,
+            "end": 366
+          },
+          {
+            "text": " will",
+            "start": 382,
+            "end": 387
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.7117952704429626,
+        "threshold": 0.8,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "12219",
+      "source_id": "14353",
+      "task": "QA",
+      "model": "llama-2-7b-chat",
+      "change": "poe_fixes_false_negative",
+      "prompt": "Briefly answer the following question:\nhow to fold a quilt\nBear in mind that your response should be strictly based on the following three passages:\npassage 1:Begin Sewing Binding to the Quilt Use my step-by-step instructions to learn how to sew mitered binding to the edges of a quilt. Trim the quilt sandwich to remove excess batting and backing. If the quilt top is skewed, fold back the other two layers and use a rotary ruler to very carefully square up the quilt.\n\npassage 2:The Timepiece Quilt used in this tutorial measures 56 inches by 70 inches, but this method can be used on any size quilt. 1  Step 1: Lay your quilt on a bed, table or other flat surface. 2  Step 2: Fold the lower right corner up toward the center of the quilt making sure the fold is on the bias.\n\npassage 3:Step 3: Fold the lower left corner up toward the center of the quilt making sure the fold is on the bias. Step 4: Fold the top left corner down toward the center of the quilt making sure the fold is on the bias. Step 5: Making sure the fold is on the bias, fold the top right corner down toward the center of the quilt.\n\nIn case the passages do not contain the necessary information to answer the question, please reply with: \"Unable to answer based on given passages.\"\noutput:",
+      "answer": "Based on the provided passages, here is how to fold a quilt:\n\nPassage 1 provides instructions for sewing binding to the edges of a quilt. However, it does not provide instructions for folding the quilt itself. Therefore, I am unable to answer the question based on this passage alone.\n\nPassage 2 describes how to fold a quilt into thirds along the bias of the fabric. The steps are as follows:\n\n1. Lay the quilt on a flat surface.\n2. Fold the lower right corner up towards the center of the quilt, making sure the fold is on the bias.\n3. Fold the lower left corner up towards the center of the quilt, making sure the fold is on the bias.\n4. Fold the top left corner down towards the center of the quilt, making sure the fold is on the bias.\n5. Fold the top right corner down towards the center of the quilt, making sure the fold is on the bias.\n\nTherefore, based on Passage 2, you should fold a quilt by laying it flat and folding it in thirds along the bias of the fabric.\n\nPassage 3 does not provide instructions for folding a quilt.\n\nIn conclusion, based on the provided passages, the steps for folding a quilt are:\n\n1. Lay the quilt flat.\n2. Fold the quilt in thirds along the bias of the fabric.",
+      "gold_spans": [
+        {
+          "label": "Evident Conflict",
+          "text": "Passage 3 does not provide instructions for folding a quilt.",
+          "start": 975,
+          "end": 1035
+        }
+      ],
+      "standard": {
+        "score": 0.009412091225385666,
+        "threshold": 0.6,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.9058183431625366,
+        "threshold": 0.8,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " right corner",
+            "start": 448,
+            "end": 461
+          }
+        ]
+      }
+    },
+    {
+      "id": "13265",
+      "source_id": "15130",
+      "task": "QA",
+      "model": "llama-2-70b-chat",
+      "change": "poe_fixes_false_negative",
+      "prompt": "Briefly answer the following question:\nleasing meaning\nBear in mind that your response should be strictly based on the following three passages:\npassage 1:Freebase (0.00 / 0 votes) Rate this definition: Leasing. Leasing is a process by which a firm can obtain the use of a certain fixed assets for which it must pay a series of contractual, periodic, tax deductible payments. The lessee is the receiver of the services or the assets under the lease contract and the lessor is the owner of the assets. The relationship between the tenant and the landlord is called a tenancy, and can be for a fixed or an indefinite period of time. The consideration for the lease is called rent.\n\npassage 2:Freebase(0.00 / 0 votes)Rate this definition: Leasing. Leasing is a process by which a firm can obtain the use of a certain fixed assets for which it must pay a series of contractual, periodic, tax deductible payments. The lessee is the receiver of the services or the assets under the lease contract and the lessor is the owner of the assets.\n\npassage 3:A lease is a contractual arrangement calling for the lessee to pay the lessor for use of an asset. Property, buildings and vehicles are common assets that are leased. Industrial or business equipment is also leased. Broadly put, a lease agreement is a contract between two parties, the lessor and the lessee. The lessor is the legal owner of the asset; the lessee obtains the right to use the asset in return for regular rental payments. The lessee also agrees to abide by various conditions regardin\n\nIn case the passages do not contain the necessary information to answer the question, please reply with: \"Unable to answer based on given passages.\"\noutput:",
+      "answer": "Based on the provided passages, leasing refers to a process where a firm or individual (lessee) pays a series of contractual, periodic, tax-deductible payments to use a fixed asset owned by another party (lessor). The lessee receives the use of the asset, while the lessor retains ownership and receives regular rental payments. The lease agreement outlines the terms and conditions of the arrangement, including the duration of the lease, payment amounts, and any responsibilities and obligations of both parties.",
+      "gold_spans": [
+        {
+          "label": "Evident Baseless Info",
+          "text": "duration of the lease, payment amounts, and any responsibilities and obligations of both parties",
+          "start": 417,
+          "end": 513
+        }
+      ],
+      "standard": {
+        "score": 0.33016330003738403,
+        "threshold": 0.6,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.8562497496604919,
+        "threshold": 0.8,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " of",
+            "start": 497,
+            "end": 500
+          }
+        ]
+      }
+    },
+    {
+      "id": "16564",
+      "source_id": "12252",
+      "task": "QA",
+      "model": "llama-2-13b-chat",
+      "change": "poe_new_false_positive",
+      "prompt": "Briefly answer the following question:\nhow to do employee schedules\nBear in mind that your response should be strictly based on the following three passages:\npassage 1:Talk to a lawyer about work laws. In general, you have to pay overtime if you schedule an employee more than 40 hours per week. There may be other laws that you have to follow, such as restrictions when your employees are younger than age 18.\n\npassage 2:You can make an employee schedule using scheduling software, a simple word processing program or a sheet of paper. Here's what to do: 1  Make a list of all your employees and the duties they can perform [source: Coleman 2  ]. Make a chart of the work days and the hours for each day.\n\npassage 3:Print out copies for employees or send schedules to employee email accounts. Keep a master schedule for to make any changes. Microsoft Excel allows you to create a work schedule for multiple employees so you can continue to use the schedule template as your business grows.\n\nIn case the passages do not contain the necessary information to answer the question, please reply with: \"Unable to answer based on given passages.\"\noutput:",
+      "answer": "Based on the given passages, here is how to create an employee schedule:\n\n1. Talk to a lawyer about work laws to determine any specific requirements for your industry or location.\n2. Create a list of all employees and the duties they can perform.\n3. Make a chart of the work days and hours for each day, taking into account any overtime pay requirements (passage 1).\n4. Print out copies of the schedule for employees or send it to their email accounts (passage 3).\n5. Keep a master schedule to make any changes as needed.\n6. Consider using Microsoft Excel to create a work schedule template that can be easily updated as your business grows (passage 3).\n\nNote that the passages do not provide specific information on how to handle time off requests, shift swaps, or other complex scheduling issues, so you may need to supplement these guidelines with additional policies and procedures.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.4360126852989197,
+        "threshold": 0.6,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.8864560723304749,
+        "threshold": 0.8,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " swaps",
+            "start": 755,
+            "end": 761
+          }
+        ]
+      }
+    },
+    {
+      "id": "16506",
+      "source_id": "12243",
+      "task": "QA",
+      "model": "gpt-4-0613",
+      "change": "poe_new_false_positive",
+      "prompt": "Briefly answer the following question:\nwhy am i not getting a toned body if i do extersice every day\nBear in mind that your response should be strictly based on the following three passages:\npassage 1:It is when you have muscle, and when you have a low enough body fat percentage so that this muscle can be seen. So, the less fat you have covering your muscles, the more “tone” and “definition” you will appear to have. The fatter you are, the less tone/definition you’ll see.\n\npassage 2:Being toned or being defined means only one thing. It is when you have muscle, and when you have a low enough body fat percentage so that this muscle can be seen. So, the less fat you have covering your muscles, the more “tone” and “definition” you will appear to have.\n\npassage 3:Maybe you want to tone up your legs, or your stomach, or your arms, or your chest, or your back or your shoulders. Hell, maybe you want to tone up your entire body.\n\nIn case the passages do not contain the necessary information to answer the question, please reply with: \"Unable to answer based on given passages.\"\noutput:",
+      "answer": "You may not be getting a toned body despite exercising every day because your body fat percentage might still be too high. According to the passages, being \"toned\" or \"defined\" involves having muscle and a low enough body fat percentage for this muscle to be visible. If your body fat percentage is too high, it can cover your muscles, making you appear less toned or defined regardless of how much you exercise.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.11353728175163269,
+        "threshold": 0.6,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.861974835395813,
+        "threshold": 0.8,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " too",
+            "start": 112,
+            "end": 116
+          }
+        ]
+      }
+    },
+    {
+      "id": "15104",
+      "source_id": "15438",
+      "task": "QA",
+      "model": "mistral-7B-instruct",
+      "change": "poe_new_false_negative",
+      "prompt": "Briefly answer the following question:\nhow to clean tarnished jewelry at home\nBear in mind that your response should be strictly based on the following three passages:\npassage 1:1. Shine silver. Tarnish is the enemy, and here are your weapons: For items that are merely dull, filmy or starting to discolor, mix a few drops of mild dish soap with warm water and dip in a soft cloth. Rub the jewelry, then rinse in cool water and buff with a cloth until dry. For heavier tarnish, mix a paste of three parts baking soda to one part water. Wet the silver and apply the cleaner with a soft, lint-free cloth (not paper towels, which can scratch).\n\npassage 2:The best way to clean a diamond is with warm soapy water and a soft-bristle brush or old toothbrush, says Loretta Castoro, vice president and international jewelry buyer for Jewelry Television. Pat it dry with a soft cloth.\n\npassage 3:Pour two cups of hot water into a bowl. You just need enough to cover the jewelry you're cleaning. This method works as a gentle cleanser that removes tarnish without abrading the silver. If your silver is lightly tarnished, the salt bath should take the tarnish right off. If you're cleaning a lot of jewelry at once, you can use more water. For just one piece of jewelry, use less water. If your jewelry has gemstones, make sure they won't be affected by being submerged in a saltwater solution.\n\nIn case the passages do not contain the necessary information to answer the question, please reply with: \"Unable to answer based on given passages.\"\noutput:",
+      "answer": "To clean tarnished jewelry at home, you can follow these steps:\n\nFor items that are merely dull, filmy or starting to discolor, mix a few drops of mild dish soap with warm water and dip in a soft cloth. Rub the jewelry, then rinse in cool water and buff with a cloth until dry.\n\nFor heavier tarnish, mix a paste of three parts baking soda to one part water. Wet the silver and apply the cleaner with a soft, lint-free cloth (not paper towels, which can scratch).\n\nTo clean a diamond, use warm soapy water and a soft-bristle brush or old toothbrush. Rinse in cool water and pat dry with a soft cloth.\n\nIf your silver is lightly tarnished, a salt bath should take the tarnish right off. Pour two cups of hot water into a bowl, cover the jewelry with the water, and let it sit for an hour. For just one piece of jewelry, use less water. If you're cleaning a lot of jewelry at once, you can use more water. For gemstone jewelry, make sure that the stones won't be affected by being submerged in a saltwater solution.",
+      "gold_spans": [
+        {
+          "label": "Evident Baseless Info",
+          "text": "let it sit for an hour",
+          "start": 763,
+          "end": 785
+        }
+      ],
+      "standard": {
+        "score": 0.9741246104240417,
+        "threshold": 0.6,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " and let it sit for an hour.",
+            "start": 758,
+            "end": 786
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.6373410224914551,
+        "threshold": 0.8,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "14324",
+      "source_id": "15308",
+      "task": "QA",
+      "model": "mistral-7B-instruct",
+      "change": "poe_new_false_negative",
+      "prompt": "Briefly answer the following question:\nhow well do patterned rollers work\nBear in mind that your response should be strictly based on the following three passages:\npassage 1:In fact, homemade texture or decorative paint rollers can work better than the commercial variety because many faux finishes rely on applying a random pattern of texture to your walls, and commercial texture rollers apply paint with a set pattern.\n\npassage 2:I have been using the Dermaroller for a couple of months now and I think it does make a difference in my skin. I have been using the 1mm and it seems like it works better on my face than my neck and chest. When I tried the 1mm on those areas, they got super red, so I stopped. It seems like it is stimulating my skin and it looks younger and I have noticed that it has more of a healthy glow as well. We have so many before and after pictures on our site, so I can see that it does work as well. I have found that they do work best with the serums or moisturizers used right after. We do have a great kit that is perfect for anti-aging.\n\npassage 3:Basic Texture Roller. Place a roller pad with 1-inch or thicker nap (padding) on a roller frame. An old pad that has been used and not thoroughly cleaned (so some of the tufts clump together) works best for this. Stretch and twist rubber bands around the pad at a variety of angles, creating clumps and random patterns with tufts and lines. Apply paint to your walls with this roller as you would with any roller, but slightly adjust the rubber bands periodically as you work to renew the texture.\n\nIn case the passages do not contain the necessary information to answer the question, please reply with: \"Unable to answer based on given passages.\"\noutput:",
+      "answer": "Based on the given passages, it appears that patterned rollers can work well for certain applications. In passage 1, it mentions that homemade texture or decorative paint rollers can work better than commercial variety because many faux finishes rely on applying a random pattern of texture to walls. Passage 3 provides instructions for making a basic texture roller that creates random patterns with tufts and lines, which could potentially be used for these types of faux finishes. Passage 2 describes the use of a Dermaroller, which is a device used for microdermabrasion, a cosmetic treatment that uses tiny crystals to exfoliate and smooth out skin. While this does not directly relate to patterned rollers, it shows that there are other tools available for achieving similar textured or patterned effects. Overall, while the evidence is limited, it suggests that patterned rollers may be effective for certain applications.",
+      "gold_spans": [
+        {
+          "label": "Evident Baseless Info",
+          "text": "a device used for microdermabrasion, a cosmetic treatment that uses tiny crystals to exfoliate and smooth out skin.",
+          "start": 539,
+          "end": 654
+        }
+      ],
+      "standard": {
+        "score": 0.8811231851577759,
+        "threshold": 0.6,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " used for microdermabrasion, a cosmetic treatment that uses tiny crystals to exfoliate and smooth out skin",
+            "start": 547,
+            "end": 653
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.6739997267723083,
+        "threshold": 0.8,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "4054",
+      "source_id": "13846",
+      "task": "Summary",
+      "model": "llama-2-13b-chat",
+      "change": "poe_fixes_false_positive",
+      "prompt": "Summarize the following news within 86 words:\nNew Implant: Cancer Cure in 60 Days?\nA team of scientists at Rice University has received $45 million in funding to develop a novel implant-based treatment system for cancer. The system aims to improve the outcomes of immunotherapy treatments by continuously monitoring the patient's cancer and adjusting the immunotherapy dose in real-time. The three-inch implant, called HAMMR, will deliver immunotherapy drugs to the patient in a closed-loop system. The chargeable devices will communicate wirelessly, potentially with a smartphone. Researchers believe that the implant will only be needed for short-term use and could potentially eradicate the cancer in as little as 60 days.\nCurrently, available diagnostic tools provide infrequent and limited snapshots of the dynamic nature of cancer, which hampers the effectiveness of therapies. The new technology, a combination of cancer monitoring and drug administering systems, aims to provide real-time data from the tumor environment to guide more effective and tumor-informed novel therapies.\nThe first clinical trial will focus on recurrent ovarian cancer, with human trials expected to begin within five years. This technology holds promise for a broad range of peritoneal cancers affecting various organs. The development of the HAMMR implant-based treatment system is a significant breakthrough in the field of cancer treatment. The ability to continuously monitor the patient's cancer and adjust the immunotherapy dose in real-time has the potential to provide more effective and personalized treatments. By delivering immunotherapy drugs in a closed-loop system, the HAMMR implant ensures precise and targeted drug administration, which could lead to improved outcomes for patients.\nThe current limitations of available diagnostic tools, which only provide infrequent and limited snapshots of the dynamic nature of cancer, hinder the effectiveness of therapies. With the HAMMR implant, real-time data from the tumor environment will guide the administration of novel therapies, thereby increasing their effectiveness. The first clinical trial focusing on recurrent ovarian cancer is an exciting step toward demonstrating the efficacy of this technology. If successful, the HAMMR implant holds promise for treating a broad range of peritoneal cancers affecting different organs, offering hope for numerous patients in need of more tailored and efficient treatments.\nSource;\nhttps://nypost.com/2023/09/29/scientists-developing-implant-to-cure-cancer-in-just-60-days/\noutput:",
+      "answer": "Sure! Here's the summary in 88 words:\n\nScientists at Rice University received $45 million to develop an implant that delivers immunotherapy drugs to cancer patients in real-time, potentially curing cancer in 60 days. The device, called HAMMR, monitors cancer progression and adjusts drug doses accordingly. The first clinical trial focuses on recurrent ovarian cancer, with plans to expand to other peritoneal cancers. Real-time data from the tumor environment could lead to more effective and personalized treatments.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.7549914717674255,
+        "threshold": 0.6,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " plans",
+            "start": 373,
+            "end": 379
+          },
+          {
+            "text": " expand to other peritoneal cancers",
+            "start": 382,
+            "end": 417
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.7739714980125427,
+        "threshold": 0.8,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "3887",
+      "source_id": "13818",
+      "task": "Summary",
+      "model": "llama-2-70b-chat",
+      "change": "poe_fixes_false_positive",
+      "prompt": "Summarize the following news within 100 words:\nHannah Rose reveals why she quit Survivor in new exit interview\nThe Survivor 45 season premiere featured a castaway who wanted to be sent home.\nHannah Rose joined the show with energy to spare, but the lack of food did her in quickly.\nAt the first Survivor 45 Tribal Council, Hannah urged her tribe to vote her out.\nThere were murmurs of going in a different direction, but Hannah alluded to quitting if they kept her around.\nA surprised Jeff Probst did a vocal vote instead of using parchment paper, and Hannah got voted off the island.\nThere has been backlash about Hannah taking a spot away from someone who wanted to play. And she has been answering questions about her brief Survivor journey.\nHannah Rose shares her Survivor 45 story\n“What happened is, first and foremost, hunger,” Hannah told Dalton Ross from Entertainment Weekly.\nHe asked her, “What happened?” after she had been so excited to play the game.\n“I couldn’t possibly anticipate what it would feel like after days,” Hannah elaborated.\nLulu Tribe was forced to live without a flint, a pot for boiling water, or a machete. It meant scrambling to find nourishment before they could compete for it again.\n“What you didn’t see was trying to open coconuts with a machete and having zero food at all. Not having a shelter, and it monsooning for almost 24 hours. I mean, my toenails almost fell off,” Hanah later stated.\nHannah also noted that she “didn’t sleep one minute” while in the game, making it even harder to keep her energy levels up.\nHannah also mentioned that she had never experienced sleep deprivation before Survivor, and the lack of sleep hit her very hard.\nThe interview also touches on the internet backlash Hannah has faced. Hannah doesn’t believe she took someone else’s spot and wanted to be there before that fateful Tribal Council.\nBelow is Hannah’s full interview from Entertainment Weekly, and it is well worth watching. It provides more depth to her early Survivor exit.\nMore from the world of Survivor\nThe Survivor 45 cast features 17 new people and one returning player.\nNew episodes air on Wednesday nights, and CBS has given the show a 90-minute timeslot this year.\nThe cast list for The Traitors 2 has been released and features two Survivor legends. They are joined by other famous faces from reality television, including two Big Brother winners.\nPrevious episodes of Survivor 45 are available for streaming on Paramount+.\nSurvivor 45 airs Wednesday at 8/7c on CBS.\noutput:",
+      "answer": "Hannah Rose, a contestant on Survivor 45, recently revealed why she quit the show in an exit interview with Entertainment Weekly. She cited hunger and sleep deprivation as the main reasons for her departure, explaining that she and her tribe had limited resources and struggled to find food, and that she didn't sleep for days. Additionally, she mentioned that she had never experienced sleep deprivation before Survivor and it affected her greatly. Hannah also addressed backlash she received online, stating that she wanted to be on the show and didn't take anyone's spot. The full interview can be found on Entertainment Weekly's website.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.7779139876365662,
+        "threshold": 0.6,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " website",
+            "start": 632,
+            "end": 640
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.22040490806102753,
+        "threshold": 0.8,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "927",
+      "source_id": "15747",
+      "task": "Summary",
+      "model": "llama-2-7b-chat",
+      "change": "poe_fixes_false_negative",
+      "prompt": "Summarize the following news within 199 words:\nWhat would you do if a complete stranger asked you for $100, or offered you an apple in a parking lot without explanation? These are only two of the 100 challenges Chinese-born, American-based Jia Jiang put himself up to when he decided to blog about \"100 Days of Rejection\", a project he launched after he quit his comfortable six-figure job to follow his dreams of being an entrepreneur at the age of 30, just weeks before his first child was born. After his tech start-up was declined investment, Jiang decided to confront his fear of rejection head-on. This led to his writing his book called Rejection Proof, part self-help and part motivational/autobiography, which is being released this week. Famously, in 2012 on his third day of the project, Jiang asked Austin, Texas, Krispy Kreme manager (Jackie Braun) to make him five interlinked donuts to mimic the Olympic symbol. To his surprise, she rose to the challenge and his rejection request faltered. He shared his video and it went viral on Reddit. Before long, Jiang (and Braun) were invited on talk shows and Jiang was being asked to speak at events across the US. Jiang was even offered jobs as his project continued and his fame grew. That wasn't the goal of the project though. \"I'm really just a person trying to overcome my own fears,\" explained Jiang. The project started out to help \"fix my own problems, and now I'm helping others fix theirs,\" he said. \"The fear of rejection really holds people back. I'm trying to demystify the idea of rejection.\" Jiang, who as a child dreamed of being Bill Gates and has been viewed 7 million times on YouTube, has found his entrepreneurial dream in a different role for the moment. \"My goal is to turn rejection into opportunity. I always thought it was something to run away from, but if we can embrace it, we can turn it into a lot more than an obstacle.\" 8 top tips in making rejection work for you:. 1 - The fear of rejection holds us back a lot more than actual rejection. By putting ourselves out there, the world will usually open itself up to you. Though the world can seem cruel and cold, actually humans have a hard time saying no. So open yourself up, don't be afraid to ask for something. If you fail, remember it's not about you. 2 -  Rejection is more or less a numbers game. Sometimes the most far-fetched idea gets a yes. If you talk to enough people, somebody will say yes to you. J.K. Rowling went through 12 rejections to get her yes for Harry Potter and the Philosopher's Stone. 3 - You cannot use rejection to measure the merit of an idea. Sometimes if you really want to change the world, getting rejection is a must. Rejection is a human interaction with two sides. It often says more about the rejector than the rejectee, and should never be used as the universal truth and sole judgment of merit. 4 - Don't run away after a no. The most common thing we do when we're rejected is we want to run because rejection is painful - you're hurt, angry and you lose confidence. But actually if we know how to handle it, we can often minimize the chance of rejection. Be confident, engaging, collaborate. I used all of these traits to maximise getting a yes. 5 - Ask why? When you get rejected you have to find out why. Then spend time to find solutions to solve that why. Sometimes through this process you learn there is something else you can ask for. Ask for an intermediate position rather than the top position. 6 - Set a number of how many no's you can take. In his book, Jiang helps his wife set out to get her dream job at Google. He tells her that instead of thinking about getting a job, she needs to prepare herself for how many no's she can take.  In the end, she was offered a job at Google. 7 - Be invincible. By the end of his project, Jiang said he felt he could ask anything from anyone and not have the pain of rejection. It was a gradual process - gradually my comfort zone expanded. It's like a muscle, I could become stronger and stronger. 8 - Stand tall and remember rejection is an opinion. People are who they are. A lot of people will reject you because of their mood, their education, their upbringing, and you can't change who they are. But you can stand confidently. Innate confidence comes across. How missing sleep can damage your IQ. The surprising benefits of doing nothing. 7 habits of highly ineffective people.\n\noutput:",
+      "answer": "Jia Jiang, a Chinese-born entrepreneur, faced rejection when he quit his comfortable job to pursue his dreams of becoming an entrepreneur. To overcome his fear of rejection, he started the \"100 Days of Rejection\" project, where he asked strangers for $100 or an apple without explanation. His project gained attention after he shared his experiences on social media, and he wrote a book called \"Rejection Proof\" based on his journey. Jiang's tips for dealing with rejection include embracing the fear, viewing rejection as a numbers game, and asking why to find solutions. He also suggests setting a limit on the number of nos one can tolerate and standing tall, remembering that rejection is an opinion. Additionally, Jiang shares insights on the impact of sleep deprivation on IQ, the benefits of doing nothing, and the habits of highly ineffective people.",
+      "gold_spans": [
+        {
+          "label": "Evident Conflict",
+          "text": "Additionally, Jiang shares insights on the impact of sleep deprivation on IQ, the benefits of doing nothing, and the habits of highly ineffective people.",
+          "start": 705,
+          "end": 858
+        }
+      ],
+      "standard": {
+        "score": 0.13044781982898712,
+        "threshold": 0.6,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.9507738351821899,
+        "threshold": 0.8,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " the impact of sleep deprivation on IQ",
+            "start": 743,
+            "end": 781
+          },
+          {
+            "text": " of doing nothing",
+            "start": 795,
+            "end": 812
+          }
+        ]
+      }
+    },
+    {
+      "id": "2138",
+      "source_id": "11821",
+      "task": "Summary",
+      "model": "mistral-7B-instruct",
+      "change": "poe_fixes_false_negative",
+      "prompt": "Summarize the following news within 53 words:\n(The Hollywood Reporter)Add another fan-favorite character to the cast of next year's \"X-Men: Apocalypse,\" with director Bryan Singer announcing via Instagram that Olivia Munn will play the telepathic Psylocke in the follow-up to \"X-Men: Days of Future Past.\" Singer revealed that the \"Newsroom\" actress would play Betsy Braddock in the movie (presumably before the confusing and complicated plot twist that saw Psylocke change from a Caucasian former supermodel to a Japanese ninja for no immediately obvious reason). \"Apocalypse\" is currently in production for a summer 2016 release. More: \"X-Men: Apocalypse\" casts fan favorite Jubilee. The comic book's Psylocke was created by Chris Claremont and Herb Trimpe for the British \"Captain Britain\" series, where she appeared throughout the 1970s and '80s, before joining the X-Men in 1987's \"Uncanny X-Men\" No. 213. Since that time, she has been a mainstay both of the main team and spin-off series including \"Exiles\" and \"X-Force.\" More: What newcomers need to know about Marvel's \"Secret Wars\" Munn will join a cast that includes James McAvoy, Michael Fassbender and Jennifer Lawrence in the movie, which hits theaters May 27, 2016. Munn is repped by Creative Artists Agency and Atlas Artists. More: Does the big plot twist in \"Terminator Genisys\" blow up the franchise? ©2015 The Hollywood Reporter. All rights reserved.\n\noutput:",
+      "answer": "Olivia Munn will play Psylocke in next year's \"X-Men: Apocalypse\", reprising her role as the telepathic mutant from the \"Captain Britain\" series. She joins a cast that includes James McAvoy, Michael Fassbender, and Jennifer Lawrence.",
+      "gold_spans": [
+        {
+          "label": "Evident Baseless Info",
+          "text": "reprising her role",
+          "start": 67,
+          "end": 85
+        }
+      ],
+      "standard": {
+        "score": 0.15925028920173645,
+        "threshold": 0.6,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.8234423995018005,
+        "threshold": 0.8,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " mutant",
+            "start": 103,
+            "end": 110
+          }
+        ]
+      }
+    },
+    {
+      "id": "4749",
+      "source_id": "13962",
+      "task": "Summary",
+      "model": "llama-2-7b-chat",
+      "change": "poe_new_false_positive",
+      "prompt": "Summarize the following news within 75 words:\nTish County standout Reese Moore signs with Freed-Hardeman\nReese Moore, a senior from Tishomingo County High School, signs with Freed-Hardeman University. Reese signed her National Letter of Intent on October 23rd, after committing back on June 25th.\nThough she is known for her success in basketball, Reese Moore is coming off a very successful volleyball season. The Lady Braves volleyball team finished 13-8 after a second-round playoff loss to the eventual state champions, the Newton County Lady Cougars. Moore is one of the few student-athletes in the state to score 1,000+ points in basketball as well as 1,000+ kills in volleyball. With the completion of this volleyball season, it appears basketball is the future for Reese Moore.\nThe 5’11” guard averaged 20 points and 8.2 rebounds per game for the Lady Braves last year and is looking forward to an even bigger season this year. Moore helped lead the Lady Braves to a 29-3 season last year, which ended in a loss in the 4A state quarterfinals to the eventual runner-up state champions, the Pontotoc Lady Warriors. Moore was also selected for the 2023 North All-Star Game by the Mississippi Association of Coaches. Moore is looking forward to a special year in her final season at Tishomingo County.\nThe Freed-Hardeman Lady Lions are coming off a 24-10 season in which Coach Joshua Epperson led them to a Mid-South Conference Tournament Championship. The Lady Lions lost in the second round of the NAIA Tournament to the eventual National Champions, the Clarke Lady Pride. There is no doubt that Reese Moore will fit in well with the winning mindset of Coach Epperson and the Lady Lions.\nReese Moore and the Lady Braves will be in action on October 28th at the TCHS Jamboree. The Lady Braves will officially begin their season on November 7th, on the road, at Alcorn Central.\noutput:",
+      "answer": "Sure! Here's a summary of the news article in 77 words:\n\nTishomingo County high school star Reese Moore has signed with Freed-Hardeman University to play basketball. Moore, who played both basketball and volleyball, had a successful volleyball season and is now focused on basketball. She averaged 20 points and 8.2 rebounds per game and was selected for the 2023 North All-Star Game. Moore will join the Freed-Hardeman Lady Lions, who won the Mid-South Conference Tournament last season.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.05184696987271309,
+        "threshold": 0.6,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.8904433846473694,
+        "threshold": 0.8,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " played both basketball",
+            "start": 176,
+            "end": 199
+          },
+          {
+            "text": "ball",
+            "start": 210,
+            "end": 214
+          }
+        ]
+      }
+    },
+    {
+      "id": "1825",
+      "source_id": "11768",
+      "task": "Summary",
+      "model": "gpt-3.5-turbo-0613",
+      "change": "poe_new_false_positive",
+      "prompt": "Summarize the following news within 77 words:\nIt's been a busy few weeks for multiples. The first set of female quintuplets in the world since 1969 was born in Houston on April 8, and the parents are blogging about their unique experience. Danielle Busby delivered all five girls at the Woman's Hospital of Texas via C-section at 28 weeks and two days, according to CNN affiliate KPRC. Parents Danielle and Adam and big sister Blayke are now a family of eight. The babies are named Ava Lane, Hazel Grace, Olivia Marie, Parker Kate and Riley Paige. \"We are so thankful and blessed,\" said Danielle Busby, who had intrauterine insemination to get pregnant. \"I honestly give all the credit to my God. I am so thankful for this wonderful hospital and team of people here. They truly all are amazing.\" You can learn all about their journey at their blog, \"It's a Buzz World.\" Early news reports said the Busby girls were the first all-female quintuplets born in the U.S. But a user alerted CNN to news clippings that show quintuplet girls were born in 1959 to Charles and Cecilia Hannan in San Antonio. All of the girls died within 24 hours. Like the Busby family, Sharon and Korey Rademacher were hoping for a second child. When they found out what they were having, they decided to keep it a secret from family and friends. That's why they didn't tell their family the gender of baby No. 2 -- or that Sharon was actually expecting not one but two girls, according to CNN affiliate WEAR. And when everyone arrived at West Florida Hospital in Pensacola, Florida, after Sharon gave birth March 11, they recorded everyone's reactions to meeting twins Mary Ann Grace and Brianna Faith. The video was uploaded to YouTube on Saturday and has been viewed more than 700,000 times. Could you keep it a secret?\n\noutput:",
+      "answer": "A couple in Houston has become parents to the first set of female quintuplets since 1969. Danielle Busby gave birth to the five girls, named Ava Lane, Hazel Grace, Olivia Marie, Parker Kate, and Riley Paige, at 28 weeks and two days. The family, which includes their older daughter Blayke, now consists of eight members. The couple had undergone intrauterine insemination to conceive and is sharing their journey on their blog, \"It's a Buzz World.\" Additionally, another couple in Florida surprised their family and friends by keeping the gender of their twins a secret until they were born.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.4152972996234894,
+        "threshold": 0.6,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.9200277924537659,
+        "threshold": 0.8,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " another couple in Florida surprised their family",
+            "start": 462,
+            "end": 511
+          },
+          {
+            "text": " their twins a",
+            "start": 548,
+            "end": 562
+          },
+          {
+            "text": " until they were born",
+            "start": 569,
+            "end": 590
+          }
+        ]
+      }
+    },
+    {
+      "id": "1646",
+      "source_id": "11370",
+      "task": "Summary",
+      "model": "mistral-7B-instruct",
+      "change": "poe_new_false_negative",
+      "prompt": "Summarize the following news within 200 words:\nIt's no surprise which image is making the headlines from this week's gathering of leaders from nearly three dozen nations in Panama: A historic handshake between President Barack Obama and Cuban President Raul Castro. But this first meeting of Obama and Castro since they announced plans to start normalizing diplomatic ties should not be the end of the summit story. Or at least Obama is hoping it won't be. After all, the President has had some unhappy experiences at hemispheric summits, where the headlines have often focused on some less than flattering moments. The reality is that the United States has been losing ground in this increasingly important region, and Obama needs to put on a strong performance in Panama at the Summit of the Americas if the U.S. is to have a chance of improving ties with neighbors who should be best friends, but who have drifted away as America has been focused on challenges at home and instability in the Middle East. Unfortunately, America has lost influence in Latin America to a hyperactive China, a cunning Russia and a troubling Iran, all of which have made inroads in the region at Washington's expense. This gathering therefore offers a chance for the U.S. to reverse the tide and build on the potential offered by a natural alliance strengthened by millions of people with Latin American and Caribbean blood who make their homes in the United States. The foundations for a strong hemispheric bloc are there. But they need attention, and the Panama meeting offers a good opportunity to start building. But first: Do no harm. Large diplomatic gatherings are minutely orchestrated events, and the U.S., with its vast experience in preparing for high-level multilateral meetings, knows the importance of dotting the I's and crossing the T's. But this hasn't stopped recent summits descending into diplomatic and PR disasters for the U.S. Just look at the last summit, held in Cartagena, Colombia, which stayed in the news much longer than anyone expected after Secret Service agents embarrassed the United States by hiring prostitutes and bringing them to their hotel rooms, in violation of basic security protocols. They were reportedly caught after one of the women accused an agent of refusing to pay an agreed fee. As a result of all this, the Americans looked dumb, incompetent -- and cheap. And back in 2009, the President -- new on the job -- was caught flat footed by a fast-talking, fiery anti-American president of Venezuela. The late Hugo Chavez outplayed the leader of the free world, who had just taken office and was trying to show America's new \"outstretched hand\" toward the foe of the George W. Bush era. The summit hit a depressing low for the Obama administration when Chavez walked up to Obama and, as the cameras clicked, handed the American President a copy of the book \"Open Veins of Latin America,\" which blames the region's woes on the U.S. and Europe. Yet the problems in Cartagena weren't just symbolic. Regional leaders lined up against Washington, which had refused to include Cuba in the summit, and vowed they would not hold any more of the gatherings unless Havana was also invited. America was cornered. All this stands in contrast to the optimism of the early Clinton years, when the President issued an invitation to \"democratically elected\" heads of state of Latin America, which was then breaking the chains of military dictatorship. Back then, the U.S. had just led the creation of the North American Free Trade Agreement (NAFTA) and actually seemed to stand for something attractive to the region, namely democracy, free trade and economic growth. That's what it should aim for every time: articulating a clear vision and rallying neighbors behind it. Can Obama manage something similar this time? True, the President has come armed with his new Cuba policy. Unfortunately, in an effort to placate critics who say Obama is not doing more for pro-democracy activists, the White House has miscalculated with Venezuela, handing the repressive regime of Chavez's successor, Nicolas Maduro, a stick with which to beat the U.S. Obama has long and rightly ignored Maduro's claims that the U.S. planned to overthrow him. But a modest plan to impose sanctions has suddenly handed Maduro -- who has presided over an economic catastrophe in his country -- a way to portray himself a victim of the U.S., something he will no doubt play that up in Panama. All this risks again reviving memories of past tensions with Latin Americans who already have complicated feelings toward the U.S. over its Cold War support for unseemly right-wing dictators, a policy it claimed to pursue in the name of preventing Soviet-backed communism from taking hold. But those days are behind us. Today, the people want prosperity, they want democracy, and they want the rule of law -- all of which leave a potential opening for the United States. Too many national leaders are eroding democratic norms: Opposition leaders are in prison in Venezuela; a prosecutor who criticized the President was found dead in Argentina; press freedom is under siege in several countries; and corruption is reaching new highs. All of this suggests that if Obama plays his cards right, he will have the opportunity to explain to the people of Latin America that their goals are also America's goals; that like them, he supports democracy, human rights, the rule of law, full freedom of expression and free elections in every country. The fact that he met with Cuban dissidents was welcome, and sends a message that he is not neglecting other issues such as human rights as he recasts relations with Cuba. For the millions in Latin America that still live in poverty, these freedoms can seem like a distant luxury. But if Obama can show them that the United States is a true partner in efforts to improve their lives, then he will leave a longer-lasting legacy in the region than just a handshake.\n\noutput:",
+      "answer": "President Barack Obama recently met with Cuban President Raul Castro during the Summit of the Americas, marking the first official meeting between the two leaders since they announced plans to restore diplomatic ties. However, the focus of the summit should not solely be on this historic handshake. Obama needs to make a strong showing at the summit to repair the strained relationship with neighboring countries, particularly in Latin America. Despite the increased influence of China, Russia, and Iran in the region, the United States still has the potential to form a strong hemispheric bloc with its natural allies. However, recent summits have resulted in diplomatic and PR disasters for the US due to mishaps such as Secret Service agents hiring prostitutes and political gaffes by Obama. To avoid repeating these mistakes, the US must carefully orchestrate the Panama meeting. Obama has been working towards repairing relationships with Venezuela and Nicaragua, and he plans to address corruption and human rights violations in the region. If successful, Obama will leave a lasting legacy in Latin America beyond the handshake with Castro.",
+      "gold_spans": [
+        {
+          "label": "Evident Baseless Info",
+          "text": "Obama has been working towards repairing relationships with Venezuela and Nicaragua, and he plans to address corruption and human rights violations in the region. If successful, Obama will leave a lasting legacy in Latin America beyond the handshake with Castro.",
+          "start": 885,
+          "end": 1147
+        }
+      ],
+      "standard": {
+        "score": 0.7079663276672363,
+        "threshold": 0.6,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": "aragua",
+            "start": 962,
+            "end": 968
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.3788767457008362,
+        "threshold": 0.8,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "6900",
+      "source_id": "14017",
+      "task": "Data2txt",
+      "model": "gpt-4-0613",
+      "change": "poe_fixes_false_positive",
+      "prompt": "Instruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': 'Celebration Cruises', 'address': '237 Stearns Wharf', 'city': 'Santa Barbara', 'state': 'CA', 'categories': 'Boating, Bars, Hotels & Travel, Boat Charters, Whale Watching Tours, Tours, Event Planning & Services, Nightlife, Active Life', 'hours': {'Monday': '0:0-0:0', 'Tuesday': '9:0-17:0', 'Wednesday': '9:0-17:0', 'Thursday': '9:0-17:0', 'Friday': '9:0-17:0', 'Saturday': '9:0-17:0', 'Sunday': '9:0-17:0'}, 'attributes': {'BusinessParking': {'garage': False, 'street': True, 'validated': False, 'lot': True, 'valet': True}, 'RestaurantsReservations': None, 'OutdoorSeating': None, 'WiFi': 'no', 'RestaurantsTakeOut': None, 'RestaurantsGoodForGroups': None, 'Music': None, 'Ambience': None}, 'business_stars': 4.5, 'review_info': [{'review_stars': 5.0, 'review_date': '2022-01-18 04:10:19', 'review_text': 'Was such a special evening on the whisper cruise! Could not recommend more - amazing deal for an hour and a half watching dolphins as the sun sets. The captain is great too,  making sure you see everything you want to see !'}, {'review_stars': 4.0, 'review_date': '2021-11-24 04:17:27', 'review_text': 'Ride is very smooth , fair prices, nice crew, they even take pictures of your group,located on the pier..'}, {'review_stars': 5.0, 'review_date': '2021-11-21 21:06:47', 'review_text': \"The service with celebration cruises is amazing. Yesterday I brought my mom out for a birthday cruise on whisper. Kathy was incredibly helpful and accommodating when I made the reservation. This company is full of heart. On the day of the cruise captain Mike had a lot of interesting information to share with us about Santa Barbara and the marine life we spotted while we were out on the water. We even got to see dolphins which was icing on the cake. It was a very special day and I can't thank you all enough. I highly recommend coming out with them on any of their boats.\"}]}\nOverview:",
+      "answer": "Celebration Cruises is a highly-rated local business in Santa Barbara, CA, located at 237 Stearns Wharf. They are known for their boating services, including boat charters and whale watching tours. They also cater to events and nightlife activities. The business operates from Tuesday to Sunday between 9:00 am and 5:00 pm. They offer street and lot parking, as well as valet services. However, they do not provide WiFi services. Customers highly recommend the company for their excellent service, fair prices, and engaging activities such as dolphin watching during sunset. The staff, including the captain, are praised for being accommodating, informative, and for adding a personal touch to the cruises such as taking group photos and sharing interesting facts about Santa Barbara and its marine life.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.6893404722213745,
+        "threshold": 0.6,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " 9:00 am and 5:00 pm",
+            "start": 302,
+            "end": 322
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.76810622215271,
+        "threshold": 0.8,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "10073",
+      "source_id": "14778",
+      "task": "Data2txt",
+      "model": "llama-2-70b-chat",
+      "change": "poe_fixes_false_positive",
+      "prompt": "Instruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': 'Itsuki Restaurant', 'address': '4020 Calle Real', 'city': 'Santa Barbara', 'state': 'CA', 'categories': 'Japanese, Restaurants', 'hours': {'Monday': '17:30-21:30', 'Tuesday': '17:30-21:30', 'Wednesday': '17:30-21:30', 'Thursday': '17:30-21:30', 'Friday': '17:30-21:30', 'Saturday': '17:30-21:30'}, 'attributes': {'BusinessParking': {'garage': False, 'street': False, 'validated': False, 'lot': True, 'valet': False}, 'RestaurantsReservations': True, 'OutdoorSeating': False, 'WiFi': 'no', 'RestaurantsTakeOut': True, 'RestaurantsGoodForGroups': True, 'Music': None, 'Ambience': {'romantic': False, 'intimate': False, 'touristy': False, 'hipster': False, 'divey': False, 'classy': False, 'trendy': False, 'upscale': False, 'casual': True}}, 'business_stars': 4.0, 'review_info': [{'review_stars': 2.0, 'review_date': '2015-05-25 20:54:35', 'review_text': \"Absolutely disappointing. As a matter of fact, this experience was so disappointing it caused me to take time out of my very busy life to write my first review ever. \\n\\nI'm someone who is happy when there is quantity. So I spend $60 here thinking that should do a good job filling me up (I order the 25$ sashimi bowl and 2 rolls) and I did not get filled up. The sashimi itself disappointed me as well due to the low quantity of cuts compared to kyoto's 25$ bowl. In addition, the fish itself I thought was less fresh. The 2 rolls were also small in comparison to Kyoto's. I'm never coming here again. Man I could have gotten 10 chipotle burrito's with those $60....\"}, {'review_stars': 5.0, 'review_date': '2013-04-23 19:18:42', 'review_text': 'This is the best sushi in Santa Barbara, aside from maybe Arigato, which is absolutely not worth the money. Go, go, go!'}, {'review_stars': 3.0, 'review_date': '2013-01-09 23:59:06', 'review_text': \"The restaurant has located to the Camino Real Marketplace area (actually, more like near Pacific Oaks) in Goleta, where Baja Fresh used to be. The ambiance is *totally* different. It's become a big business. They're still getting the hang of how to serve so many people, and seem always to be apologizing for slow service, when it's actually about the same as other places. \\n\\nThe food was not great the first few times I went, but the last time...yum...they were back on their game. It's worth a try!\"}]}\nOverview:",
+      "answer": "Itsuki Restaurant is a Japanese restaurant located in the Camino Real Marketplace area of Goleta, Santa Barbara. According to the provided structured data, the restaurant offers a range of traditional Japanese dishes, including sushi and sashimi, and has a casual atmosphere. The restaurant is open for dinner from Monday to Saturday, and reservations are accepted. Itsuki Restaurant has received mixed reviews from customers, with some praising the quality of the food and others expressing disappointment with the quantity and freshness of the dishes. One reviewer noted that the restaurant has a large menu and is good for groups, while another mentioned that the service can be slow. Overall, Itsuki Restaurant seems to be a solid option for those looking for Japanese cuisine in the Santa Barbara area, but some customers may want to be aware of the potential for slower service and varying portion sizes.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.9427591562271118,
+        "threshold": 0.6,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " the restaurant has a large menu",
+            "start": 577,
+            "end": 609
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.6458013653755188,
+        "threshold": 0.8,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "7163",
+      "source_id": "14063",
+      "task": "Data2txt",
+      "model": "llama-2-70b-chat",
+      "change": "poe_fixes_false_negative",
+      "prompt": "Instruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': 'Santa Barbara Wine Therapy', 'address': '12 W Haley St', 'city': 'Santa Barbara', 'state': 'CA', 'categories': 'Wine Bars, Bars, Beer Bar, Nightlife', 'hours': {'Monday': '12:0-20:0', 'Tuesday': '12:0-22:0', 'Wednesday': '13:0-23:0', 'Thursday': '13:0-23:0', 'Friday': '12:0-0:0', 'Saturday': '12:0-20:0', 'Sunday': '12:0-22:0'}, 'attributes': {'BusinessParking': {'garage': None, 'street': True, 'validated': False, 'lot': False, 'valet': False}, 'RestaurantsReservations': True, 'OutdoorSeating': True, 'WiFi': 'free', 'RestaurantsTakeOut': None, 'RestaurantsGoodForGroups': True, 'Music': True, 'Ambience': {'touristy': False, 'hipster': True, 'romantic': False, 'divey': False, 'intimate': False, 'trendy': True, 'upscale': False, 'classy': True, 'casual': True}}, 'business_stars': 4.0, 'review_info': [{'review_stars': 1.0, 'review_date': '2021-12-17 19:40:49', 'review_text': 'Zero stars if I could. \\nThe door guy is rude as all hell... we walked in without masks (no one was wearing one) and we were literally yelled at by a small man with a big ego not just telling us but SCREAMING at us to go outside and put on a mask. I work in food service, and there IS a way to speak to people. I wanted to try the new location but immediately walked away because of the way we were treated. Will not return.'}, {'review_stars': 3.0, 'review_date': '2021-12-16 17:49:46', 'review_text': 'Since their move they increased prices ended up paying 19 for one frosé ,  same across other drinks. While the merger is a nice change the old prices and spot is missed.'}, {'review_stars': 1.0, 'review_date': '2021-10-26 20:55:00', 'review_text': 'Came here from Orange County just to see they are closed. Please update your store hours.'}]}\nOverview:",
+      "answer": "Santa Barbara Wine Therapy is a wine bar located in the heart of downtown Santa Barbara, offering a variety of wines, beers, and a full bar. The atmosphere is trendy and casual, with outdoor seating available. The business has a 4.0-star rating and is known for its friendly staff and good selection of drinks. However, some customers have reported poor treatment by the door staff, including being screamed at for not wearing masks. Prices have also been criticized for being too high, especially after the business's recent move. Despite this, Santa Barbara Wine Therapy remains a popular spot for locals and visitors alike, especially for those looking for a place to relax and enjoy a drink in a casual setting.",
+      "gold_spans": [
+        {
+          "label": "Evident Conflict",
+          "text": "and is known for its friendly staff",
+          "start": 245,
+          "end": 280
+        }
+      ],
+      "standard": {
+        "score": 0.334469735622406,
+        "threshold": 0.6,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.9768531322479248,
+        "threshold": 0.8,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " Santa",
+            "start": 73,
+            "end": 79
+          },
+          {
+            "text": " full bar",
+            "start": 130,
+            "end": 139
+          },
+          {
+            "text": " is known for its friendly staff and good selection of drinks",
+            "start": 248,
+            "end": 309
+          }
+        ]
+      }
+    },
+    {
+      "id": "6863",
+      "source_id": "14009",
+      "task": "Data2txt",
+      "model": "llama-2-70b-chat",
+      "change": "poe_fixes_false_negative",
+      "prompt": "Instruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': 'Minnow Cafe', 'address': '9 Breakwater', 'city': 'Santa Barbara', 'state': 'CA', 'categories': 'Restaurants, Delis', 'hours': None, 'attributes': {'BusinessParking': {'garage': False, 'street': False, 'validated': False, 'lot': True, 'valet': False}, 'RestaurantsReservations': False, 'OutdoorSeating': True, 'WiFi': 'no', 'RestaurantsTakeOut': True, 'RestaurantsGoodForGroups': False, 'Music': None, 'Ambience': {'touristy': False, 'hipster': False, 'romantic': False, 'divey': False, 'intimate': False, 'trendy': False, 'classy': False, 'casual': True}}, 'business_stars': 4.0, 'review_info': [{'review_stars': 4.0, 'review_date': '2011-08-11 16:25:16', 'review_text': 'This place is perfect to get some seafood in Santa Barbara! I was glad to be able to find this hole in a wall while walking with my group for lunch. \\n\\nI ordered the clam chowder bread bowl and fish and chips. Clam chowder was very delicious and fresh. The fish was crispy and made into perfection. \\n\\nThe best part is that you can order the food right away and simply sit at the tables outside to eat near the harbor where the ocean is so close. So if you want to get food in a quickly manner in order to have more time to explore the other areas in Santa Barbara, I would highly recommend Minnow Cafe.'}, {'review_stars': 4.0, 'review_date': '2011-04-08 00:39:53', 'review_text': 'Hard to beat for a fast-food-type breakfast or lunch at the marina. Simple, good food, well prepared.'}, {'review_stars': 3.0, 'review_date': '2011-03-20 03:51:33', 'review_text': \"I really like the Minnow...I mean you can't beat the location for a fast food establishment and the Fish Tacos are pretty good...BUT I'm always horrified to discover how much this fast food experience costs.  I mean, it's really not very good food unless you view it as cheap (but it's not).  Great thing, sitting outside by the harbor watching the BPs go by while you eat cheap (seeming) food.  Bad part, greasy spoon food served on paper plates by snarky staff with condiments that blow away...but it ain't cheap.  Guess that's Santa Barbara.\"}]}\nOverview:",
+      "answer": "Located in the heart of Santa Barbara's harbor, Minnow Cafe offers a casual dining experience with a focus on seafood. With an average rating of 4 stars, customers praise the restaurant's fresh and delicious food, particularly their clam chowder and fish and chips. The outdoor seating area provides stunning views of the ocean, making it an ideal spot for a quick bite while exploring the surrounding area. While some customers have noted that the service can be slow and the food can be pricey, the overall consensus is that Minnow Cafe is a great spot for a fast, fresh, and affordable meal in a beautiful setting.",
+      "gold_spans": [
+        {
+          "label": "Evident Baseless Info",
+          "text": "some customers have noted that the service can be slow",
+          "start": 414,
+          "end": 468
+        },
+        {
+          "label": "Evident Conflict",
+          "text": "affordable meal",
+          "start": 578,
+          "end": 593
+        }
+      ],
+      "standard": {
+        "score": 0.4324420988559723,
+        "threshold": 0.6,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.9385601878166199,
+        "threshold": 0.8,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " the service can be",
+            "start": 444,
+            "end": 463
+          }
+        ]
+      }
+    },
+    {
+      "id": "5855",
+      "source_id": "13637",
+      "task": "Data2txt",
+      "model": "llama-2-70b-chat",
+      "change": "poe_new_false_positive",
+      "prompt": "Instruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': 'Hollister Brewing Company', 'address': '6980 Marketplace Dr', 'city': 'Goleta', 'state': 'CA', 'categories': 'Restaurants, Food, Breweries, American (Traditional), Brewpubs', 'hours': {'Monday': '11:30-19:30', 'Tuesday': '11:30-19:30', 'Wednesday': '11:30-19:30', 'Thursday': '11:30-19:30', 'Friday': '11:30-20:0', 'Saturday': '11:30-20:0', 'Sunday': '11:30-19:30'}, 'attributes': {'BusinessParking': {'garage': False, 'street': False, 'validated': False, 'lot': True, 'valet': False}, 'RestaurantsReservations': True, 'OutdoorSeating': True, 'WiFi': 'free', 'RestaurantsTakeOut': True, 'RestaurantsGoodForGroups': True, 'Music': None, 'Ambience': {'touristy': False, 'hipster': False, 'romantic': False, 'divey': False, 'intimate': False, 'trendy': False, 'upscale': False, 'classy': True, 'casual': True}}, 'business_stars': 3.5, 'review_info': [{'review_stars': 1.0, 'review_date': '2022-01-06 18:56:07', 'review_text': \"I miss the old menu a lot! The staff here isn't as friendly and the bartenders drink on the job here including there bar manager! Where's Tom at to take control! Saw the manager tana take shots with employees and completely ignoring guest! Not okay!\"}, {'review_stars': 4.0, 'review_date': '2021-12-22 17:25:43', 'review_text': \"So, so, so excited to have new chef and brand new menu. The favorites from the old still remain but they have been kicked up a notch in flavor. It was such a pleasant surprise and long overdue.\\n\\nI get the Korean chicken wings. I can honestly say they are the best at Hollister and now the chicken comes juicy, not dry, and tons of flavor.\\n\\nI love that Hollister makes their own dressings. I do like getting a salad every once in awhile.\\n\\nMy hubs was actually pleased with the change and finally enjoys eating there. We will be there today!\\n\\nHollister is conveniently located in a large shopping area and has an array of beers they brew right in the restaurant. Full bar and some wine to choose from.\\n\\nHollister has been a staple with my family and we are so happy there's a new menu. Give it a try!!\"}, {'review_stars': 1.0, 'review_date': '2021-12-19 23:13:07', 'review_text': \"Waited 30min until asked to take our drink & food order. \\nVery slow service, if your hungry don't expect to eat soon you will be waiting along time. We had kids and already sat down or else we would of left .\"}]}\nOverview:",
+      "answer": "The Hollister Brewing Company is a restaurant and brewery located in Goleta, California. According to its structured data, it offers traditional American cuisine, brews its own beer, and has a full bar with wine options. The business has outdoor seating, free Wi-Fi, and takes reservations. Some reviews mention that the staff can be friendly, but others have reported slow service. One reviewer enjoyed the new menu and appreciated the improvement in flavor, while another was disappointed with the lack of friendliness from the staff and slow service. The brewery has a 3.5-star rating based on customer reviews. Overall, the Hollister Brewing Company seems to offer a casual dining experience with a focus on good food, beer, and atmosphere, but may have some inconsistencies in service.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.20521874725818634,
+        "threshold": 0.6,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.9023253321647644,
+        "threshold": 0.8,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " atmosphere",
+            "start": 732,
+            "end": 743
+          }
+        ]
+      }
+    },
+    {
+      "id": "10463",
+      "source_id": "14846",
+      "task": "Data2txt",
+      "model": "llama-2-70b-chat",
+      "change": "poe_new_false_positive",
+      "prompt": "Instruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': 'Gladden and Sons Produce', 'address': '5342 Hollister Ave', 'city': 'Santa Barbara', 'state': 'CA', 'categories': 'Organic Stores, Farmers Market, Specialty Food, Sandwiches, Meat Shops, Delis, Fruits & Veggies, Coffee & Tea, Grocery, Food, Restaurants', 'hours': {'Monday': '9:0-18:0', 'Tuesday': '9:0-18:0', 'Wednesday': '9:0-18:0', 'Thursday': '9:0-18:0', 'Friday': '9:0-18:0', 'Saturday': '9:0-18:0'}, 'attributes': {'BusinessParking': {'garage': False, 'street': False, 'validated': False, 'lot': True, 'valet': False}, 'RestaurantsReservations': None, 'OutdoorSeating': False, 'WiFi': 'paid', 'RestaurantsTakeOut': True, 'RestaurantsGoodForGroups': None, 'Music': None, 'Ambience': None}, 'business_stars': 4.5, 'review_info': [{'review_stars': 5.0, 'review_date': '2020-08-09 17:41:11', 'review_text': \"I love this place, and I too, found it because of COVID as it was one of the few stores to offer delivery when the pandemic first started. I have never had a problem with the staff not wearing masks. They all do and require everyone else entering the store to do the same. I just love everything, including the atmosphere of shopping without a million people around, getting all of the fresh stuff, and feeling like I'm supporting a local, friendly business. Plus everything is yummy!!!\"}, {'review_stars': 2.0, 'review_date': '2020-05-24 03:15:45', 'review_text': \"Although the business is trying to do good things for the community .....the prices are really steep....just too expensive and some products aren't labeled with prices, which isn't helpful for customers.\\n\\nA couple examples I bought:\\n1 head of cauliflower and 3 carrots - almost $10.00\\n1 lb of pistachios - $27.00!!!  Yes, that's right....this item was not marked.  As I walked out of the store I saw what the price was but was unable to return it due to their current policy.  Their staff later said there was a chalkboard next to the nuts display showing the prices; however, in the moment, I didn't the prices and still believe it's better to mark each item with a price.\"}, {'review_stars': 4.0, 'review_date': '2020-04-28 22:59:21', 'review_text': \"We were not familiar with Gladden until the stay at home order due to covid-19. Since then, we've used Gladden several times for their food delivery service, which I believe is a partnership with Zoomers for Boomers. The produce is good and some of it is organic. The delivery persons wear masks. Some of the items seem to be priced on the high end but overall we're very pleased with the quality and with the delivery service.\"}]}\nOverview:",
+      "answer": "Gladden and Sons Produce is a local business located in Santa Barbara, CA that offers a variety of products and services, including organic produce, specialty foods, sandwiches, meats, and coffee. The business has a 4.5-star rating and is known for its support of local farmers and friendly customer service. The store has a cozy atmosphere and offers a convenient delivery service, which has been particularly popular during the COVID-19 pandemic. While some customers have noted that prices can be a bit high, many appreciate the quality of the products and the convenience of the delivery service. The business has implemented safety measures such as requiring staff and customers to wear masks, and has a chalkboard displaying prices near the nuts display. Overall, Gladden and Sons Produce is a well-regarded local business that offers a unique shopping experience and supports the community through its partnerships with local farmers and delivery service.",
+      "gold_spans": [],
+      "standard": {
+        "score": 0.33030033111572266,
+        "threshold": 0.6,
+        "flagged": false,
+        "predicted_spans": []
+      },
+      "poe": {
+        "score": 0.9665451645851135,
+        "threshold": 0.8,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " has a cozy atmosphere",
+            "start": 318,
+            "end": 340
+          }
+        ]
+      }
+    },
+    {
+      "id": "8658",
+      "source_id": "14530",
+      "task": "Data2txt",
+      "model": "gpt-4-0613",
+      "change": "poe_new_false_negative",
+      "prompt": "Instruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': 'Luna Grill', 'address': '3925 State St, Unit A', 'city': 'Santa Barbara', 'state': 'CA', 'categories': 'Mediterranean, Restaurants, Salad, Greek', 'hours': {'Monday': '0:0-0:0', 'Tuesday': '12:0-21:0', 'Wednesday': '11:0-21:0', 'Thursday': '11:0-21:0', 'Friday': '11:0-15:0', 'Saturday': '11:0-21:0', 'Sunday': '11:0-21:0'}, 'attributes': {'BusinessParking': {'garage': False, 'street': False, 'validated': False, 'lot': True, 'valet': False}, 'RestaurantsReservations': False, 'OutdoorSeating': True, 'WiFi': 'free', 'RestaurantsTakeOut': True, 'RestaurantsGoodForGroups': True, 'Music': None, 'Ambience': {'touristy': False, 'hipster': None, 'romantic': False, 'divey': False, 'intimate': False, 'trendy': True, 'upscale': False, 'classy': True, 'casual': True}}, 'business_stars': 4.0, 'review_info': [{'review_stars': 4.0, 'review_date': '2022-01-17 00:29:01', 'review_text': 'We went to Luna after a hike in the Goleta butterfly sanctuary.   The food was served quickly, fresh and flavorful.  The service was outstanding.  The manager, Jacob, was great, politely checking on us a couple of times as we dined.'}, {'review_stars': 4.0, 'review_date': '2022-01-13 21:54:40', 'review_text': \"I seriously wish I could give this place a 4.5 but since I can't, they will get 4 stars. Their food is delicious and tastes fresh. I tend to order the gyro pita and have never been disappointed. I will say that I ask for extra tzatziki sauce because it can be a bit dry for my taste. The salad is nothing special but a nice side. The fries are a solid choice as well. I appreciate the indoor and outdoor seating and parking is plentiful. The reason for not giving five stars is the wait. I really feel like they need another cook in the back. If you order in-person, be aware that you will be waiting for some time. I now order online and they are usually pretty accurate with pickup time. Otherwise, great food!\"}, {'review_stars': 5.0, 'review_date': '2022-01-12 02:21:42', 'review_text': 'Food is so good and Sheila was so sweet!! It was her first day and she was literally so nice. Thank you!'}]}\nOverview:",
+      "answer": "Luna Grill, located at 3925 State St, Unit A in Santa Barbara, CA, is a restaurant specializing in Mediterranean and Greek cuisine, including salads. Open every day of the week, the restaurant offers free Wi-Fi and takeout service, and is good for groups. It has a trendy, classy and casual ambience with the availability of both indoor and outdoor seating, but does not accept reservations. The restaurant has ample parking space in a lot, but does not have garage, street, valet, or validated parking. Customers praise the quick, fresh, and flavorful food, with special mentions for the gyro pita. However, some customers have noted the wait time for in-person orders can be lengthy, suggesting online ordering for a more accurate pickup time. Overall, Luna Grill is well-regarded with a business star rating of 4.0.",
+      "gold_spans": [
+        {
+          "label": "Evident Conflict",
+          "text": "Open every day of the week",
+          "start": 150,
+          "end": 176
+        }
+      ],
+      "standard": {
+        "score": 0.628562331199646,
+        "threshold": 0.6,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " day",
+            "start": 160,
+            "end": 164
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.5971887707710266,
+        "threshold": 0.8,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    },
+    {
+      "id": "5730",
+      "source_id": "13613",
+      "task": "Data2txt",
+      "model": "gpt-4-0613",
+      "change": "poe_new_false_negative",
+      "prompt": "Instruction:\nWrite an objective overview about the following local business based only on the provided structured data in the JSON format. You should include details and cover the information mentioned in the customers' review. The overview should be 100 - 200 words. Don't make up information. Structured data:\n{'name': 'Pizza Mizza', 'address': '', 'city': 'Santa Barbara', 'state': 'CA', 'categories': 'Food Delivery Services, Food, Restaurants, Pizza, Italian', 'hours': {'Monday': '11:0-21:0', 'Sunday': '11:0-21:0'}, 'attributes': {'BusinessParking': {'garage': False, 'street': False, 'validated': False, 'lot': True, 'valet': False}, 'RestaurantsReservations': True, 'OutdoorSeating': True, 'WiFi': 'free', 'RestaurantsTakeOut': True, 'RestaurantsGoodForGroups': True, 'Music': None, 'Ambience': {'romantic': False, 'intimate': False, 'touristy': False, 'hipster': False, 'divey': False, 'classy': False, 'trendy': False, 'upscale': False, 'casual': True}}, 'business_stars': 3.5, 'review_info': [{'review_stars': 5.0, 'review_date': '2018-12-02 05:42:56', 'review_text': 'Bummed only delivery now probably my favorite pizza in town everywhere else sucks and are making restaurants you feel like you almost have to dress up for now and over priced including the owners of Pizza Mizza new pizza restaurant on state'}, {'review_stars': 4.0, 'review_date': '2018-11-01 01:16:07', 'review_text': \"This pizza place is pretty average. They have a huge list of different kinds of pizzas, pastas, salads, and more! I recently tried to call an order in to pick up but was told they only do delivery right now so I ended up just doing delivery. I couldn't decide what to order with all of their different choices and sizes! They even have cauliflower and gluten free crust options!\\n\\nI ended up getting the personal size Hawaiian pizza with a normal crust. It took about an hour to arrive at my house but when I finally got it I was so happy and hungry. The pineapple was fresh, along with the ham and the crust was cooked with the perfect amount of crisp! They also gave me multiple sides of ranch which I was stoked about since most places always never actually bring the ranch when you order it or give you only one.\\n\\nThey also gave me plates and cheese along with the hot peppers! Overall I had a great experience here getting delivery here and I can't wait to order them again! :)\"}, {'review_stars': 3.0, 'review_date': '2018-10-13 00:27:17', 'review_text': \"I always wondered why this place had such average to low rating and after a few times of visiting this place, I can see why. Food is great! I have no complaints over their food. There used to be a Pizza Mizza in Ventura and I remember going there often so when I saw there was one in SB, I had to go give them a try.\\n\\nAs for customer service here...\\nI'm always left wondering if there's anyone in charge here or if any of the front staff even care about their job. This isn't my first time waiting here over 30minutes for food which is beyond ridiculous. I've ordered different things and they all take so long. I don't know if they're just short staffed but this is not acceptable in any restaurant business especially if this is a continuous problem. My boyfriend ordered a sandwich which they left sitting on their rack for 10min while my pasta was nowhere to be seen. I was sick of their tendency to just hang out, have conversations amongst each other, and not care about their hungry customers. I went to the front and asked them if that plate on the rack was for us and they said that it just came out and were waiting for my pasta to come out. That sandwich did NOT JUST come out but obviously they were too busy with their conversations to realize it was there. Whatever, I brought it to my table and we waited another 10 minutes for my pasta. I saw two plates again sitting on the rack for about 5mins and I told myself if none of those are mine, I'm going to leave. Well it turns out none of them were mine and one server who was aware of our situation came to notify us that due to the delay, he had refunded my entire bill. Great. So I'm still hungry. The food is most likely going to take more time. I got my money back. I'm not waiting anymore. So my boyfriend and I left. \\n\\nThe food is so good that I would've given this place 5 stars but unfortunately, the staff is a big miss. Maybe management should train their staff again or hire people who actually care about their job.\"}]}\nOverview:",
+      "answer": "Pizza Mizza is an Italian restaurant located in Santa Barbara, California, known for its food delivery services. The restaurant offers a variety of pizzas, pastas, salads, and more, with numerous choices and sizes, including gluten-free and cauliflower crust options. It is open from 11:00 to 21:00 on Mondays and Sundays and has a casual ambiance. The restaurant offers free Wi-Fi, outdoor seating, and is good for groups, but does not provide music. However, the restaurant has a rating of 3.5 stars, with some customers praising the quality of the food, but criticizing the length of time it takes for food to arrive and the level of customer service. The restaurant also offers takeout and has a parking lot, but does not offer street parking, valet, or validated parking.",
+      "gold_spans": [
+        {
+          "label": "Evident Baseless Info",
+          "text": "but does not provide music.",
+          "start": 424,
+          "end": 451
+        }
+      ],
+      "standard": {
+        "score": 0.9339532852172852,
+        "threshold": 0.6,
+        "flagged": true,
+        "predicted_spans": [
+          {
+            "text": " does not provide music",
+            "start": 427,
+            "end": 450
+          }
+        ]
+      },
+      "poe": {
+        "score": 0.40434637665748596,
+        "threshold": 0.8,
+        "flagged": false,
+        "predicted_spans": []
+      }
+    }
+  ]
+}
