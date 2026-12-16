@@ -1,0 +1,49 @@
+{
+  "threshold": 0.8,
+  "ALL": {
+    "n": 1000,
+    "n_hallucinated": 266,
+    "response": {
+      "precision": 0.5,
+      "recall": 0.2781954887218045,
+      "f1": 0.357487922705314
+    },
+    "auroc": 0.6619051033578497,
+    "span": {
+      "precision": 0.423155929038282,
+      "recall": 0.13750556252275578,
+      "f1": 0.20756301238111233
+    }
+  },
+  "QA": {
+    "n": 1000,
+    "n_hallucinated": 266,
+    "response": {
+      "precision": 0.5,
+      "recall": 0.2781954887218045,
+      "f1": 0.357487922705314
+    },
+    "auroc": 0.6619051033578497,
+    "span": {
+      "precision": 0.423155929038282,
+      "recall": 0.13750556252275578,
+      "f1": 0.20756301238111233
+    }
+  },
+  "TASK_MACRO": {
+    "response": {
+      "precision": 0.5,
+      "recall": 0.2781954887218045,
+      "f1": 0.357487922705314
+    },
+    "span": {
+      "precision": 0.423155929038282,
+      "recall": 0.13750556252275578,
+      "f1": 0.20756301238111233
+    },
+    "auroc": 0.6619051033578497
+  },
+  "model_path": "aw28/ragtruth-modernbert-poe-seed-789",
+  "answer_only": false,
+  "split": "test"
+}
