@@ -222,7 +222,7 @@ python -m scripts.evaluate_model \
     --output_dir results/poe/seed_123
 ```
  
-The PoE objective is implemented in `src/models/poe_loss.py` and integrated into the shared trainer in `src/train.py`. The training summary records the token priors and best validation checkpoint. The seed-123 run environment is recorded in `results/poe/poe_environment.txt` (a version record rather than a standalone installation procedure).
+The PoE objective is implemented in `src/models/poe_loss.py` and integrated into the shared trainer in `src/train.py`. The training summary records the token priors and best validation checkpoint. The environment used for all three PoE runs is recorded in `results/poe/poe_environment.txt`.
 
 ### Multiple Training Seeds
 
@@ -447,11 +447,22 @@ This analysis compares response-level predictions from the standard and PoE dete
 - New false negatives introduced by PoE.
 
 The script uses each detector's own development-tuned threshold. It saves counts by task and up to two randomly sampled examples per task and disagreement type (selection seed 0), including the source, response, gold spans, and predicted spans.
+
+By default it compares the seed-123 runs. To analyze another seed, pass that seed's folders and a new output path:
+
+```bash
+python -m scripts.analyze_disagreements \
+    --standard_dir results/standard/seed_456 \
+    --poe_dir results/poe/seed_456 \
+    --output results/disagreements/test_standard_vs_poe_seed_456.json
+```
  
 Saved analysis outputs:
  
 - `results/cross_task/test_cross_task_auroc.json`
-- `results/disagreements/test_standard_vs_poe.json`
+- `results/disagreements/test_standard_vs_poe.json` (seed 123)
+- `results/disagreements/test_standard_vs_poe_seed_456.json`
+- `results/disagreements/test_standard_vs_poe_seed_789.json`
  
 ### Paired Bootstrap Comparisons
  
@@ -459,10 +470,22 @@ Saved analysis outputs:
 python -m scripts.analyze_significance \
     --baseline standard --candidate poe --seeds 123 --analysis all
 ```
- 
+
 The script resamples source clusters within tasks, using the same resample for both detectors. The saved seed-123 comparison uses 10,000 replicates and reports 95% percentile confidence intervals for metric differences, cross-task AUROC differences, and selected format-shift comparisons. These intervals quantify test-set uncertainty conditional on the trained models, not variation across training seeds.
- 
-Saved output: `results/significance/standard_vs_poe/seed_123/all.json`.
+
+For all three seeds, run the main and cross-task comparisons separately; format-shift results exist for seed 123 only:
+
+```bash
+python -m scripts.analyze_significance \
+    --baseline standard --candidate poe --seeds 123 456 789 --analysis main
+
+python -m scripts.analyze_significance \
+    --baseline standard --candidate poe --seeds 123 456 789 --analysis cross_task
+```
+
+With several seeds, each replicate averages the paired difference over the seed pairs.
+
+Saved outputs: `results/significance/standard_vs_poe/seed_123/all.json` (seed 123) and `main.json` and `cross_task.json` in `results/significance/standard_vs_poe/seeds_123_456_789/` (three seeds).
 
 ## Model Checkpoints
 
@@ -499,14 +522,14 @@ These include:
 - Cross-task AUROC matrices.
 - Standard versus PoE disagreement analysis.
 
-For multi-seed experiments, we report the mean and standard deviation across training seeds while holding the dataset fixed. The PoE comparison below is for matching seed-123 runs.
+For multi-seed experiments, we report the mean and standard deviation across training seeds while holding the dataset fixed. The table below compares the standard and PoE detectors over seeds 123, 456, and 789, each evaluated at its own development-tuned threshold.
 
-| Detector | Threshold | Response F1 (%) | Span F1 (%) | Pooled AUROC (%) | Task-macro AUROC (%) |
+| Detector | Thresholds (seeds 123 / 456 / 789) | Response F1 (%) | Span F1 (%) | Pooled AUROC (%) | Task-macro AUROC (%) |
 |---|---:|---:|---:|---:|---:|
-| Standard (123) | 0.30 | 76.31 | 56.10 | 89.54 | 85.79 |
-| PoE (123) | 0.85 | 75.82 | 54.42 | 88.60 | 85.00 |
- 
-The complete per-task metrics and predictions are in `results/standard/seed_123/` and `results/poe/seed_123/`.
+| Standard | 0.30 / 0.40 / 0.60 | 76.85 ± 1.06 | 55.14 ± 1.54 | 89.11 ± 0.46 | 85.46 ± 0.39 |
+| PoE | 0.85 / 0.85 / 0.80 | 76.05 ± 0.49 | 53.62 ± 0.96 | 88.81 ± 0.48 | 85.19 ± 0.57 |
+
+Paired differences with 95% confidence intervals are in `results/significance/standard_vs_poe/seeds_123_456_789/main.json`. The complete per-task metrics and predictions for each seed are in `results/standard/seed_<seed>/` and `results/poe/seed_<seed>/`.
 
 ## References
 
