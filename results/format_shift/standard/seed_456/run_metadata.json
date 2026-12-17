@@ -1,0 +1,8 @@
+{
+  "model_path": "elchise/ragtruth-modernbert-standard-seed-456",
+  "data_dir": "data/processed",
+  "answer_only": false,
+  "original_preds": "results/standard/seed_456/test_preds.json",
+  "batch_size": 8,
+  "limit": null
+}

@@ -1,0 +1,159 @@
+{
+  "settings": {
+    "analysis": "format_shift",
+    "baseline": "standard",
+    "candidate": "poe",
+    "seeds": [
+      123,
+      456,
+      789
+    ],
+    "n_boot": 10000,
+    "bootstrap_seed": 42,
+    "data": "data/processed/ragtruth_data.json",
+    "output_dir": "results/significance"
+  },
+  "results": {
+    "original_to_shuffled": {
+      "response_f1": {
+        "difference": 0.0030434384379006327,
+        "ci_95": [
+          -0.006670733898610803,
+          0.012570990367360847
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "span_f1": {
+        "difference": -0.004571787550867956,
+        "ci_95": [
+          -0.012721065869453563,
+          0.003363936929519283
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "auroc": {
+        "difference": 0.0005380422793622349,
+        "ci_95": [
+          -0.005233327031865979,
+          0.0065197854542087125
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "flip_rate": {
+        "difference": -0.02111111111111111,
+        "ci_95": [
+          -0.03370370370370371,
+          -0.008509259259259386
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "mean_absolute_score_change": {
+        "difference": -0.019243305151251628,
+        "ci_95": [
+          -0.025818866284588387,
+          -0.012834716192754936
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      }
+    },
+    "original_to_prose": {
+      "response_f1": {
+        "difference": 0.011839328017089756,
+        "ci_95": [
+          -0.00014521856936822953,
+          0.023619181510309187
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "span_f1": {
+        "difference": 0.01805780102131943,
+        "ci_95": [
+          0.00471679168764702,
+          0.03125076223170476
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "auroc": {
+        "difference": 0.005590259282574432,
+        "ci_95": [
+          -0.005167019584408658,
+          0.016533320035860714
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "flip_rate": {
+        "difference": 0.009629629629629632,
+        "ci_95": [
+          -0.0062962962962962955,
+          0.02555555555555555
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "mean_absolute_score_change": {
+        "difference": 0.023947571994870454,
+        "ci_95": [
+          0.015031707789533317,
+          0.03310085829801985
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      }
+    },
+    "instruction_control_to_prose": {
+      "response_f1": {
+        "difference": 0.012609555909581535,
+        "ci_95": [
+          0.0008931626395101415,
+          0.02393725129629513
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "span_f1": {
+        "difference": 0.017924819772477635,
+        "ci_95": [
+          0.004981161511712932,
+          0.030676223266635598
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      },
+      "auroc": {
+        "difference": 0.00596957908952489,
+        "ci_95": [
+          -0.0048543321682702496,
+          0.01697108867664689
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "flip_rate": {
+        "difference": 0.009259259259259254,
+        "ci_95": [
+          -0.006666666666666672,
+          0.02518518518518519
+        ],
+        "excludes_zero": false,
+        "n_valid_bootstrap": 10000
+      },
+      "mean_absolute_score_change": {
+        "difference": 0.024303536535978,
+        "ci_95": [
+          0.015351656637606702,
+          0.03339522205566754
+        ],
+        "excludes_zero": true,
+        "n_valid_bootstrap": 10000
+      }
+    }
+  }
+}

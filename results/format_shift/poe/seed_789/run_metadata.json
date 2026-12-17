@@ -1,0 +1,8 @@
+{
+  "model_path": "aw28/ragtruth-modernbert-poe-seed-789",
+  "data_dir": "data/processed",
+  "answer_only": false,
+  "original_preds": "results/poe/seed_789/test_preds.json",
+  "batch_size": 8,
+  "limit": null
+}
