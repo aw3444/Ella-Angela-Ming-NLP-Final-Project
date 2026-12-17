@@ -493,7 +493,7 @@ Model weights are stored separately from the GitHub repository.
 
 The evaluation scripts accept either a local checkpoint directory or a Hugging Face model identifier through `--model_path`.
 
-The saved PoE seed-123 checkpoint is available at [aw28/ragtruth-modernbert-poe-seed-123](https://huggingface.co/aw28/ragtruth-modernbert-poe-seed-123), revision `08581f3f25fa2ab0b6ac2bdce481a8d3a378c429` (access may require authentication).
+The trained PoE checkpoints are available on Hugging Face: [aw28/ragtruth-modernbert-poe-seed-123](https://huggingface.co/aw28/ragtruth-modernbert-poe-seed-123) (revision `08581f3f25fa2ab0b6ac2bdce481a8d3a378c429`), [aw28/ragtruth-modernbert-poe-seed-456](https://huggingface.co/aw28/ragtruth-modernbert-poe-seed-456) and [aw28/ragtruth-modernbert-poe-seed-789](https://huggingface.co/aw28/ragtruth-modernbert-poe-seed-789).
 
 To upload a trained checkpoint:
 
