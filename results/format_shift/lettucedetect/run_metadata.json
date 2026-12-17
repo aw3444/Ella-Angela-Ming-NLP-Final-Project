@@ -1,0 +1,8 @@
+{
+  "model_path": "KRLabsOrg/lettucedect-base-modernbert-en-v1",
+  "data_dir": "data/processed",
+  "answer_only": false,
+  "original_preds": "results/lettucedetect/test_preds.json",
+  "batch_size": 8,
+  "limit": null
+}
