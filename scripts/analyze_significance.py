@@ -151,10 +151,13 @@ def bootstrap(samples, statistic, n_boot, seed):
     return results
 
 
-def load_detector(model, seed, samples, format_shift=False):
-    root = Path("results/format_shift" if format_shift else "results")
+def load_detector(model, seed, samples, analysis="main"):
+    root = Path("results")
+    if analysis in ("format_shift", "ragognize"):
+        root = root / analysis
+
     directory = root / model / f"seed_{seed}"
-    name = "format_shift" if format_shift else "test"
+    name = "format_shift" if analysis == "format_shift" else "test"
     threshold = load_json(directory / f"{name}_results.json")["threshold"]
 
     def load(condition):
@@ -162,25 +165,37 @@ def load_detector(model, seed, samples, format_shift=False):
             samples, load_json(directory / f"{condition}_preds.json"), threshold
         )
 
-    if format_shift:
+    if analysis == "format_shift":
         return {
             c: load(c)
             for c in ("original", "shuffled", "instruction_control", "prose")
         }
+
     return load("test")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--analysis", choices=["main", "cross_task", "format_shift", "all"], default="all")
+    parser.add_argument(
+        "--analysis",
+        choices=["main", "cross_task", "format_shift", "ragognize", "all"],
+        default="all"
+    )
     parser.add_argument("--baseline", default="standard")
     parser.add_argument("--candidate", default="poe")
     parser.add_argument("--seeds", type=int, nargs="+", default=[123])
     parser.add_argument("--n_boot", type=int, default=10000)
     parser.add_argument("--bootstrap_seed", type=int, default=42)
-    parser.add_argument("--data", default="data/processed/ragtruth_data.json")
+    parser.add_argument("--data", default=None)
     parser.add_argument("--output_dir", default="results/significance")
     args = parser.parse_args()
+
+    if args.data is None:
+        args.data = (
+            "data/processed/ragognize_data.json"
+            if args.analysis == "ragognize"
+            else "data/processed/ragtruth_data.json"
+        )
 
     if len(set(args.seeds)) != len(args.seeds):
         parser.error("Training seeds must be unique.")
@@ -203,11 +218,11 @@ def main():
                 print(f"{k:30s} {100*v['difference']:+7.2f} "
                       f"[{100*low:+.2f}, {100*high:+.2f}] {star}")
 
-    def load_pairs(samples, format_shift=False):
+    def load_pairs(samples, analysis="main"):
         return [
             (
-                load_detector(args.baseline, seed, samples, format_shift),
-                load_detector(args.candidate, seed, samples, format_shift),
+                load_detector(args.baseline, seed, samples, analysis),
+                load_detector(args.candidate, seed, samples, analysis),
             )
             for seed in args.seeds
         ]
@@ -228,7 +243,7 @@ def main():
 
     if args.analysis in ("format_shift", "all"):
         samples = [x for x in samples if x["task_type"] == "Data2txt"]
-        pairs = load_pairs(samples, format_shift=True)
+        pairs = load_pairs(samples, analysis="format_shift")
 
         for ref, trans in (
             ("original", "shuffled"),
@@ -242,6 +257,14 @@ def main():
                 )
                 for base, cand in pairs
             ]))
+
+    if args.analysis == "ragognize":
+        pairs = load_pairs(samples, analysis="ragognize")
+
+        run("ragognize", samples, lambda idx: average([
+            subtract(metrics(cand, idx), metrics(base, idx))
+            for base, cand in pairs
+        ]))
 
     seed_name = (
         f"seed_{args.seeds[0]}" if len(args.seeds) == 1
