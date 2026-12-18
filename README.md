@@ -493,8 +493,16 @@ Model weights are stored separately from the GitHub repository.
 
 The evaluation scripts accept either a local checkpoint directory or a Hugging Face model identifier through `--model_path`.
 
-The trained PoE checkpoints are available on Hugging Face: [aw28/ragtruth-modernbert-poe-seed-123](https://huggingface.co/aw28/ragtruth-modernbert-poe-seed-123) (revision `08581f3f25fa2ab0b6ac2bdce481a8d3a378c429`), [aw28/ragtruth-modernbert-poe-seed-456](https://huggingface.co/aw28/ragtruth-modernbert-poe-seed-456) and [aw28/ragtruth-modernbert-poe-seed-789](https://huggingface.co/aw28/ragtruth-modernbert-poe-seed-789).
+The following table lists the Hugging Face checkpoints
+for each detector and training seed.
 
+| Detector | Seed 123 | Seed 456 | Seed 789 |
+|---|---|---|---|
+| Standard | [Model](https://huggingface.co/elchise/ragtruth-modernbert-standard) | [Model](https://huggingface.co/elchise/ragtruth-modernbert-standard-seed-456) | [Model](https://huggingface.co/elchise/ragtruth-modernbert-standard-seed-789) |
+| PoE | [Model](https://huggingface.co/aw28/ragtruth-modernbert-poe-seed-123) | [Model](https://huggingface.co/aw28/ragtruth-modernbert-poe-seed-456) | [Model](https://huggingface.co/aw28/ragtruth-modernbert-poe-seed-789) |
+| Rebalanced | [Model](https://huggingface.co/elchise/ragtruth-modernbert-rebalanced-seed-123) | — | — |
+| Size-matched | [Model](https://huggingface.co/elchise/ragtruth-modernbert-size-matched-seed-123) | — | — |
+| Answer-only | [Model](https://huggingface.co/elchise/ragtruth-modernbert-answer-only-seed-123) | — | — |
 To upload a trained checkpoint:
 
 ```bash
